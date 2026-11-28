@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "NextX Open Platform API",
-    "version": "2026-11-28",
+    "version": "2026-11-29",
     "description": "API công khai cho đối tác — sinh tự động từ mã nguồn các phân hệ. Xác thực: OAuth 2.0 (Bearer) hoặc khoá API. https://developers.nextx.vn"
   },
   "servers": [
@@ -10977,6 +10977,10 @@
           },
           "needsUpdate": {
             "type": "boolean"
+          },
+          "connectMode": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false

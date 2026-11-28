@@ -2,6 +2,12 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.4.1 (2026-11-29)
+
+### Thêm mới
+
+- `#/CampaignSummaryDto`: Thêm trường connectMode
+
 ## 0.4.0 (2026-11-28)
 
 ### Không tương thích ngược

@@ -2555,6 +2555,7 @@ export interface components {
             /** Format: uuid */
             activeRunId?: string | null;
             needsUpdate?: boolean;
+            connectMode?: string | null;
         };
         CallSummaryAiDto: {
             /** Format: uuid */
