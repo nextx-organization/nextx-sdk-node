@@ -93,24 +93,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/office/tables/{tableId}/records/batch": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Cập nhật nhiều record (tối đa 1000, all-or-nothing) */
-        put: operations["tables_records_batch_update"];
-        post?: never;
-        /** Xoá mềm nhiều record (tối đa 1000, all-or-nothing) */
-        delete: operations["tables_records_batch_delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/office/tables/{tableId}/records/{recordId}": {
         parameters: {
             query?: never;
@@ -144,6 +126,26 @@ export interface paths {
         put?: never;
         /** Liệt kê record (phân trang + filter có cấu trúc trong body) */
         post: operations["tables_records_list"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/office/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách việc theo phạm vi và bộ lọc
+         * @description scope: assigned-to-me · created-by-me · watching · all. status và priority nhận nhiều giá trị phân cách dấu phẩy. sort dạng {field}:{asc|desc}, mặc định due_at:asc — nhận due_at · start_at · created_at · updated_at · priority · status · title · workload · progress · custom. priority và status sắp theo THANG NGHIỆP VỤ (Cao→Thấp, Cần làm→Huỷ), không theo bảng chữ cái; mọi kiểu đều có khoá phụ nên thứ tự cố định giữa hai lần gọi. overdue=true lọc việc quá hạn TÍNH THEO NGÀY LÀM VIỆC — việc đã xong hoặc đã huỷ không bao giờ tính là quá hạn. Bộ lọc mở rộng: creatorId · watcherId · sourceType · và các cặp khoảng startFrom/startTo · createdFrom/createdTo · completedFrom/completedTo · updatedFrom/updatedTo. noDue=true chỉ lấy việc KHÔNG có hạn. assigneeIds lặp khoá (assigneeIds=a&assigneeIds=b) = việc của BẤT KỲ người nào trong danh sách; đi cùng unassigned=true là phép HOẶC (gồm cả việc chưa giao). assigneeId cũ giữ nguyên nghĩa. pageSize tối đa 200 — xin hơn thì kẹp về 200. overdue=true vẫn tôn trọng sort. Không có taskListId thì mặc định BỎ việc của ngăn đã lưu trữ (cờ của ngăn hoặc thư mục chứa nó) — includeArchivedLists=true để gồm cả. rows: all (mặc định, cha lẫn con) · top (chỉ việc cha) · top-mine (lối cá nhân: việc cha + việc con mà cha KHÔNG khớp phạm vi/người làm của bộ lọc — có ongoing thì cha đã đóng cũng tính là không khớp). rows khác all thì unassigned=true = việc CHA không người làm VÀ không việc con nào có người làm. parentTaskId=X: mọi việc con chưa xoá của X, BỎ QUA mọi lọc khác, xếp theo thứ tự kéo rồi lúc tạo; không thấy được X thì rỗng. checklistDone/checklistTotal trên dòng cha = số việc con xong/tổng.
+         */
+        get: operations["tasks_list"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -470,6 +472,314 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/comm/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách hội thoại (cursor pagination)
+         * @description Trả về danh sách hội thoại của workspace, sắp xếp theo tin nhắn mới nhất. MẶC ĐỊNH chỉ trả hội thoại TIN NHẮN (Kind=Message) — hội thoại BÌNH LUẬN (Kind=Comment) KHÔNG hiện trong inbox (được quản lý ở màn "Bài viết"). Truyền kind=Comment tường minh nếu cần liệt kê hội thoại bình luận. Hỗ trợ filter theo channel, status, agent, và tìm kiếm theo tên liên hệ. Đặt adsOnly=true để chỉ lấy hội thoại đến từ quảng cáo Facebook (Click-to-Messenger) — mỗi item kèm adContext (mẫu quảng cáo). commentFilter (phễu bình luận, tự ép Kind=Comment): unanswered (chưa reply Out) | has_phone (có SĐT) | potential (ý định mua) | complaint (khiếu nại) | leads (có SĐT HOẶC ý định mua) | no_private_reply (luồng bài viết còn ít nhất 1 cụm chưa nhắn riêng). Mỗi item comment kèm extractedPhone, commentIntent, commentHandlingStatus. dealStatus (None|Won|Lost): lọc hội thoại theo trạng thái chốt đơn. salesStage (None|New|Consulting|Quoted|Won|Lost): lọc theo giai đoạn phễu bán hàng. createdFrom/createdTo: lọc theo thời điểm tạo hội thoại [from, to) — drill-down theo ngày từ dashboard. channelAccountId: lọc theo MỘT nguồn (page/OA/shop). channelAccountIds: lọc NHIỀU nguồn cùng lúc (lặp query string ?channelAccountIds=..&channelAccountIds=..) — trả hội thoại thuộc BẤT KỲ nguồn nào được chọn; gộp UNION với channelAccountId nếu truyền cả hai. channelTypes: lọc NHIỀU loại kênh cùng lúc (?channelTypes=Facebook&channelTypes=ZaloOa) — UNION với channelType. statuses: lọc NHIỀU trạng thái cùng lúc — UNION với status. assignedTo: nhận NHIỀU token (?assignedTo=me&assignedTo=<agentId>) — mỗi token me/unassigned/agentId, kết hợp OR; 1 giá trị vẫn chạy như cũ. adId: drill-down ĐÚNG 1 mẫu quảng cáo (khớp comm_conversation_attributions.ad_id) — hẹp hơn adsOnly, truyền cùng lúc thì AND.
+         */
+        get: operations["conversations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/conversations/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Gửi tin nhắn
+         * @description Agent gửi tin nhắn vào hội thoại. Hỗ trợ idempotency qua clientId. Không thể gửi vào hội thoại Resolved hoặc BotHandling.
+         */
+        post: operations["conversations_messages_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách hoạt động workspace
+         * @description Variant workspace-wide của GET /contacts/{id}/activities — filter theo activityType, khoảng thời gian, contactId. Drill-down dashboard: dayOfWeek (0=Thứ Hai..6=Chủ Nhật) + hour (0-23) bucket theo giờ VN (UTC+7) — dùng cho heatmap; activityTypes (lặp lại query param) lọc nhiều loại cùng lúc, ưu tiên hơn activityType. Sắp theo occurredAt giảm dần. Không cache.
+         */
+        get: operations["activities_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lấy danh sách contacts
+         * @description Hỗ trợ full-text search, filter theo tier, tag, ngày tạo, nguồn, phụ trách, ngành, loại khách hàng, trùng lặp. Drill-down dashboard: customerCreatedFrom/customerCreatedTo (có CustomerProfile tạo trong khoảng), inactiveDays=N (không có activity nào trong N ngày gần nhất). Kết quả phân trang.
+         */
+        get: operations["contacts_list"];
+        put?: never;
+        /**
+         * Tạo contact mới
+         * @description Tạo contact (ADR-CRM4 v1.3). lifecycle_stage = Lead nếu không gửi; gửi lifecycleStage = "Customer" để tạo thẳng khách hàng (nút Thêm khách hàng). ContactType IMMUTABLE sau khi tạo (INV-CRM4-11). referralCodeId (P5): chỉ quản lý (crm.settings.manage) — mã nhân viên + bỏ trống người phụ trách ⇒ chủ mã nhận lead.
+         */
+        post: operations["contacts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/contacts/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Thay đổi contacts để tải tăng dần
+         * @description Phân trang bằng cursor, không đếm. Có bản ghi đã xoá (isDeleted), không có tên, SĐT, email. limit tối đa 1000.
+         */
+        get: operations["contacts_changes_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/contacts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lấy chi tiết contact
+         * @description Bao gồm thông tin customer profile, tags, leads liên kết và thông tin nhà cung cấp từ Sales.
+         */
+        get: operations["contacts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/contracts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lấy danh sách hợp đồng
+         * @description Trả về danh sách hợp đồng phân trang. Filter: status, assigneeId, contactId, opportunityId, fromDate, toDate, totalValueGte/totalValueLte (khoảng giá trị HĐ trước VAT — VND), q (tìm theo tên/mã). Sort: sortBy (name|totalwithvat|effectivedate|expirydate), sortOrder (asc|desc).
+         */
+        get: operations["contracts_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/opportunities/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Thay đổi cơ hội để tải tăng dần
+         * @description Phân trang bằng cursor, không đếm. Có bản ghi đã xoá (isDeleted). limit tối đa 1000.
+         */
+        get: operations["opportunities_changes_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/opportunities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lấy danh sách opportunities
+         * @description Hỗ trợ full-text search (q: name/code) + filter theo status, stage, assignee, contact, lead. Drill-down dashboard: sourceId (nguồn của contact liên kết), wonFrom/wonTo (khoảng WonAt), overdue=true (Open + quá hạn đóng dự kiến theo ngày VN), valueGte/valueLte (khoảng giá trị dự kiến — VND), campaignId (chiến dịch nguồn). sortBy: nextCall (hạn task mở sớm nhất) | expectedClose | createdAt (mặc định). nextCallFrom/nextCallTo: lọc cơ hội có hạn task mở sớm nhất trong khoảng ngày (chip 'hôm nay' = From=To=today, 'quá hạn' = To=hôm qua). Hỗ trợ cả chế độ list và kanban.
+         */
+        get: operations["opportunities_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/opportunities/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Thống kê tổng quan cơ hội kinh doanh
+         * @description Trả về tổng cơ hội (open/won/lost), doanh thu dự kiến, dự báo doanh thu, tỷ lệ thắng, mới trong N ngày, phân bổ theo pipeline stage.
+         */
+        get: operations["opportunities_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/opportunities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lấy chi tiết opportunity
+         * @description Bao gồm đầy đủ thông tin opportunity, stage, customFields.
+         */
+        get: operations["opportunities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/opportunities/{id}/stage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Chuyển pipeline stage
+         * @description Di chuyển opportunity sang stage khác. Không cho phép nếu WON/LOST (RC-03).
+         */
+        patch: operations["opportunities_stage_update"];
+        trace?: never;
+    };
+    "/api/v1/crm/quotations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lấy danh sách báo giá
+         * @description Trả về danh sách báo giá phân trang. Hỗ trợ lọc theo status, contact, opportunity, assignee, ngày tạo, khoảng tổng tiền (totalGte/totalLte — VND), và tìm kiếm theo code/tiêu đề.
+         */
+        get: operations["quotations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lấy danh sách task
+         * @description Hỗ trợ lọc theo status, priority, assignee, contact, opportunity, ticket, khoảng thời gian bắt đầu và hết hạn. Kết quả phân trang.
+         */
+        get: operations["crm_tasks_list"];
+        put?: never;
+        /**
+         * Tạo task mới
+         * @description Tạo task. RC-10: chỉ được liên kết với 1 trong 3: contactId, opportunityId hoặc ticketId. Vi phạm → 422 TASK_SINGLE_LINK_VIOLATION.
+         */
+        post: operations["tasks_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/tickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lấy danh sách ticket
+         * @description Hỗ trợ lọc theo status, category, priority, source, contact, assignee. Kết quả phân trang.
+         */
+        get: operations["tickets_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/dms/catalog/products": {
         parameters: {
             query?: never;
@@ -530,26 +840,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/dms/daily-plans/unassigned-employees": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Nhân viên chưa có kế hoạch ngày
-         * @description Lấy danh sách nhân viên field (SalesRep, DeliveryStaff, Merchandiser) chưa có kế hoạch ngày cho ngày chỉ định.
-         */
-        get: operations["daily_plans_unassigned_employees_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/dms/daily-plans/{id}": {
         parameters: {
             query?: never;
@@ -562,86 +852,6 @@ export interface paths {
          * @description Lấy thông tin chi tiết kế hoạch ngày bao gồm danh sách tuyến.
          */
         get: operations["daily_plans_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/dms/daily-plans/today": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Kế hoạch ngày hôm nay
-         * @description Lấy kế hoạch ngày hôm nay của nhân viên đang đăng nhập.
-         */
-        get: operations["daily_plans_today_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/dms/daily-plans/my-visits": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lịch đi tuyến của nhân viên đang đăng nhập, trải theo ngày
-         * @description Quá khứ đọc check-in thật; tương lai TÍNH ẢO từ ma trận lịch chăm sóc (visit_days AND week_of_month), không có bản ghi nào trong DB. Chỉ ĐỌC — hôm nay muốn check-in thì vẫn dùng GET /daily-plans/today vì tiến độ ghi vào DailyPlanStop thật. Khoảng ngày tối đa 92 ngày một lần gọi.
-         */
-        get: operations["daily_plans_my_visits_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/dms/daily-plans/my-week": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lịch tuyến theo thứ của nhân viên
-         * @description Trả về 7 ngày (T2..CN); mỗi ngày liệt kê các tuyến NV đang được gán trực ngày đó (theo Route.DayOfWeek) + số điểm bán mỗi tuyến.
-         */
-        get: operations["daily_plans_my_week_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/dms/daily-plans/suggestions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh sách gợi ý kế hoạch ngày
-         * @description Lấy danh sách gợi ý PENDING cho ngày chỉ định. Nếu không truyền date, mặc định là ngày mai (ICT).
-         */
-        get: operations["daily_plans_suggestions_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -722,26 +932,6 @@ export interface paths {
          * @description Lọc theo trạng thái, ngày tháng, nguồn (sales_order/gym_contract/manual) và tìm kiếm theo số HĐ / tên người mua. Kết quả phân trang.
          */
         get: operations["invoices_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/einvoice/invoices/by-reference-code": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Liệt kê HĐĐT theo mã chứng từ (vd mã hợp đồng gym)
-         * @description Trả về TẤT CẢ hóa đơn của 1 hợp đồng theo reference_code (gym key HĐ theo lần thu, nên xem theo HỢP ĐỒNG phải tra theo mã). Mới nhất trước.
-         */
-        get: operations["invoices_by_reference_code_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -947,26 +1137,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/marketing/email-campaigns/merge-variables": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh mục biến trộn dùng được trong email chiến dịch
-         * @description Trả các nhóm biến mà email chiến dịch thực sự được điền lúc gửi (customer.*, contact.*, workspace.*, date.*, unsubscribe_url) kèm nhãn, ví dụ và nguồn dữ liệu. Không gồm trigger.* (chỉ có ở luồng tự động), trường tuỳ chỉnh của khách (customer.<khoá>) và biến riêng của chiến dịch (mergeTags).
-         */
-        get: operations["email_campaigns_merge_variables_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/marketing/email-campaigns/{id}": {
         parameters: {
             query?: never;
@@ -1059,22 +1229,6 @@ export interface paths {
          * @description Danh sách email người gửi đã được cấu hình cho workspace.
          */
         get: operations["settings_sender_info_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/payment/intents/completed": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["intents_completed_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1311,6 +1465,207 @@ export interface paths {
          * @description Trả trạng thái đơn, thanh toán (UNPAID/PARTIAL/PAID, đã trả, còn nợ) và vận chuyển (hãng, mã vận đơn, trạng thái).
          */
         get: operations["open_orders_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/pre-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đẩy đơn đặt hàng từ hệ thống ngoài
+         * @description Tạo ĐƠN ĐẶT (PRE_ORDER): khoá giá lúc đặt, không giữ/trừ tồn, có tiền cọc và ngày giao dự kiến; cửa hàng duyệt rồi chuyển thành đơn bán. Idempotent theo externalOrderId như /open/orders. Khách theo SĐT (tự tạo nếu nhà bật), sản phẩm theo productId hoặc sku.
+         */
+        post: operations["open_pre_orders_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/pre-orders/{externalOrderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tra đơn đặt theo mã đơn ngoài
+         * @description Trạng thái đơn đặt, tiền cọc, ngày giao dự kiến và các đơn bán đã chuyển từ đơn đặt (convertedOrders).
+         */
+        get: operations["open_pre_orders_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/orders/{externalOrderId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Huỷ đơn theo mã đơn ngoài
+         * @description Huỷ đơn bán chưa giao cho hãng / chưa hoàn tất (DRAFT, CONFIRMED, PACKED) qua luồng huỷ chuẩn: nhả giữ chỗ kho, huỷ vận đơn chưa lấy hàng. Đã huỷ ⇒ trả lại đơn (idempotentReplay=true). Đơn đang giao/hoàn tất ⇒ 409 sales.open_order.not_cancellable. Không tự hoàn tiền đã thu.
+         */
+        post: operations["open_orders_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/pre-orders/{externalOrderId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Huỷ đơn đặt theo mã đơn ngoài
+         * @description Huỷ đơn đặt DRAFT / CONFIRMED / PARTIALCONVERTED qua luồng huỷ chuẩn — tiền cọc tự hoàn (phiếu chi theo đúng phương thức đã thu) nếu chưa chuyển phần nào sang đơn bán. Đã huỷ ⇒ idempotentReplay=true. Đã chuyển hết / hoàn tất ⇒ 409 sales.open_order.not_cancellable.
+         */
+        post: operations["open_pre_orders_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/orders/{externalOrderId}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ghi nhận thanh toán cho đơn theo mã đơn ngoài
+         * @description Ghi khoản khách đã trả (sinh phiếu thu, cập nhật đã trả/còn nợ, bắn webhook order.payment_updated). Idempotent theo reference: gửi lại cùng mã không ghi thêm. Vượt công nợ ⇒ 409 PAYMENT_EXCEEDS_DEBT.
+         */
+        post: operations["open_orders_payments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/branches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi nhánh nhận đơn
+         * @description Chi nhánh đang hoạt động trong phạm vi của khoá API — dùng lấy branchId khi đẩy đơn. isDefault = chi nhánh đơn rơi vào khi không gửi branchId (không dòng nào true ⇒ phải gửi branchId).
+         */
+        get: operations["open_branches_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/address-codes/provinces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mã tỉnh/thành (34 tỉnh hiện hành)
+         * @description 34 tỉnh/thành theo NQ 202/2025/QH15 (hiệu lực 01/07/2025), mã GSO 2 chữ số — giá trị cho deliveryProvinceCode. Địa chỉ 2 cấp: tỉnh → phường/xã.
+         */
+        get: operations["open_address_codes_provinces_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/address-codes/provinces/{provinceCode}/districts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * (Ngừng dùng) Mã quận/huyện theo tỉnh
+         * @deprecated
+         * @description Giữ tương thích: cấp quận/huyện đã bỏ từ 01/07/2025 nên luôn trả danh sách rỗng với tỉnh hợp lệ. Dùng /wards. Mã tỉnh không có ⇒ 404 OPEN_API_PROVINCE_NOT_FOUND.
+         */
+        get: operations["open_address_codes_provinces_districts_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/customer-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Nguồn khách hàng
+         * @description Danh sách "Nguồn khách hàng" đang dùng của cửa hàng — code là giá trị gửi vào customerSource.
+         */
+        get: operations["open_customer_sources_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/open/custom-fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Trường tuỳ chỉnh của đơn
+         * @description Trường tuỳ chỉnh đang bật (entity=ORDER, mặc định): mã, tên, kiểu, bắt buộc, lựa chọn — dùng cho customFields. entity khác ⇒ 422 OPEN_API_CUSTOM_FIELD_ENTITY_INVALID.
+         */
+        get: operations["open_custom_fields_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1656,7 +2011,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/crm/activities": {
+    "/api/v1/sales/reports/export/{jobId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1664,373 +2019,12 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Danh sách hoạt động workspace
-         * @description Variant workspace-wide của GET /contacts/{id}/activities — filter theo activityType, khoảng thời gian, contactId. Drill-down dashboard: dayOfWeek (0=Thứ Hai..6=Chủ Nhật) + hour (0-23) bucket theo giờ VN (UTC+7) — dùng cho heatmap; activityTypes (lặp lại query param) lọc nhiều loại cùng lúc, ưu tiên hơn activityType. Sắp theo occurredAt giảm dần. Không cache.
+         * Kiểm tra trạng thái export và lấy download URL
+         * @description Poll job. Khi status = COMPLETED trả về presigned GET URL (TTL 1h). URL không lưu DB. Authorize theo chủ job (creator) HOẶC sales.reports.export; luôn kiểm workspace.
          */
-        get: operations["activities_list"];
+        get: operations["reports_export_get"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts/enrichment-suggestions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh sách gợi ý làm giàu đang chờ duyệt
-         * @description Địa chỉ/ý định LLM trích từ chat của khách. Truyền contactId để lọc theo 1 khách. Đây CHỈ là gợi ý — chưa áp vào contact cho tới khi duyệt (Accept).
-         */
-        get: operations["contacts_enrichment_suggestions_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lấy danh sách contacts
-         * @description Hỗ trợ full-text search, filter theo tier, tag, ngày tạo, nguồn, phụ trách, ngành, loại khách hàng, trùng lặp. Drill-down dashboard: customerCreatedFrom/customerCreatedTo (có CustomerProfile tạo trong khoảng), inactiveDays=N (không có activity nào trong N ngày gần nhất). Kết quả phân trang.
-         */
-        get: operations["contacts_list"];
-        put?: never;
-        /**
-         * Tạo contact mới
-         * @description Tạo contact (ADR-CRM4 v1.3). lifecycle_stage = Lead nếu không gửi; gửi lifecycleStage = "Customer" để tạo thẳng khách hàng (nút Thêm khách hàng). ContactType IMMUTABLE sau khi tạo (INV-CRM4-11). referralCodeId (P5): chỉ quản lý (crm.settings.manage) — mã nhân viên + bỏ trống người phụ trách ⇒ chủ mã nhận lead.
-         */
-        post: operations["contacts_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts/branch-transfer-targets": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Chi nhánh đích để chuyển khách (mọi chi nhánh của workspace) */
-        get: operations["contacts_branch_transfer_targets_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts/branch-lookup": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tra khách theo đúng SĐT/mã (kể cả ngoài phạm vi)
-         * @description Dùng khi ô tìm không ra mà tạo mới báo trùng SĐT. Chỉ khớp CHÍNH XÁC (SĐT mọi cách viết 0/84/+84, hoặc mã khách), tối đa 5. Khách người gọi không được xem thì SĐT che 3 số giữa. canClaim = có quyền crm.contacts.claim_branch.
-         */
-        get: operations["contacts_branch_lookup_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts/changes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Thay đổi contacts để tải tăng dần
-         * @description Phân trang bằng cursor, không đếm. Có bản ghi đã xoá (isDeleted), không có tên, SĐT, email. limit tối đa 1000.
-         */
-        get: operations["contacts_changes_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts/facets": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Đếm sẵn theo trường lọc (facet)
-         * @description GROUP BY qua đúng query đã scope quyền + đã áp FilterRules (?f=). fields=lifecycle_stage,lead_tier,source… Trả code → { value → count }.
-         */
-        get: operations["contacts_facets_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Thống kê KPI contacts
-         * @description Trả về tổng số contacts, số contacts có customer profile, phân bố theo tier (Standard/Premium/Vip) và theo lifecycle stage. Tôn trọng data scope giống GET /contacts.
-         */
-        get: operations["contacts_stats_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lấy chi tiết contact
-         * @description Bao gồm thông tin customer profile, tags, leads liên kết và thông tin nhà cung cấp từ Sales.
-         */
-        get: operations["contacts_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/opportunities/changes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Thay đổi cơ hội để tải tăng dần
-         * @description Phân trang bằng cursor, không đếm. Có bản ghi đã xoá (isDeleted). limit tối đa 1000.
-         */
-        get: operations["opportunities_changes_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/opportunities": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lấy danh sách opportunities
-         * @description Hỗ trợ full-text search (q: name/code) + filter theo status, stage, assignee, contact, lead. Drill-down dashboard: sourceId (nguồn của contact liên kết), wonFrom/wonTo (khoảng WonAt), overdue=true (Open + quá hạn đóng dự kiến theo ngày VN), valueGte/valueLte (khoảng giá trị dự kiến — VND), campaignId (chiến dịch nguồn). sortBy: nextCall (hạn task mở sớm nhất) | expectedClose | createdAt (mặc định). nextCallFrom/nextCallTo: lọc cơ hội có hạn task mở sớm nhất trong khoảng ngày (chip 'hôm nay' = From=To=today, 'quá hạn' = To=hôm qua). Hỗ trợ cả chế độ list và kanban.
-         */
-        get: operations["opportunities_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/opportunities/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Thống kê tổng quan cơ hội kinh doanh
-         * @description Trả về tổng cơ hội (open/won/lost), doanh thu dự kiến, dự báo doanh thu, tỷ lệ thắng, mới trong N ngày, phân bổ theo pipeline stage.
-         */
-        get: operations["opportunities_stats_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/opportunities/forecast": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dự báo cơ hội theo bộ lọc
-         * @description Trả về tổng số / đang mở / quá hạn + tổng giá trị dự kiến + giá trị trọng số (Σ giá trị × xác suất), tính trên CÙNG tập đã lọc như danh sách (bộ lọc nhanh + FilterRules ?f=). Dùng cho strip đầu màn.
-         */
-        get: operations["opportunities_forecast_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/opportunities/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lấy chi tiết opportunity
-         * @description Bao gồm đầy đủ thông tin opportunity, stage, customFields.
-         */
-        get: operations["opportunities_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/opportunities/pipeline-stages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh sách giai đoạn pipeline (chỉ đọc)
-         * @description Cùng dữ liệu với GET /settings/pipeline-stages nhưng chỉ cần quyền xem cơ hội. Nhân viên bán hàng không có crm.settings.manage nên không gọi được endpoint kia.
-         */
-        get: operations["opportunities_pipeline_stages_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/opportunities/{id}/stage": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Chuyển pipeline stage
-         * @description Di chuyển opportunity sang stage khác. Không cho phép nếu WON/LOST (RC-03).
-         */
-        patch: operations["opportunities_stage_update"];
-        trace?: never;
-    };
-    "/api/v1/crm/opportunities/stale": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Xem trước cơ hội quá hạn lâu
-         * @description Cơ hội còn Open nhưng ngày dự kiến chốt đã qua quá số ngày chỉ định. Trả tổng số, tổng giá trị ước tính và một trang danh sách. Con số totalCount trả về ở đây chính là expectedCount phải gửi khi đóng hàng loạt.
-         */
-        get: operations["opportunities_stale_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Tạo task mới
-         * @description Tạo task. RC-10: chỉ được liên kết với 1 trong 3: contactId, opportunityId hoặc ticketId. Vi phạm → 422 TASK_SINGLE_LINK_VIOLATION.
-         */
-        post: operations["tasks_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/conversations/{id}/messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Gửi tin nhắn
-         * @description Agent gửi tin nhắn vào hội thoại. Hỗ trợ idempotency qua clientId. Không thể gửi vào hội thoại Resolved hoặc BotHandling.
-         */
-        post: operations["conversations_messages_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2041,6 +2035,132 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        PagedResultOfTaskDto: {
+            items?: components["schemas"]["TaskDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        TaskDto: {
+            /** Format: uuid */
+            id?: string;
+            title?: string | null;
+            description?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            /** Format: uuid */
+            assignerId?: string;
+            watcherIds?: string[] | null;
+            /** Format: date-time */
+            startAt?: string | null;
+            /** Format: date-time */
+            dueAt?: string | null;
+            /** Format: date-time */
+            effectiveDueAt?: string | null;
+            isOverdue?: boolean;
+            /** Format: double */
+            workload?: number | null;
+            workloadUnit?: string | null;
+            priority?: string | null;
+            status?: string | null;
+            /** Format: uuid */
+            taskListId?: string | null;
+            /** Format: uuid */
+            parentTaskId?: string | null;
+            /** Format: uuid */
+            taskGroupId?: string | null;
+            /** Format: uuid */
+            taskStatusId?: string | null;
+            tags?: string[] | null;
+            /** Format: int32 */
+            progress?: number | null;
+            /** Format: int32 */
+            sortOrder?: number;
+            sourceType?: string | null;
+            /** Format: uuid */
+            sourceId?: string | null;
+            /** Format: int32 */
+            remindBeforeMinutes?: number | null;
+            autoRemindOverdue?: boolean;
+            /** Format: date-time */
+            completedAt?: string | null;
+            /** Format: date-time */
+            startedAt?: string | null;
+            /** Format: int32 */
+            checklistDone?: number;
+            /** Format: int32 */
+            checklistTotal?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            subtaskAssigneeIds?: string[] | null;
+            customFields?: {
+                [key: string]: string | null;
+            } | null;
+            /** Format: int32 */
+            attachmentCount?: number;
+            taskStatusName?: string | null;
+            taskStatusColor?: string | null;
+            parentTitle?: string | null;
+            /** Format: int32 */
+            blockedByCount?: number;
+            sourceLabel?: string | null;
+            completesSource?: boolean;
+            resultNote?: string | null;
+            code?: string | null;
+            requiresReview?: boolean;
+            /** Format: uuid */
+            reviewerId?: string | null;
+            returnReason?: string | null;
+            /** Format: int64 */
+            rev?: number;
+            /** Format: uuid */
+            sourceChannelId?: string | null;
+            sourceChannelName?: string | null;
+            sourceChannelAccessible?: boolean | null;
+            /** Format: uuid */
+            sourceAuthorId?: string | null;
+            /** Format: date-time */
+            sourceMessageAt?: string | null;
+            links?: components["schemas"]["TaskLinkDto"][] | null;
+            /** Format: date-time */
+            firstSubmittedAt?: string | null;
+            /** Format: date-time */
+            lastSubmittedAt?: string | null;
+            /** Format: int32 */
+            submitCount?: number;
+            reviewOverride?: boolean | null;
+            /** Format: date-time */
+            reviewAutoClosedAt?: string | null;
+            /** Format: int32 */
+            duePostponeCount?: number;
+            canEdit?: boolean | null;
+            allDay?: boolean;
+            /** Format: date-time */
+            remindAt?: string | null;
+            crmCustomFields?: {
+                [key: string]: string | null;
+            } | null;
+            assigneeName?: string | null;
+            sourceKey?: string | null;
+            primaryLinkLabel?: string | null;
+            primaryLinkEntityType?: string | null;
+        };
+        TaskLinkDto: {
+            entityType?: string | null;
+            /** Format: uuid */
+            entityId?: string;
+            label?: string | null;
+            targetState?: string | null;
+        };
         PagedResultOfRecordDto: {
             items?: components["schemas"]["RecordDto"][] | null;
             /** Format: int32 */
@@ -2111,18 +2231,6 @@ export interface components {
             data?: unknown;
             replace?: boolean;
             expectedValues?: unknown;
-        };
-        BatchDeleteRecordsRequest: {
-            ids?: string[] | null;
-        };
-        BatchUpdateRecordsRequest: {
-            items?: components["schemas"]["BatchUpdateItemRequest"][] | null;
-        };
-        BatchUpdateItemRequest: {
-            /** Format: uuid */
-            id?: string;
-            data?: unknown;
-            replace?: boolean;
         };
         ProblemDetails: {
             type?: string | null;
@@ -2439,6 +2547,14 @@ export interface components {
             endDate?: string | null;
             /** Format: date-time */
             createdAt?: string;
+            /** Format: uuid */
+            queueId?: string | null;
+            queueName?: string | null;
+            /** Format: int32 */
+            doneContacts?: number;
+            /** Format: uuid */
+            activeRunId?: string | null;
+            needsUpdate?: boolean;
         };
         CallSummaryAiDto: {
             /** Format: uuid */
@@ -2530,6 +2646,7 @@ export interface components {
             isInternal?: boolean;
             disposition?: string | null;
             failureReason?: components["schemas"]["FailureReasonDto"];
+            channel?: string | null;
         };
         FailureReasonDto: {
             reasonKey?: string | null;
@@ -2598,6 +2715,1016 @@ export interface components {
             outboundPhoneNumberId?: string | null;
             outboundPhoneNumberDidNumber?: string | null;
             agentCode?: string | null;
+        };
+        MessageDto: {
+            /** Format: uuid */
+            id?: string;
+            direction?: string | null;
+            senderType?: string | null;
+            senderName?: string | null;
+            messageType?: string | null;
+            content?: string | null;
+            status?: string | null;
+            attachments?: components["schemas"]["AttachmentDto"][] | null;
+            /** Format: date-time */
+            sentAt?: string | null;
+            failureReason?: string | null;
+            isInternal?: boolean;
+            productSnapshot?: string | null;
+            reactions?: components["schemas"]["MessageReactionDto"][] | null;
+            visibility?: string | null;
+            facebookCommentId?: string | null;
+            facebookParentCommentId?: string | null;
+            buttons?: components["schemas"]["MessageButtonDto"][] | null;
+            /** Format: uuid */
+            replyToMessageId?: string | null;
+            replyToSnippet?: string | null;
+            replyToSenderName?: string | null;
+            senderAvatarUrl?: string | null;
+            mentions?: components["schemas"]["MessageMentionDto"][] | null;
+            metadata?: string | null;
+            isRecalled?: boolean;
+            /** Format: date-time */
+            recalledAt?: string | null;
+            /** Format: uuid */
+            commentClusterId?: string | null;
+            senderExternalId?: string | null;
+            senderHandle?: string | null;
+        };
+        MessageMentionDto: {
+            uid?: string | null;
+            /** Format: int32 */
+            offset?: number;
+            /** Format: int32 */
+            length?: number;
+            name?: string | null;
+        };
+        MessageButtonDto: {
+            title?: string | null;
+            url?: string | null;
+        };
+        MessageReactionDto: {
+            emoji?: string | null;
+            actorType?: string | null;
+            actorId?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        AttachmentDto: {
+            /** Format: uuid */
+            id?: string;
+            fileName?: string | null;
+            /** Format: int64 */
+            fileSizeBytes?: number;
+            mimeType?: string | null;
+            storageKey?: string | null;
+            downloadUrl?: string | null;
+        };
+        SendMessageRequest: {
+            /** @enum {string} */
+            type?: "Text" | "Image" | "File" | "Audio" | "Video" | "Sticker" | "Location" | "SystemNote" | "Product" | "Comment" | "Contact";
+            content?: string | null;
+            storageKey?: string | null;
+            fileName?: string | null;
+            /** Format: int64 */
+            fileSizeBytes?: number | null;
+            mimeType?: string | null;
+            clientId?: string | null;
+            productSnapshot?: string | null;
+            visibility?: string | null;
+            mentions?: components["schemas"]["MentionRequest"][] | null;
+            /** Format: uuid */
+            replyToMessageId?: string | null;
+            /** Format: uuid */
+            commentClusterId?: string | null;
+            /** Format: uuid */
+            replyToCommentMessageId?: string | null;
+        };
+        MentionRequest: {
+            uid?: string | null;
+            /** Format: int32 */
+            offset?: number;
+            /** Format: int32 */
+            length?: number;
+        };
+        CursorResultOfConversationSummaryDto: {
+            items?: components["schemas"]["ConversationSummaryDto"][] | null;
+            nextCursor?: string | null;
+            hasMore?: boolean;
+            /** Format: int32 */
+            total?: number | null;
+        };
+        ConversationSummaryDto: {
+            /** Format: uuid */
+            id?: string;
+            contactName?: string | null;
+            contactAvatarUrl?: string | null;
+            channelType?: string | null;
+            channelAccountName?: string | null;
+            /** Format: uuid */
+            channelAccountId?: string | null;
+            status?: string | null;
+            /** Format: uuid */
+            assignedAgentId?: string | null;
+            assignedAgentName?: string | null;
+            lastMessagePreview?: string | null;
+            /** Format: date-time */
+            lastMessageAt?: string | null;
+            /** Format: int32 */
+            unreadCount?: number;
+            isBotHandling?: boolean;
+            isPinned?: boolean;
+            isMuted?: boolean;
+            /** Format: date-time */
+            mutedUntil?: string | null;
+            lastMessageDirection?: string | null;
+            lastMessageSenderName?: string | null;
+            kind?: string | null;
+            tags?: components["schemas"]["ConversationTagSummaryDto"][] | null;
+            channelStatus?: string | null;
+            channelWarning?: boolean;
+            priority?: string | null;
+            salesStage?: string | null;
+            adContext?: components["schemas"]["ConversationAdContextDto"];
+            postId?: string | null;
+            postTitle?: string | null;
+            isPostThread?: boolean;
+            /** Format: int32 */
+            unhandledClusterCount?: number | null;
+            extractedPhone?: string | null;
+            commentIntent?: string | null;
+            commentHandlingStatus?: string | null;
+            dealStatus?: string | null;
+            /** Format: double */
+            dealValue?: number | null;
+            /** Format: date-time */
+            dealClosedAt?: string | null;
+            /** Format: uuid */
+            linkedOrderId?: string | null;
+            linkedOrderCode?: string | null;
+            /** Format: date-time */
+            awaitingReplySince?: string | null;
+            /** Format: date-time */
+            snoozedUntil?: string | null;
+            noReplyNeeded?: boolean;
+            aiSentiment?: string | null;
+            aiIntent?: string | null;
+            isGroup?: boolean;
+            /** Format: int32 */
+            memberCount?: number;
+            memberAvatars?: string[] | null;
+            /** Format: int32 */
+            leadScore?: number | null;
+            alias?: string | null;
+            /** Format: date-time */
+            slaDueAt?: string | null;
+            slaApplicable?: boolean;
+            slaExcluded?: boolean;
+            slaExclusionReason?: string | null;
+            contactPhone?: string | null;
+            /** Format: uuid */
+            linkedCrmContactId?: string | null;
+            /** Format: uuid */
+            channelContactId?: string | null;
+            landingUrl?: string | null;
+            aiChip?: string | null;
+            lastMessageByBot?: boolean;
+            /** Format: date-time */
+            lastBotReplyAt?: string | null;
+            botKeepsChat?: boolean;
+            /** Format: date-time */
+            botHelpNeededAt?: string | null;
+            botHelpReason?: string | null;
+            /** Format: date-time */
+            followUpEndedAt?: string | null;
+        };
+        ConversationAdContextDto: {
+            adId?: string | null;
+            adTitle?: string | null;
+            adPhotoUrl?: string | null;
+            adCampaignId?: string | null;
+            adPlatform?: string | null;
+            adPostId?: string | null;
+        };
+        ConversationTagSummaryDto: {
+            /** Format: uuid */
+            id?: string;
+            name?: string | null;
+            color?: string | null;
+        };
+        PagedResultOfTicketSummaryDto: {
+            items?: components["schemas"]["TicketSummaryDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        TicketSummaryDto: {
+            /** Format: uuid */
+            id?: string;
+            subject?: string | null;
+            category?: string | null;
+            priority?: string | null;
+            status?: string | null;
+            /** Format: uuid */
+            contactId?: string;
+            contactName?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            assigneeName?: string | null;
+            /** Format: date-time */
+            firstResponseAt?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            dueDate?: string | null;
+            slaStatus?: string | null;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        TaskDetailDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            title?: string | null;
+            description?: string | null;
+            status?: string | null;
+            priority?: string | null;
+            /** Format: date */
+            startDate?: string | null;
+            /** Format: date */
+            dueDate?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            assigneeName?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            contactName?: string | null;
+            contactCode?: string | null;
+            /** Format: uuid */
+            opportunityId?: string | null;
+            opportunityName?: string | null;
+            opportunityCode?: string | null;
+            /** Format: uuid */
+            ticketId?: string | null;
+            ticketSubject?: string | null;
+            /** Format: uuid */
+            parentTaskId?: string | null;
+            parentTaskTitle?: string | null;
+            parentTaskCode?: string | null;
+            /** Format: int32 */
+            progress?: number;
+            customFields?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: date-time */
+            remindAt?: string | null;
+            /** Format: date-time */
+            reminderSentAt?: string | null;
+        };
+        CreateTaskRequest: {
+            title?: string | null;
+            description?: string | null;
+            status?: string | null;
+            priority?: string | null;
+            /** Format: date */
+            startDate?: string | null;
+            /** Format: date */
+            dueDate?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            /** Format: uuid */
+            opportunityId?: string | null;
+            /** Format: uuid */
+            ticketId?: string | null;
+            /** Format: uuid */
+            parentTaskId?: string | null;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
+            /** Format: date-time */
+            remindAt?: string | null;
+        };
+        PagedResultOfTaskSummaryDto: {
+            items?: components["schemas"]["TaskSummaryDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        TaskSummaryDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            title?: string | null;
+            status?: string | null;
+            priority?: string | null;
+            /** Format: date */
+            dueDate?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            assigneeName?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            contactName?: string | null;
+            /** Format: uuid */
+            opportunityId?: string | null;
+            opportunityName?: string | null;
+            /** Format: uuid */
+            ticketId?: string | null;
+            ticketSubject?: string | null;
+            /** Format: int32 */
+            progress?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
+            /** Format: date-time */
+            remindAt?: string | null;
+        };
+        PagedResultOfQuotationSummaryDto: {
+            items?: components["schemas"]["QuotationSummaryDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        QuotationSummaryDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            title?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            contactName?: string | null;
+            status?: string | null;
+            /** Format: double */
+            total?: number;
+            /** Format: date-time */
+            sentAt?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            convertedOrderCode?: string | null;
+            /** Format: uuid */
+            convertedOrderId?: string | null;
+            /** Format: uuid */
+            opportunityId?: string | null;
+            opportunityCode?: string | null;
+            opportunityTitle?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            assigneeName?: string | null;
+            /** Format: date */
+            validUntil?: string | null;
+        };
+        MoveOpportunityStageRequest: {
+            /** Format: uuid */
+            pipelineStageId?: string;
+        };
+        OpportunityDetailDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            name?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            contactName?: string | null;
+            /** Format: uuid */
+            leadId?: string | null;
+            leadName?: string | null;
+            /** Format: uuid */
+            pipelineStageId?: string;
+            pipelineStageName?: string | null;
+            pipelineStageColor?: string | null;
+            /** Format: double */
+            estimatedValue?: number | null;
+            /** Format: int32 */
+            probability?: number | null;
+            /** Format: date */
+            expectedCloseDate?: string;
+            /** Format: uuid */
+            assigneeId?: string;
+            assigneeName?: string | null;
+            description?: string | null;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
+            status?: string | null;
+            wonReason?: string | null;
+            lostReason?: string | null;
+            lostToCompetitor?: string | null;
+            /** Format: double */
+            actualValue?: number | null;
+            /** Format: date */
+            actualCloseDate?: string | null;
+            /** Format: date-time */
+            wonAt?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: int32 */
+            reopenCount?: number;
+            lastReopenReason?: string | null;
+            /** Format: date-time */
+            reopenedAt?: string | null;
+        };
+        OpportunityStatsDto: {
+            /** Format: int32 */
+            totalOpen?: number;
+            /** Format: int32 */
+            totalWon?: number;
+            /** Format: int32 */
+            totalLost?: number;
+            /** Format: double */
+            totalEstimatedValue?: number;
+            /** Format: double */
+            totalWonValue?: number;
+            /** Format: int32 */
+            newInPeriod?: number;
+            /** Format: double */
+            winRate?: number;
+            forecast?: components["schemas"]["OpportunityForecastDto"];
+            pipelineDistribution?: components["schemas"]["PipelineStageDistributionDto"][] | null;
+        };
+        PipelineStageDistributionDto: {
+            /** Format: uuid */
+            stageId?: string;
+            stageName?: string | null;
+            stageColor?: string | null;
+            /** Format: int32 */
+            count?: number;
+            /** Format: double */
+            totalValue?: number;
+        };
+        OpportunityForecastDto: {
+            /** Format: double */
+            weightedValue?: number;
+            /** Format: int32 */
+            openCount?: number;
+            /** Format: double */
+            totalOpenEstimatedValue?: number;
+        };
+        PagedResultOfOpportunitySummaryDto: {
+            items?: components["schemas"]["OpportunitySummaryDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        OpportunitySummaryDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            name?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            contactName?: string | null;
+            contactCompanyName?: string | null;
+            /** Format: uuid */
+            pipelineStageId?: string;
+            pipelineStageName?: string | null;
+            pipelineStageColor?: string | null;
+            /** Format: double */
+            estimatedValue?: number | null;
+            /** Format: int32 */
+            probability?: number | null;
+            /** Format: date */
+            expectedCloseDate?: string;
+            /** Format: uuid */
+            assigneeId?: string;
+            assigneeName?: string | null;
+            description?: string | null;
+            status?: string | null;
+            wonReason?: string | null;
+            lostReason?: string | null;
+            lostToCompetitor?: string | null;
+            /** Format: date-time */
+            wonAt?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            isOverdue?: boolean;
+            /** Format: int32 */
+            daysOverdue?: number | null;
+            /** Format: int32 */
+            quotationCount?: number;
+            /** Format: int32 */
+            contractCount?: number;
+            latestCommentText?: string | null;
+            /** Format: date-time */
+            latestCommentAt?: string | null;
+            /** Format: int32 */
+            reopenCount?: number;
+            contactPhone?: string | null;
+            campaignName?: string | null;
+            /** Format: date-time */
+            nextCallAt?: string | null;
+            /** Format: int32 */
+            callCount?: number;
+            lastDisposition?: string | null;
+            /** Format: date-time */
+            lastCalledAt?: string | null;
+            tags?: components["schemas"]["OpportunityTagDto"][] | null;
+            /** Format: date-time */
+            updatedAt?: string | null;
+        };
+        OpportunityTagDto: {
+            /** Format: uuid */
+            id?: string;
+            name?: string | null;
+            color?: string | null;
+        };
+        OpportunityChangesResult: {
+            items?: components["schemas"]["OpportunityChangeDto"][] | null;
+            nextCursor?: string | null;
+            hasMore?: boolean;
+        };
+        OpportunityChangeDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            /** Format: uuid */
+            pipelineId?: string;
+            /** Format: uuid */
+            pipelineStageId?: string;
+            /** Format: double */
+            estimatedValue?: number | null;
+            /** Format: int32 */
+            probability?: number | null;
+            /** Format: date */
+            expectedCloseDate?: string;
+            /** Format: uuid */
+            assigneeId?: string;
+            status?: string | null;
+            /** Format: date-time */
+            wonAt?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            isDeleted?: boolean;
+            /** Format: date-time */
+            deletedAt?: string | null;
+        };
+        PagedResultOfContractSummaryDto: {
+            items?: components["schemas"]["ContractSummaryDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        ContractSummaryDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            name?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            contactName?: string | null;
+            /** Format: uuid */
+            assigneeId?: string;
+            assigneeName?: string | null;
+            status?: string | null;
+            /** Format: double */
+            totalValue?: number;
+            /** Format: double */
+            totalWithVat?: number;
+            /** Format: date */
+            effectiveDate?: string | null;
+            /** Format: date */
+            expiryDate?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            convertedOrderCode?: string | null;
+            /** Format: uuid */
+            convertedOrderId?: string | null;
+            eSignStatus?: string | null;
+            eSignMethod?: string | null;
+            /** Format: date-time */
+            eSignDeadline?: string | null;
+            allowedActions?: string[] | null;
+            blockedReasons?: {
+                [key: string]: string;
+            } | null;
+            printTemplateName?: string | null;
+            ourSignerName?: string | null;
+            customerSignerName?: string | null;
+            /** Format: int32 */
+            documentCount?: number;
+        };
+        ContactChangesResult: {
+            items?: components["schemas"]["ContactChangeDto"][] | null;
+            nextCursor?: string | null;
+            hasMore?: boolean;
+        };
+        ContactChangeDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            contactType?: string | null;
+            lifecycleStage?: string | null;
+            city?: string | null;
+            provinceCode?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            /** Format: uuid */
+            branchId?: string | null;
+            /** Format: uuid */
+            sourceId?: string | null;
+            /** Format: int32 */
+            leadScore?: number;
+            leadTier?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            isDeleted?: boolean;
+            /** Format: date-time */
+            deletedAt?: string | null;
+        };
+        PagedResultOfContactSummaryDto: {
+            items?: components["schemas"]["ContactSummaryDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        ContactSummaryDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            contactType?: string | null;
+            fullName?: string | null;
+            email?: string | null;
+            phone?: string | null;
+            jobTitle?: string | null;
+            companyName?: string | null;
+            avatarUrl?: string | null;
+            tier?: string | null;
+            hasCustomerProfile?: boolean;
+            tags?: components["schemas"]["TagDto"][] | null;
+            /** Format: date-time */
+            createdAt?: string;
+            lifecycleStage?: string | null;
+            address?: string | null;
+            city?: string | null;
+            ward?: string | null;
+            assigneeName?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            pipelineStageName?: string | null;
+            pipelineStageColor?: string | null;
+            /** Format: int32 */
+            orderCount?: number;
+            /** Format: int32 */
+            dealCount?: number;
+            /** Format: double */
+            topDealValue?: number | null;
+            topDealStage?: string | null;
+            topDealStageColor?: string | null;
+            /** Format: date */
+            topDealCloseDate?: string | null;
+            /** Format: uuid */
+            topDealId?: string | null;
+            provinceCode?: string | null;
+            customerStatus?: string | null;
+            groupName?: string | null;
+            /** Format: date-time */
+            lastActivityAt?: string | null;
+            groupIcon?: string | null;
+            groupColor?: string | null;
+            statusLabel?: string | null;
+            statusIcon?: string | null;
+            statusColor?: string | null;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
+            /** Format: uuid */
+            sourceId?: string | null;
+            /** Format: date-time */
+            assignedAt?: string | null;
+            /** Format: int32 */
+            leadScore?: number;
+            leadTier?: string | null;
+            latestCommentText?: string | null;
+            /** Format: date-time */
+            latestCommentAt?: string | null;
+            notes?: string | null;
+            sourceName?: string | null;
+            phone2?: string | null;
+            phone3?: string | null;
+            /** Format: date */
+            dob?: string | null;
+            channelOrigin?: components["schemas"]["ContactChannelOriginDto"];
+            chatSummary?: components["schemas"]["ContactChatSummaryDto"];
+            /** Format: date-time */
+            nextActivityAt?: string | null;
+            nextActivityKind?: string | null;
+            nextActivityTitle?: string | null;
+            /** Format: uuid */
+            contactStatusId?: string | null;
+            /** Format: uuid */
+            branchId?: string | null;
+            branchName?: string | null;
+            /** Format: int32 */
+            slaStage?: number;
+            /** Format: date-time */
+            slaContactedAt?: string | null;
+            /** Format: date-time */
+            updatedAt?: string | null;
+            importBatches?: components["schemas"]["ImportBatchRefDto"][] | null;
+        };
+        ImportBatchRefDto: {
+            /** Format: uuid */
+            id?: string;
+            name?: string | null;
+        };
+        ContactChatSummaryDto: {
+            /** Format: int32 */
+            openCount?: number;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            unreadCount?: number;
+            /** Format: date-time */
+            lastMessageAt?: string | null;
+            lastMessagePreview?: string | null;
+            lastMessageDirection?: string | null;
+            lastChannelType?: string | null;
+            /** Format: int32 */
+            awaitingReplyMinutes?: number | null;
+            slaBreached?: boolean;
+            botHandling?: boolean;
+            linkedOrderCodes?: string[] | null;
+            conversationTags?: string[] | null;
+        };
+        ContactChannelOriginDto: {
+            channelType?: string | null;
+            channelAccountName?: string | null;
+            /** Format: int32 */
+            otherAccountCount?: number;
+        };
+        TagDto: {
+            /** Format: uuid */
+            id?: string;
+            name?: string | null;
+            color?: string | null;
+        };
+        ContactDetailDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            contactType?: string | null;
+            fullName?: string | null;
+            email?: string | null;
+            phone?: string | null;
+            jobTitle?: string | null;
+            companyName?: string | null;
+            website?: string | null;
+            avatarUrl?: string | null;
+            gender?: string | null;
+            /** Format: date */
+            dob?: string | null;
+            address?: string | null;
+            city?: string | null;
+            country?: string | null;
+            identityNumber?: string | null;
+            /** Format: date */
+            identityIssuedDate?: string | null;
+            identityIssuedPlace?: string | null;
+            ward?: string | null;
+            phone2?: string | null;
+            phone3?: string | null;
+            linkedinUrl?: string | null;
+            tier?: string | null;
+            isDecisionMaker?: boolean;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
+            sourceRef?: string | null;
+            tags?: components["schemas"]["TagDto"][] | null;
+            customerProfile?: components["schemas"]["CustomerProfileDto"];
+            supplierInfo?: components["schemas"]["SupplierInfoRefDto"];
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            lifecycleStage?: string | null;
+            /** Format: uuid */
+            industryId?: string | null;
+            /** Format: uuid */
+            sourceId?: string | null;
+            /** Format: uuid */
+            customerGroupId?: string | null;
+            contactPersonName?: string | null;
+            contactPersonPhone?: string | null;
+            contactPersonRelationship?: string | null;
+            provinceCode?: string | null;
+            districtCode?: string | null;
+            wardCode?: string | null;
+            notes?: string | null;
+            groupName?: string | null;
+            groupIcon?: string | null;
+            groupColor?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            assigneeName?: string | null;
+            /** Format: date-time */
+            assignedAt?: string | null;
+            statusLabel?: string | null;
+            statusIcon?: string | null;
+            statusColor?: string | null;
+            /** Format: uuid */
+            contactStatusId?: string | null;
+            /** Format: uuid */
+            branchId?: string | null;
+            branchName?: string | null;
+            taxCode?: string | null;
+            bankAccountNumber?: string | null;
+            bankName?: string | null;
+            bankBranch?: string | null;
+            /** Format: int32 */
+            leadScore?: number;
+            leadTier?: string | null;
+            /** Format: uuid */
+            referralCodeId?: string | null;
+            referralCodeKind?: string | null;
+            referralCode?: string | null;
+            firstTouch?: components["schemas"]["ContactFirstTouchDto"];
+            /** Format: uuid */
+            campaignId?: string | null;
+            campaignName?: string | null;
+            /** Format: uuid */
+            campaignTouchpointId?: string | null;
+            campaignTouchpointName?: string | null;
+            /** Format: date-time */
+            campaignTouchedAt?: string | null;
+            provinceSource?: string | null;
+            region?: string | null;
+        };
+        ContactFirstTouchDto: {
+            /** Format: uuid */
+            intakeEventId?: string;
+            /** Format: date-time */
+            receivedAt?: string | null;
+            doorType?: string | null;
+            doorName?: string | null;
+            /** Format: uuid */
+            sourceId?: string | null;
+            sourceRaw?: string | null;
+            utmSource?: string | null;
+            utmMedium?: string | null;
+            utmCampaign?: string | null;
+            landingUrl?: string | null;
+            referralRaw?: string | null;
+            referralMatch?: string | null;
+            adPlatform?: string | null;
+            adCampaignId?: string | null;
+            adsetId?: string | null;
+            adId?: string | null;
+        };
+        SupplierInfoRefDto: {
+            /** Format: uuid */
+            supplierId?: string;
+            supplierName?: string | null;
+            supplierCode?: string | null;
+        };
+        CustomerProfileDto: {
+            /** Format: uuid */
+            id?: string;
+            tier?: string | null;
+            customerStatus?: string | null;
+            /** Format: double */
+            lifetimeValue?: number;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        CreateContactRequest: {
+            contactType?: string | null;
+            fullName?: string | null;
+            email?: string | null;
+            phone?: string | null;
+            jobTitle?: string | null;
+            companyName?: string | null;
+            website?: string | null;
+            gender?: string | null;
+            /** Format: date */
+            dob?: string | null;
+            address?: string | null;
+            city?: string | null;
+            country?: string | null;
+            identityNumber?: string | null;
+            /** Format: date */
+            identityIssuedDate?: string | null;
+            identityIssuedPlace?: string | null;
+            ward?: string | null;
+            phone2?: string | null;
+            phone3?: string | null;
+            linkedinUrl?: string | null;
+            isDecisionMaker?: boolean;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
+            code?: string | null;
+            /** Format: uuid */
+            sourceId?: string | null;
+            sourceChannelType?: string | null;
+            /** Format: uuid */
+            branchId?: string | null;
+            keepUnassigned?: boolean;
+            lifecycleStage?: string | null;
+            /** Format: uuid */
+            assigneeId?: string | null;
+            taxCode?: string | null;
+            bankAccountNumber?: string | null;
+            bankName?: string | null;
+            bankBranch?: string | null;
+            /** Format: uuid */
+            referralCodeId?: string | null;
+            /** Format: uuid */
+            industryId?: string | null;
+            /** Format: uuid */
+            customerGroupId?: string | null;
+            tagIds?: string[] | null;
+            provinceCode?: string | null;
+            districtCode?: string | null;
+            wardCode?: string | null;
+            notes?: string | null;
+            contactPersonName?: string | null;
+            contactPersonPhone?: string | null;
+            contactPersonRelationship?: string | null;
+        };
+        PagedResultOfWorkspaceActivityDto: {
+            items?: components["schemas"]["WorkspaceActivityDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        WorkspaceActivityDto: {
+            /** Format: uuid */
+            id?: string;
+            activityType?: string | null;
+            title?: string | null;
+            description?: string | null;
+            /** Format: uuid */
+            contactId?: string | null;
+            contactName?: string | null;
+            sourceService?: string | null;
+            /** Format: uuid */
+            actorId?: string | null;
+            /** Format: date-time */
+            occurredAt?: string;
         };
         RouteDtoPagedResult: {
             items?: components["schemas"]["RouteDto"][] | null;
@@ -2799,116 +3926,6 @@ export interface components {
             /** Format: double */
             amount?: number;
         };
-        DailyPlanSuggestionDto: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: date */
-            suggestedDate?: string;
-            /** Format: uuid */
-            outletId?: string;
-            /** Format: uuid */
-            employeeId?: string | null;
-            visitFrequency?: string | null;
-            /** Format: int32 */
-            daysSinceLastVisit?: number;
-            priority?: string | null;
-            status?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-        };
-        MyWeekScheduleDto: {
-            days?: components["schemas"]["MyWeekDayDto"][] | null;
-        };
-        MyWeekDayDto: {
-            /** Format: int32 */
-            dayOfWeek?: number;
-            routes?: components["schemas"]["MyWeekRouteDto"][] | null;
-        };
-        MyWeekRouteDto: {
-            /** Format: uuid */
-            routeId?: string;
-            routeCode?: string | null;
-            name?: string | null;
-            /** Format: int32 */
-            stopCount?: number;
-            roleType?: string | null;
-        };
-        MyVisitDto: {
-            /** Format: date */
-            date?: string;
-            /** Format: uuid */
-            outletId?: string;
-            outletName?: string | null;
-            address?: string | null;
-            /** Format: double */
-            gpsLat?: number | null;
-            /** Format: double */
-            gpsLng?: number | null;
-            /** Format: uuid */
-            routeId?: string;
-            routeCode?: string | null;
-            /** Format: int32 */
-            visitOrder?: number;
-            status?: string | null;
-            /** Format: date-time */
-            checkinAt?: string | null;
-            /** Format: date-time */
-            checkoutAt?: string | null;
-            notes?: string | null;
-        };
-        DmsMyDayPlanDto: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            employeeId?: string;
-            /** Format: date */
-            planDate?: string;
-            status?: string | null;
-            notes?: string | null;
-            routes?: components["schemas"]["RouteSummary"][] | null;
-            /** Format: int32 */
-            totalStops?: number;
-            /** Format: int32 */
-            completedStops?: number;
-            /** Format: int32 */
-            skippedStops?: number;
-            stops?: components["schemas"]["DmsMyDayStopDto"][] | null;
-        };
-        DmsMyDayStopDto: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            routeStopId?: string | null;
-            /** Format: uuid */
-            routeId?: string | null;
-            routeName?: string | null;
-            /** Format: uuid */
-            outletId?: string;
-            outletName?: string | null;
-            outletAddress?: string | null;
-            /** Format: int32 */
-            stopSequence?: number;
-            status?: string | null;
-            /** Format: date-time */
-            checkinAt?: string | null;
-            /** Format: date-time */
-            checkoutAt?: string | null;
-            skipReason?: string | null;
-            /** Format: int32 */
-            orderCount?: number;
-            /** Format: double */
-            checklistScore?: number | null;
-            /** Format: double */
-            gpsLat?: number | null;
-            /** Format: double */
-            gpsLng?: number | null;
-        };
-        RouteSummary: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            name?: string | null;
-        };
         DailyPlanDto: {
             /** Format: uuid */
             id?: string;
@@ -2925,12 +3942,11 @@ export interface components {
             /** Format: int32 */
             totalStops?: number;
         };
-        UnassignedEmployeeDto: {
+        RouteSummary: {
             /** Format: uuid */
-            employeeId?: string;
-            employeeCode?: string | null;
-            fullName?: string | null;
-            roleType?: string | null;
+            id?: string;
+            code?: string | null;
+            name?: string | null;
         };
         DailyPlanDtoPagedResult: {
             items?: components["schemas"]["DailyPlanDto"][] | null;
@@ -3233,6 +4249,474 @@ export interface components {
             readonly totalPages?: number;
             readonly hasNextPage?: boolean;
             readonly hasPreviousPage?: boolean;
+        };
+        MemberDetailDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            branchId: string;
+            /** Format: uuid */
+            contactId: string;
+            memberCode: string | null;
+            fullName: string | null;
+            phone: string | null;
+            email?: string | null;
+            /** Format: date */
+            dateOfBirth?: string | null;
+            gender?: string | null;
+            avatarUrl?: string | null;
+            /** Format: date */
+            joinedDate: string;
+            notes?: string | null;
+            isActive: boolean;
+            subscriptions: components["schemas"]["SubscriptionSummaryDto"][] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            identityNumber?: string | null;
+            /** Format: date */
+            identityIssuedDate?: string | null;
+            identityIssuedPlace?: string | null;
+            ward?: string | null;
+            address?: string | null;
+            city?: string | null;
+            country?: string | null;
+            phone2?: string | null;
+            phone3?: string | null;
+            /** Format: uuid */
+            assignedStaffId?: string | null;
+            assignedStaffName?: string | null;
+            assignedStaffCode?: string | null;
+            /** Format: uuid */
+            industryId?: string | null;
+            industryName?: string | null;
+            /** Format: uuid */
+            customerGroupId?: string | null;
+            customerGroupName?: string | null;
+            /** Format: uuid */
+            sourceId?: string | null;
+            sourceName?: string | null;
+            /** Format: uuid */
+            referredByMemberId?: string | null;
+            referredByMemberName?: string | null;
+            referredByMemberCode?: string | null;
+            cardCode?: string | null;
+            branchName?: string | null;
+            contactPersonName?: string | null;
+            contactPersonPhone?: string | null;
+            contactPersonRelationship?: string | null;
+            deviceEmployeeNo?: string | null;
+            taxCode?: string | null;
+            devicePin?: string | null;
+            appAccountWarning?: string | null;
+            contactSyncWarning?: string | null;
+            tagIds?: string[] | null;
+            tagSyncWarning?: string | null;
+        };
+        SubscriptionSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            contractCode: string | null;
+            packageName: string | null;
+            packageType: string | null;
+            status: string | null;
+            /** Format: date */
+            startDate?: string | null;
+            /** Format: date */
+            endDate?: string | null;
+            /** Format: int32 */
+            sessionsTotal?: number | null;
+            /** Format: int32 */
+            sessionsUsed?: number | null;
+            /** Format: double */
+            pricePaid: number;
+            /** Format: date-time */
+            createdAt: string;
+            isGroup: boolean;
+            /** Format: int32 */
+            maxMembers: number;
+            /** Format: int32 */
+            groupMemberCount?: number | null;
+            groupRole?: string | null;
+            /** Format: uuid */
+            ptId?: string | null;
+            approvalStatus: string | null;
+            activationStatus: string | null;
+            /** Format: double */
+            debtRemaining: number;
+            /** Format: double */
+            totalPaid: number;
+        };
+        PagedResultOfMemberSummaryDto: {
+            items?: components["schemas"]["MemberSummaryDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        MemberSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            branchId: string;
+            /** Format: uuid */
+            contactId: string;
+            memberCode: string | null;
+            fullName: string | null;
+            phone: string | null;
+            email?: string | null;
+            avatarUrl?: string | null;
+            /** Format: date */
+            joinedDate: string;
+            isActive: boolean;
+            activeSubscriptionType?: string | null;
+            /** Format: date */
+            activeSubscriptionStartDate?: string | null;
+            /** Format: date */
+            activeSubscriptionEndDate?: string | null;
+            /** Format: uuid */
+            sourceId?: string | null;
+            sourceName?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            assignedStaffId?: string | null;
+            assignedStaffName?: string | null;
+            assignedStaffCode?: string | null;
+            /** Format: date */
+            dateOfBirth?: string | null;
+            gender?: string | null;
+            isGroupMembership: boolean;
+            groupRole?: string | null;
+            groupContractCode?: string | null;
+            groupPackageName?: string | null;
+            /** Format: int32 */
+            groupMemberCount?: number | null;
+            /** Format: int32 */
+            groupMaxMembers?: number | null;
+            branchName?: string | null;
+            address?: string | null;
+            industryName?: string | null;
+            customerGroupName?: string | null;
+            contactPersonName?: string | null;
+            contactPersonPhone?: string | null;
+            contactPersonRelationship?: string | null;
+            /** Format: date */
+            standardExpiry?: string | null;
+            /** Format: date */
+            classExpiry?: string | null;
+            /** Format: date */
+            ptExpiry?: string | null;
+            trainingBranchNames?: string[] | null;
+            trainingAllBranches: boolean;
+            memberDisplayStatus?: string | null;
+            taxCode?: string | null;
+            /** Format: double */
+            totalSales: number;
+            /** Format: double */
+            totalPaid: number;
+            /** Format: double */
+            totalDebt: number;
+            /** Format: date */
+            lastCheckinDate?: string | null;
+            /** Format: int32 */
+            daysSinceLastCheckin?: number | null;
+            loyaltyTierName?: string | null;
+            identityNumber?: string | null;
+            /** Format: date */
+            identityIssuedDate?: string | null;
+            identityIssuedPlace?: string | null;
+            notes?: string | null;
+            cardCode?: string | null;
+            devicePin?: string | null;
+            city?: string | null;
+            district?: string | null;
+            ward?: string | null;
+            phone2?: string | null;
+            phone3?: string | null;
+            referrerName?: string | null;
+            referrerMemberCode?: string | null;
+            createdByName?: string | null;
+            hasCardCredential: boolean;
+            hasFaceCredential: boolean;
+            hasFingerprintCredential: boolean;
+        };
+        ContractsPagedResultOfContractSummaryDto: {
+            items?: components["schemas"]["ContractsContractSummaryDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        ContractsContractSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            branchId: string;
+            branchName?: string | null;
+            contractCode: string | null;
+            /** Format: uuid */
+            gymProfileId: string;
+            memberCode: string | null;
+            memberName: string | null;
+            packageName: string | null;
+            packageType: string | null;
+            status: string | null;
+            /** Format: date */
+            scheduledStartDate?: string | null;
+            /** Format: uuid */
+            saleStaffId?: string | null;
+            saleStaffName?: string | null;
+            /** Format: date */
+            startDate?: string | null;
+            /** Format: date */
+            endDate?: string | null;
+            /** Format: int32 */
+            sessionsTotal?: number | null;
+            /** Format: int32 */
+            sessionsUsed: number;
+            /** Format: double */
+            totalPaid: number;
+            /** Format: double */
+            debtRemaining: number;
+            /** Format: date */
+            contractDate?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: double */
+            discountPercent?: number | null;
+            /** Format: double */
+            totalDiscountAmount: number;
+            activationStatus?: string | null;
+            category?: components["schemas"]["ContractCategoryDto"];
+            /** Format: double */
+            originalPrice: number;
+            /** Format: double */
+            totalWithVat: number;
+            /** Format: int32 */
+            durationMonths?: number | null;
+            /** Format: int32 */
+            durationDays: number;
+            isRenewal: boolean;
+            /** Format: uuid */
+            ptId?: string | null;
+            ptStaffName?: string | null;
+            orderChannel: string | null;
+            memberUrl?: string | null;
+            /** Format: date */
+            registrationDate?: string | null;
+            trainingBranchNames?: string[] | null;
+            trainingAllBranches: boolean;
+            saleStaffCode?: string | null;
+            ptStaffCode?: string | null;
+            searchMatches?: components["schemas"]["ContractSearchMatchDto"][] | null;
+            packageUnitSnapshot?: string | null;
+            /** Format: int32 */
+            bonusMonths: number;
+            /** Format: int32 */
+            bonusDays: number;
+            /** Format: int32 */
+            bonusSessions: number;
+            /** Format: double */
+            serviceValue?: number | null;
+            /** Format: double */
+            allocationBaseSnapshot?: number | null;
+            /** Format: double */
+            carriedValueAmount: number;
+            /** Format: double */
+            pureDiscountAmount: number;
+            carriedFromContractCode?: string | null;
+            relationFrom?: components["schemas"]["ContractRelationDto"];
+            relationTo?: components["schemas"]["ContractRelationDto"];
+            /** Format: double */
+            extensionValue: number;
+            isBranchTransfer: boolean;
+            isBranchTransferTarget: boolean;
+            isSessionExhausted: boolean;
+            approvalStatus: string | null;
+            /** Format: date */
+            memberDateOfBirth?: string | null;
+            memberPhone?: string | null;
+            memberEmail?: string | null;
+            memberAddress?: string | null;
+            memberGender?: string | null;
+            memberGroupName?: string | null;
+            memberSource?: string | null;
+            memberDevicePin?: string | null;
+            memberCardCode?: string | null;
+            contractKind: string | null;
+            /** Format: date-time */
+            activatedAt?: string | null;
+            notes?: string | null;
+            promotionName?: string | null;
+            isSigned: boolean;
+            /** Format: date-time */
+            signedAt?: string | null;
+            signedByName?: string | null;
+            createdByName?: string | null;
+            updatedByName?: string | null;
+            /** Format: date-time */
+            updatedAt?: string | null;
+            /** Format: int32 */
+            maxMembers: number;
+            groupMemberNames?: string[] | null;
+            /** Format: double */
+            remainingValue: number;
+            /** Format: double */
+            usedValue: number;
+            /** Format: double */
+            allocationPerUnit?: number | null;
+            /** Format: int32 */
+            consumedFreezeDays: number;
+            invoiceRequested: boolean;
+            invoiceTaxCode?: string | null;
+            invoiceCompanyName?: string | null;
+            invoiceAddress?: string | null;
+            invoiceBuyerName?: string | null;
+            invoiceEmail?: string | null;
+            autoRenewStatus?: string | null;
+            memberForeignPhone?: string | null;
+        };
+        ContractRelationDto: {
+            kind: string | null;
+            /** Format: uuid */
+            contractId: string;
+            contractCode: string | null;
+        };
+        ContractSearchMatchDto: {
+            memberName: string | null;
+            memberCode: string | null;
+            matchedField: string | null;
+            isGroupMember: boolean;
+        };
+        ContractCategoryDto: {
+            /** Format: uuid */
+            id: string;
+            name: string | null;
+            description?: string | null;
+            color?: string | null;
+            isSystem: boolean;
+            code?: string | null;
+        };
+        PagedResultOfCheckInDto: {
+            items?: components["schemas"]["CheckInDto"][] | null;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            /** Format: int32 */
+            readonly totalPages?: number;
+            readonly hasNextPage?: boolean;
+            readonly hasPreviousPage?: boolean;
+        };
+        CheckInDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            branchId?: string | null;
+            /** Format: uuid */
+            gymProfileId: string;
+            memberCode: string | null;
+            memberName: string | null;
+            checkinType: string | null;
+            credentialType?: string | null;
+            /** Format: date-time */
+            checkinTime: string;
+            /** Format: date-time */
+            checkoutTime?: string | null;
+            isValid: boolean;
+            invalidReason?: string | null;
+            isManualOverride: boolean;
+            deviceName?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            zoneId?: string | null;
+            accessDecision?: string | null;
+            denyReason?: string | null;
+            /** Format: uuid */
+            ticketId?: string | null;
+            ticketCode?: string | null;
+            guestName?: string | null;
+            guestPhone?: string | null;
+            /** Format: uuid */
+            subscriptionId?: string | null;
+            contractCode?: string | null;
+            packageName?: string | null;
+            avatarKey?: string | null;
+            branchName?: string | null;
+            avatarUrl?: string | null;
+            subscriptionStatus?: string | null;
+            /** Format: date */
+            subscriptionExpireDate?: string | null;
+            /** Format: int32 */
+            subscriptionTotalSessions?: number | null;
+            /** Format: int32 */
+            subscriptionUsedSessions?: number | null;
+            packageMode?: string | null;
+            /** Format: int32 */
+            sessionsRemainingSnapshot?: number | null;
+            /** Format: uuid */
+            ptId?: string | null;
+            ptName?: string | null;
+            /** Format: int32 */
+            sessionsDeducted?: number | null;
+            serviceCode?: string | null;
+            checkinSource?: string | null;
+            notes?: string | null;
+            packageType?: string | null;
+            /** Format: int32 */
+            groupMemberAllocation?: number | null;
+            /** Format: int32 */
+            groupMemberRemaining?: number | null;
+            hasPhoto: boolean;
+            photoUrl?: string | null;
+            registeredFaceUrl?: string | null;
+            phone?: string | null;
+            /** Format: double */
+            debtRemaining?: number | null;
+            /** Format: int32 */
+            checkinCountToday?: number | null;
+            memberNote?: string | null;
+            contractNote?: string | null;
+            packageNote?: string | null;
+            ptCode?: string | null;
+            ptAvatarUrl?: string | null;
+            gymHours?: string | null;
+            saleStaffName?: string | null;
+            /** Format: int32 */
+            daysRemaining?: number | null;
+            /** Format: date */
+            subscriptionStartDate?: string | null;
+            countForCommission: boolean;
+            commissionRemovedReason?: string | null;
+            /** Format: date-time */
+            commissionChangedAt?: string | null;
+            commissionChangedByName?: string | null;
+            activeRentals?: components["schemas"]["CheckInActiveRentalDto"][] | null;
+        };
+        CheckInActiveRentalDto: {
+            /** Format: uuid */
+            rentalId: string;
+            lockerNumber?: string | null;
+            itemsSummary?: string | null;
+            /** Format: int32 */
+            itemQuantity: number;
         };
         PagedResultOfAttendanceRawPunchDto: {
             items?: components["schemas"]["AttendanceRawPunchDto"][] | null;
@@ -3544,19 +5028,6 @@ export interface components {
             fromName?: string | null;
             fromEmail?: string | null;
         };
-        EmailMergeVariableGroupDto: {
-            scope?: string | null;
-            label?: string | null;
-            source?: string | null;
-            variables?: components["schemas"]["EmailMergeVariableDto"][] | null;
-        };
-        EmailMergeVariableDto: {
-            token?: string | null;
-            key?: string | null;
-            label?: string | null;
-            example?: string | null;
-            isAlias?: boolean;
-        };
         PagedResultOfEmailCampaignDto: {
             items?: components["schemas"]["EmailCampaignDto"][] | null;
             /** Format: int32 */
@@ -3795,37 +5266,20 @@ export interface components {
             /** Format: date-time */
             createdAt?: string;
         };
-        CompletedIntentDto: {
+        ReportExportStatusDto: {
             /** Format: uuid */
-            paymentIntentId?: string;
-            /** Format: uuid */
-            workspaceId?: string;
-            payerType?: string | null;
-            /** Format: uuid */
-            payerId?: string;
-            referenceType?: string | null;
-            /** Format: uuid */
-            referenceId?: string;
-            /** Format: int64 */
-            amount?: number;
-            /** Format: int64 */
-            netAmount?: number;
-            currency?: string | null;
-            providerCode?: string | null;
-            providerTransactionId?: string | null;
+            jobId?: string;
+            status?: string | null;
+            downloadUrl?: string | null;
             /** Format: date-time */
-            paidAt?: string;
-            /** Format: uuid */
-            dbTransactionId?: string;
-            providerApprovalCode?: string | null;
-            paymentInstrument?: string | null;
-            paymentInstrumentDetail?: string | null;
-            metadata?: {
-                [key: string]: string;
-            } | null;
-            recurringContractNo?: string | null;
-            /** Format: int32 */
-            recurringPeriodNum?: number | null;
+            expiresAt?: string | null;
+            errorMessage?: string | null;
+            /** Format: date-time */
+            createdAt?: string;
+            reportType?: string | null;
+            format?: string | null;
+            supportedFormats?: string[] | null;
+            downloadBlockedReason?: string | null;
         };
         BarcodeProductDto: {
             /** Format: uuid */
@@ -3952,6 +5406,7 @@ export interface components {
             variantName?: string | null;
             /** Format: uuid */
             branchId?: string | null;
+            imageUrl?: string | null;
         };
         ProductBranchStockDto: {
             /** Format: uuid */
@@ -4042,6 +5497,9 @@ export interface components {
             customFields?: {
                 [key: string]: unknown;
             } | null;
+            invoiceName?: string | null;
+            /** Format: double */
+            purchasePrice?: number | null;
         };
         LocationRefDto: {
             /** Format: uuid */
@@ -4211,6 +5669,8 @@ export interface components {
             /** Format: int32 */
             durationMonths?: number | null;
             packageServicesJson?: string | null;
+            /** Format: double */
+            purchasePrice?: number | null;
         };
         ProductUnitConversionDto: {
             /** Format: uuid */
@@ -4466,10 +5926,41 @@ export interface components {
             deliveredAt?: string | null;
             idempotentReplay?: boolean;
             shippingPlan?: components["schemas"]["OrderShippingPlanDto"];
+            vouchers?: components["schemas"]["OrderVoucherDto"][] | null;
+            discountBreakdown?: components["schemas"]["OrderDiscountBreakdownDto"];
             /** Format: double */
             readonly discountAmount?: number;
             /** Format: double */
             readonly taxAmount?: number;
+        };
+        OrderDiscountBreakdownDto: {
+            /** Format: double */
+            lineManual?: number;
+            /** Format: double */
+            linePromo?: number;
+            /** Format: double */
+            orderPromo?: number;
+            /** Format: double */
+            voucher?: number;
+            /** Format: double */
+            orderManual?: number;
+            /** Format: double */
+            points?: number;
+            /** Format: double */
+            readonly total?: number;
+        };
+        OrderVoucherDto: {
+            code?: string | null;
+            effect?: string | null;
+            discountKind?: string | null;
+            /** Format: double */
+            discountValue?: number | null;
+            /** Format: double */
+            discountAmount?: number;
+            /** Format: double */
+            shippingDiscount?: number;
+            /** Format: double */
+            valueAmount?: number;
         };
         OrderShippingPlanDto: {
             carrierCode?: string | null;
@@ -4489,6 +5980,10 @@ export interface components {
             estimatedFee?: number | null;
             freeshipCode?: string | null;
             note?: string | null;
+            senderName?: string | null;
+            senderPhone?: string | null;
+            /** Format: uuid */
+            pickupAddressId?: string | null;
         };
         PreOrderChildOrderDto: {
             /** Format: uuid */
@@ -4546,6 +6041,7 @@ export interface components {
             mode?: string | null;
             /** Format: double */
             amount?: number;
+            discountAfterVat?: boolean;
         };
         OrderDiscountDto: {
             type?: string | null;
@@ -4606,6 +6102,14 @@ export interface components {
             skuId?: string | null;
             lots?: components["schemas"]["OrderItemReturnLotDto"][] | null;
             priceIncludesVat?: boolean;
+            /** Format: double */
+            promoDiscountAmount?: number;
+            /** Format: double */
+            totalBeforeOrderDiscount?: number | null;
+            /** Format: double */
+            taxBeforeOrderDiscount?: number | null;
+            /** Format: double */
+            conversionToBase?: number;
         };
         OrderItemReturnLotDto: {
             /** Format: uuid */
@@ -4852,6 +6356,104 @@ export interface components {
             /** Format: double */
             debtAmount?: number;
         };
+        OpenApiCustomFieldDto: {
+            code?: string | null;
+            name?: string | null;
+            type?: string | null;
+            required?: boolean;
+            defaultValue?: string | null;
+            options?: components["schemas"]["CustomFieldOptionDto"][] | null;
+        };
+        CustomFieldOptionDto: {
+            value?: string | null;
+            label?: string | null;
+        };
+        OpenApiCustomerSourceDto: {
+            code?: string | null;
+            name?: string | null;
+            isDefault?: boolean;
+        };
+        DistrictDto: {
+            code?: string | null;
+            name?: string | null;
+            nameEn?: string | null;
+            provinceCode?: string | null;
+        };
+        ProvinceDto: {
+            code?: string | null;
+            name?: string | null;
+            nameEn?: string | null;
+        };
+        OpenApiBranchDto: {
+            /** Format: uuid */
+            id?: string;
+            code?: string | null;
+            name?: string | null;
+            isDefault?: boolean;
+        };
+        RecordOpenApiOrderPaymentRequest: {
+            /** Format: double */
+            amount?: number;
+            method?: string | null;
+            /** Format: date-time */
+            paidAt?: string | null;
+            reference?: string | null;
+        };
+        CancelOpenApiOrderRequest: {
+            reason?: string | null;
+        };
+        CreateOpenApiPreOrderRequest: {
+            externalOrderId?: string | null;
+            /** Format: uuid */
+            branchId?: string | null;
+            customer?: components["schemas"]["OpenApiOrderCustomerRequest"];
+            items?: components["schemas"]["OpenApiOrderItemRequest"][] | null;
+            /** Format: double */
+            depositAmount?: number | null;
+            depositPaymentMethod?: string | null;
+            /** Format: date-time */
+            expectedDeliveryDate?: string | null;
+            /** Format: double */
+            shippingFee?: number | null;
+            /** Format: double */
+            codAmount?: number | null;
+            notes?: string | null;
+            deliveryName?: string | null;
+            deliveryPhone?: string | null;
+            deliveryAddressLine?: string | null;
+            deliveryProvince?: string | null;
+            deliveryDistrict?: string | null;
+            deliveryWard?: string | null;
+            /** Format: date-time */
+            orderDate?: string | null;
+            customerSource?: string | null;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
+            /** Format: double */
+            discountAmount?: number | null;
+            /** Format: double */
+            shippingDiscount?: number | null;
+            deliveryProvinceCode?: string | null;
+            deliveryDistrictCode?: string | null;
+            deliveryWardCode?: string | null;
+        };
+        OpenApiOrderItemRequest: {
+            /** Format: uuid */
+            productId?: string | null;
+            sku?: string | null;
+            /** Format: double */
+            quantity?: number;
+            /** Format: double */
+            unitPrice?: number | null;
+            note?: string | null;
+            unitCode?: string | null;
+        };
+        OpenApiOrderCustomerRequest: {
+            fullName?: string | null;
+            phone?: string | null;
+            email?: string | null;
+        };
         OpenApiOrderStatusDto: {
             /** Format: uuid */
             orderId?: string;
@@ -4874,6 +6476,24 @@ export interface components {
             /** Format: date-time */
             updatedAt?: string | null;
             idempotentReplay?: boolean;
+            orderType?: string | null;
+            /** Format: double */
+            depositAmount?: number;
+            /** Format: date-time */
+            expectedDeliveryDate?: string | null;
+            convertedOrders?: components["schemas"]["OpenApiConvertedOrderDto"][] | null;
+            /** Format: double */
+            subtotal?: number;
+            /** Format: double */
+            discountAmount?: number;
+            /** Format: double */
+            shippingFee?: number;
+        };
+        OpenApiConvertedOrderDto: {
+            /** Format: uuid */
+            orderId?: string;
+            orderCode?: string | null;
+            status?: string | null;
         };
         OpenApiOrderShipmentDto: {
             carrierCode?: string | null;
@@ -4906,21 +6526,17 @@ export interface components {
             deliveryWard?: string | null;
             /** Format: date-time */
             orderDate?: string | null;
-        };
-        OpenApiOrderItemRequest: {
-            /** Format: uuid */
-            productId?: string | null;
-            sku?: string | null;
+            customerSource?: string | null;
+            customFields?: {
+                [key: string]: unknown;
+            } | null;
             /** Format: double */
-            quantity?: number;
+            discountAmount?: number | null;
             /** Format: double */
-            unitPrice?: number | null;
-            note?: string | null;
-        };
-        OpenApiOrderCustomerRequest: {
-            fullName?: string | null;
-            phone?: string | null;
-            email?: string | null;
+            shippingDiscount?: number | null;
+            deliveryProvinceCode?: string | null;
+            deliveryDistrictCode?: string | null;
+            deliveryWardCode?: string | null;
         };
         StockMovementListResult: {
             items?: components["schemas"]["StockMovementListDto"][] | null;
@@ -5033,8 +6649,6 @@ export interface components {
             /** Format: double */
             totalAmount?: number;
             /** Format: double */
-            totalImportCost?: number;
-            /** Format: double */
             totalPaid?: number;
             /** Format: double */
             totalDebt?: number;
@@ -5083,8 +6697,6 @@ export interface components {
             paymentBreakdown?: components["schemas"]["PaymentRowDto"][] | null;
             hasReturnableLines?: boolean;
             returnStatus?: string | null;
-            /** Format: double */
-            importCostTotal?: number;
             notes?: string | null;
             /** Format: date-time */
             postedAt?: string | null;
@@ -5188,1373 +6800,6 @@ export interface components {
             netDebt?: number;
             /** Format: uuid */
             branchId?: string | null;
-        };
-        TaskDetailDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            title?: string | null;
-            description?: string | null;
-            status?: string | null;
-            priority?: string | null;
-            /** Format: date */
-            startDate?: string | null;
-            /** Format: date */
-            dueDate?: string | null;
-            /** Format: uuid */
-            assigneeId?: string | null;
-            assigneeName?: string | null;
-            /** Format: uuid */
-            contactId?: string | null;
-            contactName?: string | null;
-            contactCode?: string | null;
-            /** Format: uuid */
-            opportunityId?: string | null;
-            opportunityName?: string | null;
-            opportunityCode?: string | null;
-            /** Format: uuid */
-            ticketId?: string | null;
-            ticketSubject?: string | null;
-            /** Format: uuid */
-            parentTaskId?: string | null;
-            parentTaskTitle?: string | null;
-            parentTaskCode?: string | null;
-            /** Format: int32 */
-            progress?: number;
-            customFields?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-            /** Format: date-time */
-            remindAt?: string | null;
-            /** Format: date-time */
-            reminderSentAt?: string | null;
-        };
-        CreateTaskRequest: {
-            title?: string | null;
-            description?: string | null;
-            status?: string | null;
-            priority?: string | null;
-            /** Format: date */
-            startDate?: string | null;
-            /** Format: date */
-            dueDate?: string | null;
-            /** Format: uuid */
-            assigneeId?: string | null;
-            /** Format: uuid */
-            contactId?: string | null;
-            /** Format: uuid */
-            opportunityId?: string | null;
-            /** Format: uuid */
-            ticketId?: string | null;
-            /** Format: uuid */
-            parentTaskId?: string | null;
-            customFields?: {
-                [key: string]: unknown;
-            } | null;
-            /** Format: date-time */
-            remindAt?: string | null;
-        };
-        StaleOpportunitiesDto: {
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: double */
-            totalEstimatedValue?: number;
-            /** Format: date */
-            oldestExpectedCloseDate?: string | null;
-            items?: components["schemas"]["StaleOpportunityItemDto"][] | null;
-        };
-        StaleOpportunityItemDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            name?: string | null;
-            /** Format: double */
-            estimatedValue?: number | null;
-            /** Format: date */
-            expectedCloseDate?: string;
-            /** Format: int32 */
-            daysOverdue?: number;
-            /** Format: uuid */
-            assigneeId?: string;
-            /** Format: date-time */
-            lastUpdatedAt?: string | null;
-        };
-        MoveOpportunityStageRequest: {
-            /** Format: uuid */
-            pipelineStageId?: string;
-        };
-        PipelineStageDto: {
-            /** Format: uuid */
-            id?: string;
-            name?: string | null;
-            /** Format: int32 */
-            orderIndex?: number;
-            /** Format: double */
-            conversionRate?: number | null;
-            color?: string | null;
-        };
-        OpportunityDetailDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            name?: string | null;
-            /** Format: uuid */
-            contactId?: string | null;
-            contactName?: string | null;
-            /** Format: uuid */
-            leadId?: string | null;
-            leadName?: string | null;
-            /** Format: uuid */
-            pipelineStageId?: string;
-            pipelineStageName?: string | null;
-            pipelineStageColor?: string | null;
-            /** Format: double */
-            estimatedValue?: number | null;
-            /** Format: int32 */
-            probability?: number | null;
-            /** Format: date */
-            expectedCloseDate?: string;
-            /** Format: uuid */
-            assigneeId?: string;
-            assigneeName?: string | null;
-            description?: string | null;
-            customFields?: {
-                [key: string]: unknown;
-            } | null;
-            status?: string | null;
-            wonReason?: string | null;
-            lostReason?: string | null;
-            lostToCompetitor?: string | null;
-            /** Format: double */
-            actualValue?: number | null;
-            /** Format: date */
-            actualCloseDate?: string | null;
-            /** Format: date-time */
-            wonAt?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-            /** Format: int32 */
-            reopenCount?: number;
-            lastReopenReason?: string | null;
-            /** Format: date-time */
-            reopenedAt?: string | null;
-        };
-        OpportunityForecastStripDto: {
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            openCount?: number;
-            /** Format: int32 */
-            overdueCount?: number;
-            /** Format: double */
-            totalEstimatedValue?: number;
-            /** Format: double */
-            weightedValue?: number;
-        };
-        OpportunityStatsDto: {
-            /** Format: int32 */
-            totalOpen?: number;
-            /** Format: int32 */
-            totalWon?: number;
-            /** Format: int32 */
-            totalLost?: number;
-            /** Format: double */
-            totalEstimatedValue?: number;
-            /** Format: double */
-            totalWonValue?: number;
-            /** Format: int32 */
-            newInPeriod?: number;
-            /** Format: double */
-            winRate?: number;
-            forecast?: components["schemas"]["OpportunityForecastDto"];
-            pipelineDistribution?: components["schemas"]["PipelineStageDistributionDto"][] | null;
-        };
-        PipelineStageDistributionDto: {
-            /** Format: uuid */
-            stageId?: string;
-            stageName?: string | null;
-            stageColor?: string | null;
-            /** Format: int32 */
-            count?: number;
-            /** Format: double */
-            totalValue?: number;
-        };
-        OpportunityForecastDto: {
-            /** Format: double */
-            weightedValue?: number;
-            /** Format: int32 */
-            openCount?: number;
-            /** Format: double */
-            totalOpenEstimatedValue?: number;
-        };
-        PagedResultOfOpportunitySummaryDto: {
-            items?: components["schemas"]["OpportunitySummaryDto"][] | null;
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            pageSize?: number;
-            /** Format: int32 */
-            readonly totalPages?: number;
-            readonly hasNextPage?: boolean;
-            readonly hasPreviousPage?: boolean;
-        };
-        OpportunitySummaryDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            name?: string | null;
-            /** Format: uuid */
-            contactId?: string | null;
-            contactName?: string | null;
-            contactCompanyName?: string | null;
-            /** Format: uuid */
-            pipelineStageId?: string;
-            pipelineStageName?: string | null;
-            pipelineStageColor?: string | null;
-            /** Format: double */
-            estimatedValue?: number | null;
-            /** Format: int32 */
-            probability?: number | null;
-            /** Format: date */
-            expectedCloseDate?: string;
-            /** Format: uuid */
-            assigneeId?: string;
-            assigneeName?: string | null;
-            description?: string | null;
-            status?: string | null;
-            wonReason?: string | null;
-            lostReason?: string | null;
-            lostToCompetitor?: string | null;
-            /** Format: date-time */
-            wonAt?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-            isOverdue?: boolean;
-            /** Format: int32 */
-            daysOverdue?: number | null;
-            /** Format: int32 */
-            quotationCount?: number;
-            /** Format: int32 */
-            contractCount?: number;
-            latestCommentText?: string | null;
-            /** Format: date-time */
-            latestCommentAt?: string | null;
-            /** Format: int32 */
-            reopenCount?: number;
-            contactPhone?: string | null;
-            campaignName?: string | null;
-            /** Format: date-time */
-            nextCallAt?: string | null;
-            /** Format: int32 */
-            callCount?: number;
-            lastDisposition?: string | null;
-            /** Format: date-time */
-            lastCalledAt?: string | null;
-            tags?: components["schemas"]["OpportunityTagDto"][] | null;
-            /** Format: date-time */
-            updatedAt?: string | null;
-        };
-        OpportunityTagDto: {
-            /** Format: uuid */
-            id?: string;
-            name?: string | null;
-            color?: string | null;
-        };
-        OpportunityChangesResult: {
-            items?: components["schemas"]["OpportunityChangeDto"][] | null;
-            nextCursor?: string | null;
-            hasMore?: boolean;
-        };
-        OpportunityChangeDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            /** Format: uuid */
-            contactId?: string | null;
-            /** Format: uuid */
-            pipelineId?: string;
-            /** Format: uuid */
-            pipelineStageId?: string;
-            /** Format: double */
-            estimatedValue?: number | null;
-            /** Format: int32 */
-            probability?: number | null;
-            /** Format: date */
-            expectedCloseDate?: string;
-            /** Format: uuid */
-            assigneeId?: string;
-            status?: string | null;
-            /** Format: date-time */
-            wonAt?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-            isDeleted?: boolean;
-            /** Format: date-time */
-            deletedAt?: string | null;
-        };
-        ContactListStatsDto: {
-            /** Format: int32 */
-            total?: number;
-            /** Format: int32 */
-            withCustomerProfile?: number;
-            byTier?: {
-                [key: string]: number;
-            } | null;
-            byLifecycleStage?: {
-                [key: string]: number;
-            } | null;
-            byContactStatus?: {
-                [key: string]: number;
-            } | null;
-        };
-        ContactChangesResult: {
-            items?: components["schemas"]["ContactChangeDto"][] | null;
-            nextCursor?: string | null;
-            hasMore?: boolean;
-        };
-        ContactChangeDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            contactType?: string | null;
-            lifecycleStage?: string | null;
-            city?: string | null;
-            provinceCode?: string | null;
-            /** Format: uuid */
-            assigneeId?: string | null;
-            /** Format: uuid */
-            branchId?: string | null;
-            /** Format: uuid */
-            sourceId?: string | null;
-            /** Format: int32 */
-            leadScore?: number;
-            leadTier?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-            isDeleted?: boolean;
-            /** Format: date-time */
-            deletedAt?: string | null;
-        };
-        ContactBranchLookupDto: {
-            /** Format: uuid */
-            contactId?: string;
-            code?: string | null;
-            fullName?: string | null;
-            phone?: string | null;
-            lifecycleStage?: string | null;
-            /** Format: uuid */
-            branchId?: string | null;
-            branchName?: string | null;
-            /** Format: uuid */
-            assigneeId?: string | null;
-            assigneeName?: string | null;
-            visibleToYou?: boolean;
-            canClaim?: boolean;
-            canTransfer?: boolean;
-        };
-        BranchDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            name?: string | null;
-            /** Format: uuid */
-            parentId?: string | null;
-        };
-        PagedResultOfContactSummaryDto: {
-            items?: components["schemas"]["ContactSummaryDto"][] | null;
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            pageSize?: number;
-            /** Format: int32 */
-            readonly totalPages?: number;
-            readonly hasNextPage?: boolean;
-            readonly hasPreviousPage?: boolean;
-        };
-        ContactSummaryDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            contactType?: string | null;
-            fullName?: string | null;
-            email?: string | null;
-            phone?: string | null;
-            jobTitle?: string | null;
-            companyName?: string | null;
-            avatarUrl?: string | null;
-            tier?: string | null;
-            hasCustomerProfile?: boolean;
-            tags?: components["schemas"]["TagDto"][] | null;
-            /** Format: date-time */
-            createdAt?: string;
-            lifecycleStage?: string | null;
-            address?: string | null;
-            city?: string | null;
-            ward?: string | null;
-            assigneeName?: string | null;
-            /** Format: uuid */
-            assigneeId?: string | null;
-            pipelineStageName?: string | null;
-            pipelineStageColor?: string | null;
-            /** Format: int32 */
-            orderCount?: number;
-            /** Format: int32 */
-            dealCount?: number;
-            /** Format: double */
-            topDealValue?: number | null;
-            topDealStage?: string | null;
-            topDealStageColor?: string | null;
-            /** Format: date */
-            topDealCloseDate?: string | null;
-            /** Format: uuid */
-            topDealId?: string | null;
-            provinceCode?: string | null;
-            customerStatus?: string | null;
-            groupName?: string | null;
-            /** Format: date-time */
-            lastActivityAt?: string | null;
-            groupIcon?: string | null;
-            groupColor?: string | null;
-            statusLabel?: string | null;
-            statusIcon?: string | null;
-            statusColor?: string | null;
-            customFields?: {
-                [key: string]: unknown;
-            } | null;
-            /** Format: uuid */
-            sourceId?: string | null;
-            /** Format: date-time */
-            assignedAt?: string | null;
-            /** Format: int32 */
-            leadScore?: number;
-            leadTier?: string | null;
-            latestCommentText?: string | null;
-            /** Format: date-time */
-            latestCommentAt?: string | null;
-            notes?: string | null;
-            sourceName?: string | null;
-            phone2?: string | null;
-            phone3?: string | null;
-            /** Format: date */
-            dob?: string | null;
-            channelOrigin?: components["schemas"]["ContactChannelOriginDto"];
-            chatSummary?: components["schemas"]["ContactChatSummaryDto"];
-            /** Format: date-time */
-            nextActivityAt?: string | null;
-            nextActivityKind?: string | null;
-            nextActivityTitle?: string | null;
-            /** Format: uuid */
-            contactStatusId?: string | null;
-            /** Format: uuid */
-            branchId?: string | null;
-            branchName?: string | null;
-            /** Format: int32 */
-            slaStage?: number;
-            /** Format: date-time */
-            slaContactedAt?: string | null;
-            /** Format: date-time */
-            updatedAt?: string | null;
-        };
-        ContactChatSummaryDto: {
-            /** Format: int32 */
-            openCount?: number;
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            unreadCount?: number;
-            /** Format: date-time */
-            lastMessageAt?: string | null;
-            lastMessagePreview?: string | null;
-            lastMessageDirection?: string | null;
-            lastChannelType?: string | null;
-            /** Format: int32 */
-            awaitingReplyMinutes?: number | null;
-            slaBreached?: boolean;
-            botHandling?: boolean;
-            linkedOrderCodes?: string[] | null;
-            conversationTags?: string[] | null;
-        };
-        ContactChannelOriginDto: {
-            channelType?: string | null;
-            channelAccountName?: string | null;
-            /** Format: int32 */
-            otherAccountCount?: number;
-        };
-        TagDto: {
-            /** Format: uuid */
-            id?: string;
-            name?: string | null;
-            color?: string | null;
-        };
-        ContactDetailDto: {
-            /** Format: uuid */
-            id?: string;
-            code?: string | null;
-            contactType?: string | null;
-            fullName?: string | null;
-            email?: string | null;
-            phone?: string | null;
-            jobTitle?: string | null;
-            companyName?: string | null;
-            website?: string | null;
-            avatarUrl?: string | null;
-            gender?: string | null;
-            /** Format: date */
-            dob?: string | null;
-            address?: string | null;
-            city?: string | null;
-            country?: string | null;
-            identityNumber?: string | null;
-            /** Format: date */
-            identityIssuedDate?: string | null;
-            identityIssuedPlace?: string | null;
-            ward?: string | null;
-            phone2?: string | null;
-            phone3?: string | null;
-            linkedinUrl?: string | null;
-            tier?: string | null;
-            isDecisionMaker?: boolean;
-            customFields?: {
-                [key: string]: unknown;
-            } | null;
-            sourceRef?: string | null;
-            tags?: components["schemas"]["TagDto"][] | null;
-            customerProfile?: components["schemas"]["CustomerProfileDto"];
-            supplierInfo?: components["schemas"]["SupplierInfoRefDto"];
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-            lifecycleStage?: string | null;
-            /** Format: uuid */
-            industryId?: string | null;
-            /** Format: uuid */
-            sourceId?: string | null;
-            /** Format: uuid */
-            customerGroupId?: string | null;
-            contactPersonName?: string | null;
-            contactPersonPhone?: string | null;
-            contactPersonRelationship?: string | null;
-            provinceCode?: string | null;
-            districtCode?: string | null;
-            wardCode?: string | null;
-            notes?: string | null;
-            groupName?: string | null;
-            groupIcon?: string | null;
-            groupColor?: string | null;
-            /** Format: uuid */
-            assigneeId?: string | null;
-            assigneeName?: string | null;
-            /** Format: date-time */
-            assignedAt?: string | null;
-            statusLabel?: string | null;
-            statusIcon?: string | null;
-            statusColor?: string | null;
-            /** Format: uuid */
-            contactStatusId?: string | null;
-            /** Format: uuid */
-            branchId?: string | null;
-            branchName?: string | null;
-            taxCode?: string | null;
-            bankAccountNumber?: string | null;
-            bankName?: string | null;
-            bankBranch?: string | null;
-            /** Format: int32 */
-            leadScore?: number;
-            leadTier?: string | null;
-            /** Format: uuid */
-            referralCodeId?: string | null;
-            referralCodeKind?: string | null;
-            referralCode?: string | null;
-            firstTouch?: components["schemas"]["ContactFirstTouchDto"];
-        };
-        ContactFirstTouchDto: {
-            /** Format: uuid */
-            intakeEventId?: string;
-            /** Format: date-time */
-            receivedAt?: string | null;
-            doorType?: string | null;
-            doorName?: string | null;
-            /** Format: uuid */
-            sourceId?: string | null;
-            sourceRaw?: string | null;
-            utmSource?: string | null;
-            utmMedium?: string | null;
-            utmCampaign?: string | null;
-            landingUrl?: string | null;
-            referralRaw?: string | null;
-            referralMatch?: string | null;
-        };
-        SupplierInfoRefDto: {
-            /** Format: uuid */
-            supplierId?: string;
-            supplierName?: string | null;
-            supplierCode?: string | null;
-        };
-        CustomerProfileDto: {
-            /** Format: uuid */
-            id?: string;
-            tier?: string | null;
-            customerStatus?: string | null;
-            /** Format: double */
-            lifetimeValue?: number;
-            /** Format: date-time */
-            createdAt?: string;
-        };
-        CreateContactRequest: {
-            contactType?: string | null;
-            fullName?: string | null;
-            email?: string | null;
-            phone?: string | null;
-            jobTitle?: string | null;
-            companyName?: string | null;
-            website?: string | null;
-            gender?: string | null;
-            /** Format: date */
-            dob?: string | null;
-            address?: string | null;
-            city?: string | null;
-            country?: string | null;
-            identityNumber?: string | null;
-            /** Format: date */
-            identityIssuedDate?: string | null;
-            identityIssuedPlace?: string | null;
-            ward?: string | null;
-            phone2?: string | null;
-            phone3?: string | null;
-            linkedinUrl?: string | null;
-            isDecisionMaker?: boolean;
-            customFields?: {
-                [key: string]: unknown;
-            } | null;
-            code?: string | null;
-            /** Format: uuid */
-            sourceId?: string | null;
-            sourceChannelType?: string | null;
-            /** Format: uuid */
-            branchId?: string | null;
-            keepUnassigned?: boolean;
-            lifecycleStage?: string | null;
-            /** Format: uuid */
-            assigneeId?: string | null;
-            taxCode?: string | null;
-            bankAccountNumber?: string | null;
-            bankName?: string | null;
-            bankBranch?: string | null;
-            /** Format: uuid */
-            referralCodeId?: string | null;
-            /** Format: uuid */
-            industryId?: string | null;
-            /** Format: uuid */
-            customerGroupId?: string | null;
-            tagIds?: string[] | null;
-            provinceCode?: string | null;
-            districtCode?: string | null;
-            wardCode?: string | null;
-            notes?: string | null;
-            contactPersonName?: string | null;
-            contactPersonPhone?: string | null;
-            contactPersonRelationship?: string | null;
-        };
-        EnrichmentSuggestionDto: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            contactId?: string;
-            field?: string | null;
-            suggestedValue?: string | null;
-            sourceRef?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-        };
-        PagedResultOfWorkspaceActivityDto: {
-            items?: components["schemas"]["WorkspaceActivityDto"][] | null;
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            pageSize?: number;
-            /** Format: int32 */
-            readonly totalPages?: number;
-            readonly hasNextPage?: boolean;
-            readonly hasPreviousPage?: boolean;
-        };
-        WorkspaceActivityDto: {
-            /** Format: uuid */
-            id?: string;
-            activityType?: string | null;
-            title?: string | null;
-            description?: string | null;
-            /** Format: uuid */
-            contactId?: string | null;
-            contactName?: string | null;
-            sourceService?: string | null;
-            /** Format: uuid */
-            actorId?: string | null;
-            /** Format: date-time */
-            occurredAt?: string;
-        };
-        MessageDto: {
-            /** Format: uuid */
-            id?: string;
-            direction?: string | null;
-            senderType?: string | null;
-            senderName?: string | null;
-            messageType?: string | null;
-            content?: string | null;
-            status?: string | null;
-            attachments?: components["schemas"]["AttachmentDto"][] | null;
-            /** Format: date-time */
-            sentAt?: string | null;
-            failureReason?: string | null;
-            isInternal?: boolean;
-            productSnapshot?: string | null;
-            reactions?: components["schemas"]["MessageReactionDto"][] | null;
-            visibility?: string | null;
-            facebookCommentId?: string | null;
-            facebookParentCommentId?: string | null;
-            buttons?: components["schemas"]["MessageButtonDto"][] | null;
-            /** Format: uuid */
-            replyToMessageId?: string | null;
-            replyToSnippet?: string | null;
-            replyToSenderName?: string | null;
-            senderAvatarUrl?: string | null;
-            mentions?: components["schemas"]["MessageMentionDto"][] | null;
-            metadata?: string | null;
-            isRecalled?: boolean;
-            /** Format: date-time */
-            recalledAt?: string | null;
-            /** Format: uuid */
-            commentClusterId?: string | null;
-            senderExternalId?: string | null;
-            senderHandle?: string | null;
-        };
-        MessageMentionDto: {
-            uid?: string | null;
-            /** Format: int32 */
-            offset?: number;
-            /** Format: int32 */
-            length?: number;
-            name?: string | null;
-        };
-        MessageButtonDto: {
-            title?: string | null;
-            url?: string | null;
-        };
-        MessageReactionDto: {
-            emoji?: string | null;
-            actorType?: string | null;
-            actorId?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-        };
-        AttachmentDto: {
-            /** Format: uuid */
-            id?: string;
-            fileName?: string | null;
-            /** Format: int64 */
-            fileSizeBytes?: number;
-            mimeType?: string | null;
-            storageKey?: string | null;
-            downloadUrl?: string | null;
-        };
-        SendMessageRequest: {
-            /** @enum {string} */
-            type?: "Text" | "Image" | "File" | "Audio" | "Video" | "Sticker" | "Location" | "SystemNote" | "Product" | "Comment" | "Contact";
-            content?: string | null;
-            storageKey?: string | null;
-            fileName?: string | null;
-            /** Format: int64 */
-            fileSizeBytes?: number | null;
-            mimeType?: string | null;
-            clientId?: string | null;
-            productSnapshot?: string | null;
-            visibility?: string | null;
-            mentions?: components["schemas"]["MentionRequest"][] | null;
-            /** Format: uuid */
-            replyToMessageId?: string | null;
-            /** Format: uuid */
-            commentClusterId?: string | null;
-            /** Format: uuid */
-            replyToCommentMessageId?: string | null;
-        };
-        MentionRequest: {
-            uid?: string | null;
-            /** Format: int32 */
-            offset?: number;
-            /** Format: int32 */
-            length?: number;
-        };
-        BookableClassMemberDto: {
-            /** Format: uuid */
-            gymProfileId?: string;
-            memberCode?: string | null;
-            fullName?: string | null;
-            phone?: string | null;
-            avatarUrl?: string | null;
-            subscriptions?: components["schemas"]["BookableClassSubscriptionDto"][] | null;
-        };
-        BookableClassSubscriptionDto: {
-            /** Format: uuid */
-            subscriptionId?: string;
-            /** Format: uuid */
-            packageId?: string;
-            packageName?: string | null;
-            /** Format: int32 */
-            sessionsTotal?: number | null;
-            /** Format: int32 */
-            sessionsUsed?: number;
-            /** Format: int32 */
-            sessionsRemaining?: number | null;
-        };
-        PtEligibleMemberDto: {
-            /** Format: uuid */
-            gymProfileId?: string;
-            memberCode?: string | null;
-            fullName?: string | null;
-            phone?: string | null;
-            /** Format: uuid */
-            subscriptionId?: string;
-            contractCode?: string | null;
-            packageName?: string | null;
-            /** Format: int32 */
-            sessionsTotal?: number | null;
-            /** Format: int32 */
-            sessionsUsed?: number;
-            /** Format: int32 */
-            sessionsRemaining?: number;
-            serviceLines?: components["schemas"]["PtMemberServiceLineDto"][] | null;
-            avatarUrl?: string | null;
-            /** Format: date */
-            expireDate?: string | null;
-        };
-        PtMemberServiceLineDto: {
-            serviceCode?: string | null;
-            /** Format: int32 */
-            sessionCount?: number | null;
-            /** Format: int32 */
-            sessionsUsed?: number;
-        };
-        MemberDuplicateCheckDto: {
-            phoneRule?: string | null;
-            emailRule?: string | null;
-            phoneMatches?: components["schemas"]["MemberLookupDto"][] | null;
-            emailMatches?: components["schemas"]["MemberLookupDto"][] | null;
-            identityRule?: string | null;
-            identityMatches?: components["schemas"]["MemberLookupDto"][] | null;
-        };
-        MemberLookupDto: {
-            /** Format: uuid */
-            id?: string;
-            memberCode?: string | null;
-            fullName?: string | null;
-            phone?: string | null;
-            /** Format: uuid */
-            branchId?: string | null;
-            branchName?: string | null;
-            foreignPhone?: string | null;
-        };
-        MemberByContactDto: {
-            /** Format: uuid */
-            contactId?: string;
-            /** Format: uuid */
-            id?: string;
-            memberCode?: string | null;
-            fullName?: string | null;
-            phone?: string | null;
-            /** Format: uuid */
-            branchId?: string | null;
-            branchName?: string | null;
-        };
-        MemberDetailDto: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            branchId?: string;
-            /** Format: uuid */
-            contactId?: string;
-            memberCode?: string | null;
-            fullName?: string | null;
-            phone?: string | null;
-            email?: string | null;
-            /** Format: date */
-            dateOfBirth?: string | null;
-            gender?: string | null;
-            avatarUrl?: string | null;
-            /** Format: date */
-            joinedDate?: string;
-            notes?: string | null;
-            isActive?: boolean;
-            subscriptions?: components["schemas"]["SubscriptionSummaryDto"][] | null;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-            identityNumber?: string | null;
-            /** Format: date */
-            identityIssuedDate?: string | null;
-            identityIssuedPlace?: string | null;
-            ward?: string | null;
-            address?: string | null;
-            city?: string | null;
-            country?: string | null;
-            phone2?: string | null;
-            phone3?: string | null;
-            /** Format: uuid */
-            assignedStaffId?: string | null;
-            assignedStaffName?: string | null;
-            assignedStaffCode?: string | null;
-            /** Format: uuid */
-            industryId?: string | null;
-            industryName?: string | null;
-            /** Format: uuid */
-            customerGroupId?: string | null;
-            customerGroupName?: string | null;
-            /** Format: uuid */
-            sourceId?: string | null;
-            sourceName?: string | null;
-            /** Format: uuid */
-            referredByMemberId?: string | null;
-            referredByMemberName?: string | null;
-            referredByMemberCode?: string | null;
-            cardCode?: string | null;
-            branchName?: string | null;
-            contactPersonName?: string | null;
-            contactPersonPhone?: string | null;
-            contactPersonRelationship?: string | null;
-            deviceEmployeeNo?: string | null;
-            taxCode?: string | null;
-            devicePin?: string | null;
-            appAccountWarning?: string | null;
-            contactSyncWarning?: string | null;
-            tagIds?: string[] | null;
-            tagSyncWarning?: string | null;
-        };
-        SubscriptionSummaryDto: {
-            /** Format: uuid */
-            id?: string;
-            contractCode?: string | null;
-            packageName?: string | null;
-            packageType?: string | null;
-            status?: string | null;
-            /** Format: date */
-            startDate?: string | null;
-            /** Format: date */
-            endDate?: string | null;
-            /** Format: int32 */
-            sessionsTotal?: number | null;
-            /** Format: int32 */
-            sessionsUsed?: number | null;
-            /** Format: double */
-            pricePaid?: number;
-            /** Format: date-time */
-            createdAt?: string;
-            isGroup?: boolean;
-            /** Format: int32 */
-            maxMembers?: number;
-            /** Format: int32 */
-            groupMemberCount?: number | null;
-            groupRole?: string | null;
-            /** Format: uuid */
-            ptId?: string | null;
-            approvalStatus?: string | null;
-            activationStatus?: string | null;
-            /** Format: double */
-            debtRemaining?: number;
-        };
-        MemberStatsDto: {
-            /** Format: int32 */
-            total?: number;
-            /** Format: int32 */
-            joinedToday?: number;
-            /** Format: int32 */
-            active?: number;
-            /** Format: int32 */
-            expiringSoon?: number;
-            /** Format: int32 */
-            noContract?: number;
-        };
-        MemberTotalsDto: {
-            /** Format: int32 */
-            total?: number;
-            /** Format: int32 */
-            joinedToday?: number;
-            /** Format: int32 */
-            active?: number;
-            /** Format: int32 */
-            expiringSoon?: number;
-            /** Format: int32 */
-            noContract?: number;
-            /** Format: double */
-            totalSales?: number | null;
-            /** Format: double */
-            totalPaid?: number | null;
-            /** Format: double */
-            totalDebt?: number | null;
-            canViewTotal?: boolean;
-        };
-        PagedResultOfMemberSummaryDto: {
-            items?: components["schemas"]["MemberSummaryDto"][] | null;
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            pageSize?: number;
-            /** Format: int32 */
-            readonly totalPages?: number;
-            readonly hasNextPage?: boolean;
-            readonly hasPreviousPage?: boolean;
-        };
-        MemberSummaryDto: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            branchId?: string;
-            /** Format: uuid */
-            contactId?: string;
-            memberCode?: string | null;
-            fullName?: string | null;
-            phone?: string | null;
-            email?: string | null;
-            avatarUrl?: string | null;
-            /** Format: date */
-            joinedDate?: string;
-            isActive?: boolean;
-            activeSubscriptionType?: string | null;
-            /** Format: date */
-            activeSubscriptionStartDate?: string | null;
-            /** Format: date */
-            activeSubscriptionEndDate?: string | null;
-            /** Format: uuid */
-            sourceId?: string | null;
-            sourceName?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: uuid */
-            assignedStaffId?: string | null;
-            assignedStaffName?: string | null;
-            assignedStaffCode?: string | null;
-            /** Format: date */
-            dateOfBirth?: string | null;
-            gender?: string | null;
-            isGroupMembership?: boolean;
-            groupRole?: string | null;
-            groupContractCode?: string | null;
-            groupPackageName?: string | null;
-            /** Format: int32 */
-            groupMemberCount?: number | null;
-            /** Format: int32 */
-            groupMaxMembers?: number | null;
-            branchName?: string | null;
-            address?: string | null;
-            industryName?: string | null;
-            customerGroupName?: string | null;
-            contactPersonName?: string | null;
-            contactPersonPhone?: string | null;
-            contactPersonRelationship?: string | null;
-            /** Format: date */
-            standardExpiry?: string | null;
-            /** Format: date */
-            classExpiry?: string | null;
-            /** Format: date */
-            ptExpiry?: string | null;
-            trainingBranchNames?: string[] | null;
-            trainingAllBranches?: boolean;
-            memberDisplayStatus?: string | null;
-            taxCode?: string | null;
-            /** Format: double */
-            totalSales?: number;
-            /** Format: double */
-            totalPaid?: number;
-            /** Format: double */
-            totalDebt?: number;
-            /** Format: date */
-            lastCheckinDate?: string | null;
-            /** Format: int32 */
-            daysSinceLastCheckin?: number | null;
-            loyaltyTierName?: string | null;
-            identityNumber?: string | null;
-            /** Format: date */
-            identityIssuedDate?: string | null;
-            identityIssuedPlace?: string | null;
-            notes?: string | null;
-            cardCode?: string | null;
-            devicePin?: string | null;
-            city?: string | null;
-            district?: string | null;
-            ward?: string | null;
-            phone2?: string | null;
-            phone3?: string | null;
-            referrerName?: string | null;
-            referrerMemberCode?: string | null;
-            createdByName?: string | null;
-            hasCardCredential?: boolean;
-            hasFaceCredential?: boolean;
-            hasFingerprintCredential?: boolean;
-        };
-        PagedResultOfContractSummaryDto: {
-            items?: components["schemas"]["ContractSummaryDto"][] | null;
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            pageSize?: number;
-            /** Format: int32 */
-            readonly totalPages?: number;
-            readonly hasNextPage?: boolean;
-            readonly hasPreviousPage?: boolean;
-        };
-        ContractSummaryDto: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            branchId?: string;
-            branchName?: string | null;
-            contractCode?: string | null;
-            /** Format: uuid */
-            gymProfileId?: string;
-            memberCode?: string | null;
-            memberName?: string | null;
-            packageName?: string | null;
-            packageType?: string | null;
-            status?: string | null;
-            /** Format: date */
-            scheduledStartDate?: string | null;
-            /** Format: uuid */
-            saleStaffId?: string | null;
-            saleStaffName?: string | null;
-            /** Format: date */
-            startDate?: string | null;
-            /** Format: date */
-            endDate?: string | null;
-            /** Format: int32 */
-            sessionsTotal?: number | null;
-            /** Format: int32 */
-            sessionsUsed?: number;
-            /** Format: double */
-            totalPaid?: number;
-            /** Format: double */
-            debtRemaining?: number;
-            /** Format: date */
-            contractDate?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: double */
-            discountPercent?: number | null;
-            /** Format: double */
-            totalDiscountAmount?: number;
-            activationStatus?: string | null;
-            category?: components["schemas"]["ContractCategoryDto"];
-            /** Format: double */
-            originalPrice?: number;
-            /** Format: double */
-            totalWithVat?: number;
-            /** Format: int32 */
-            durationMonths?: number | null;
-            /** Format: int32 */
-            durationDays?: number;
-            isRenewal?: boolean;
-            /** Format: uuid */
-            ptId?: string | null;
-            ptStaffName?: string | null;
-            orderChannel?: string | null;
-            memberUrl?: string | null;
-            /** Format: date */
-            registrationDate?: string | null;
-            trainingBranchNames?: string[] | null;
-            trainingAllBranches?: boolean;
-            saleStaffCode?: string | null;
-            ptStaffCode?: string | null;
-            searchMatches?: components["schemas"]["ContractSearchMatchDto"][] | null;
-            packageUnitSnapshot?: string | null;
-            /** Format: int32 */
-            bonusMonths?: number;
-            /** Format: int32 */
-            bonusDays?: number;
-            /** Format: int32 */
-            bonusSessions?: number;
-            /** Format: double */
-            serviceValue?: number | null;
-            /** Format: double */
-            carriedValueAmount?: number;
-            /** Format: double */
-            pureDiscountAmount?: number;
-            carriedFromContractCode?: string | null;
-            relationFrom?: components["schemas"]["ContractRelationDto"];
-            relationTo?: components["schemas"]["ContractRelationDto"];
-            /** Format: double */
-            extensionValue?: number;
-            isBranchTransfer?: boolean;
-            isBranchTransferTarget?: boolean;
-            isSessionExhausted?: boolean;
-            approvalStatus?: string | null;
-            /** Format: date */
-            memberDateOfBirth?: string | null;
-            memberPhone?: string | null;
-            memberEmail?: string | null;
-            memberAddress?: string | null;
-            memberGender?: string | null;
-            memberGroupName?: string | null;
-            memberSource?: string | null;
-            memberDevicePin?: string | null;
-            memberCardCode?: string | null;
-            contractKind?: string | null;
-            /** Format: date-time */
-            activatedAt?: string | null;
-            notes?: string | null;
-            promotionName?: string | null;
-            isSigned?: boolean;
-            /** Format: date-time */
-            signedAt?: string | null;
-            signedByName?: string | null;
-            createdByName?: string | null;
-            updatedByName?: string | null;
-            /** Format: date-time */
-            updatedAt?: string | null;
-            /** Format: int32 */
-            maxMembers?: number;
-            groupMemberNames?: string[] | null;
-            /** Format: double */
-            remainingValue?: number;
-            /** Format: double */
-            usedValue?: number;
-            /** Format: int32 */
-            consumedFreezeDays?: number;
-            invoiceRequested?: boolean;
-            invoiceTaxCode?: string | null;
-            invoiceCompanyName?: string | null;
-            invoiceAddress?: string | null;
-            invoiceBuyerName?: string | null;
-            invoiceEmail?: string | null;
-            autoRenewStatus?: string | null;
-            memberForeignPhone?: string | null;
-        };
-        ContractRelationDto: {
-            kind?: string | null;
-            /** Format: uuid */
-            contractId?: string;
-            contractCode?: string | null;
-        };
-        ContractSearchMatchDto: {
-            memberName?: string | null;
-            memberCode?: string | null;
-            matchedField?: string | null;
-            isGroupMember?: boolean;
-        };
-        ContractCategoryDto: {
-            /** Format: uuid */
-            id?: string;
-            name?: string | null;
-            description?: string | null;
-            color?: string | null;
-            isSystem?: boolean;
-            code?: string | null;
-        };
-        PagedResultOfCheckInDto: {
-            items?: components["schemas"]["CheckInDto"][] | null;
-            /** Format: int32 */
-            totalCount?: number;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            pageSize?: number;
-            /** Format: int32 */
-            readonly totalPages?: number;
-            readonly hasNextPage?: boolean;
-            readonly hasPreviousPage?: boolean;
-        };
-        CheckInDto: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            branchId?: string | null;
-            /** Format: uuid */
-            gymProfileId?: string;
-            memberCode?: string | null;
-            memberName?: string | null;
-            checkinType?: string | null;
-            credentialType?: string | null;
-            /** Format: date-time */
-            checkinTime?: string;
-            /** Format: date-time */
-            checkoutTime?: string | null;
-            isValid?: boolean;
-            invalidReason?: string | null;
-            isManualOverride?: boolean;
-            deviceName?: string | null;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: uuid */
-            zoneId?: string | null;
-            accessDecision?: string | null;
-            denyReason?: string | null;
-            /** Format: uuid */
-            ticketId?: string | null;
-            ticketCode?: string | null;
-            guestName?: string | null;
-            guestPhone?: string | null;
-            /** Format: uuid */
-            subscriptionId?: string | null;
-            contractCode?: string | null;
-            packageName?: string | null;
-            avatarKey?: string | null;
-            branchName?: string | null;
-            avatarUrl?: string | null;
-            subscriptionStatus?: string | null;
-            /** Format: date */
-            subscriptionExpireDate?: string | null;
-            /** Format: int32 */
-            subscriptionTotalSessions?: number | null;
-            /** Format: int32 */
-            subscriptionUsedSessions?: number | null;
-            packageMode?: string | null;
-            /** Format: int32 */
-            sessionsRemainingSnapshot?: number | null;
-            /** Format: uuid */
-            ptId?: string | null;
-            ptName?: string | null;
-            /** Format: int32 */
-            sessionsDeducted?: number | null;
-            serviceCode?: string | null;
-            checkinSource?: string | null;
-            notes?: string | null;
-            packageType?: string | null;
-            /** Format: int32 */
-            groupMemberAllocation?: number | null;
-            /** Format: int32 */
-            groupMemberRemaining?: number | null;
-            hasPhoto?: boolean;
-            photoUrl?: string | null;
-            registeredFaceUrl?: string | null;
-            phone?: string | null;
-            /** Format: double */
-            debtRemaining?: number | null;
-            /** Format: int32 */
-            checkinCountToday?: number | null;
-            memberNote?: string | null;
-            contractNote?: string | null;
-            packageNote?: string | null;
-            ptCode?: string | null;
-            ptAvatarUrl?: string | null;
-            gymHours?: string | null;
-            saleStaffName?: string | null;
-            /** Format: int32 */
-            daysRemaining?: number | null;
         };
     };
     responses: never;
@@ -6718,72 +6963,6 @@ export interface operations {
             };
         };
     };
-    tables_records_batch_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                tableId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["BatchUpdateRecordsRequest"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    tables_records_batch_delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                tableId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["BatchDeleteRecordsRequest"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
     tables_records_get: {
         parameters: {
             query?: never;
@@ -6911,6 +7090,93 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagedResultOfRecordDto"];
+                };
+            };
+        };
+    };
+    tasks_list: {
+        parameters: {
+            query?: {
+                Sort?: string;
+                Page?: number;
+                pageSize?: number;
+                Scope?: string;
+                Status?: string;
+                Priority?: string;
+                Overdue?: boolean;
+                Q?: string;
+                assigneeId?: string;
+                dueFrom?: string;
+                dueTo?: string;
+                taskListId?: string;
+                Unlisted?: boolean;
+                Ongoing?: boolean;
+                taskGroupId?: string;
+                Ungrouped?: boolean;
+                Unassigned?: boolean;
+                CreatorId?: string;
+                WatcherId?: string;
+                StartFrom?: string;
+                StartTo?: string;
+                CreatedFrom?: string;
+                CreatedTo?: string;
+                CompletedFrom?: string;
+                CompletedTo?: string;
+                UpdatedFrom?: string;
+                UpdatedTo?: string;
+                SourceType?: string;
+                StatusNot?: string;
+                PriorityNot?: string;
+                AssigneeIdNot?: string;
+                CreatorIdNot?: string;
+                SourceTypeNot?: string;
+                noDue?: boolean;
+                customField?: string[];
+                customFieldCond?: string[];
+                taskStatusId?: string;
+                taskGroupIds?: string[];
+                assigneeIds?: string[];
+                includeArchivedLists?: boolean;
+                Rows?: string;
+                parentTaskId?: string;
+                sourceChannelId?: string;
+                linkType?: string;
+                linkId?: string;
+                linkEntityType?: string;
+                linkEntityId?: string;
+                crmOnly?: boolean;
+                reviewerId?: string;
+                hasLink?: string;
+                hasLinkNot?: string;
+                listGroupId?: string;
+                linkIds?: string[];
+                progressFrom?: number;
+                progressTo?: number;
+                remindFrom?: string;
+                remindTo?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfTaskDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -7547,6 +7813,668 @@ export interface operations {
             };
         };
     };
+    conversations_list: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: number;
+                channelType?: "Facebook" | "ZaloOa" | "ZaloPersonal" | "Widget" | "Shopee" | "Lazada" | "TiktokShop" | "SupportWidget" | "WhatsApp" | "Instagram" | "TiktokPersonal" | "TiktokLive" | "TiktokBusiness" | "Threads" | "Telegram" | "TelegramPersonal" | "KakaoTalk" | "YouTube" | "Shopify" | "Tiki" | "GoogleShopping" | "Email";
+                channelTypes?: ("Facebook" | "ZaloOa" | "ZaloPersonal" | "Widget" | "Shopee" | "Lazada" | "TiktokShop" | "SupportWidget" | "WhatsApp" | "Instagram" | "TiktokPersonal" | "TiktokLive" | "TiktokBusiness" | "Threads" | "Telegram" | "TelegramPersonal" | "KakaoTalk" | "YouTube" | "Shopify" | "Tiki" | "GoogleShopping" | "Email")[];
+                status?: "Open" | "WaitingAgent" | "BotHandling" | "Resolved";
+                statuses?: ("Open" | "WaitingAgent" | "BotHandling" | "Resolved")[];
+                assignedTo?: string[];
+                search?: string;
+                tagIds?: string[];
+                crmContactId?: string;
+                channelAccountId?: string;
+                channelAccountIds?: string[];
+                unreadOnly?: boolean;
+                adsOnly?: boolean;
+                commentFilter?: string;
+                kind?: "Message" | "Comment";
+                dealStatus?: string;
+                salesStage?: "None" | "New" | "Consulting" | "Quoted" | "Won" | "Lost";
+                createdFrom?: string;
+                createdTo?: string;
+                adId?: string;
+                f?: string;
+                withTotal?: boolean;
+                phone?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CursorResultOfConversationSummaryDto"];
+                };
+            };
+        };
+    };
+    conversations_messages_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SendMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    activities_list: {
+        parameters: {
+            query?: {
+                pageNumber?: number;
+                pageSize?: number;
+                activityType?: string;
+                fromDate?: string;
+                toDate?: string;
+                contactId?: string;
+                dayOfWeek?: number;
+                hour?: number;
+                activityTypes?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfWorkspaceActivityDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contacts_list: {
+        parameters: {
+            query?: {
+                pageNumber?: number;
+                pageSize?: number;
+                q?: string;
+                tier?: string;
+                hasCustomerProfile?: boolean;
+                tagId?: string;
+                fromDate?: string;
+                toDate?: string;
+                lifecycleStage?: string;
+                assigneeId?: string;
+                sourceId?: string;
+                industryId?: string;
+                contactType?: string;
+                duplicatesOnly?: boolean;
+                lifecycleStages?: string[];
+                customerGroupId?: string;
+                contactStatusId?: string;
+                customerCreatedFrom?: string;
+                customerCreatedTo?: string;
+                inactiveDays?: number;
+                f?: string;
+                sortBy?: string;
+                sortDescending?: boolean;
+                columnFilters?: {
+                    [key: string]: string;
+                };
+                branchId?: string;
+                allBranches?: boolean;
+                slaOverdue?: boolean;
+                updatedSince?: string;
+                interactedFrom?: string;
+                interactedTo?: string;
+                importBatchId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfContactSummaryDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contacts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateContactRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactDetailDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contacts_changes_list: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                updatedSince?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactChangesResult"];
+                };
+            };
+        };
+    };
+    contacts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactDetailDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contracts_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: string;
+                assigneeId?: string;
+                contactId?: string;
+                opportunityId?: string;
+                fromDate?: string;
+                toDate?: string;
+                q?: string;
+                sortBy?: string;
+                sortOrder?: string;
+                totalValueGte?: number;
+                totalValueLte?: number;
+                eSignStatus?: string;
+                documentCount?: string;
+                copyKind?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfContractSummaryDto"];
+                };
+            };
+        };
+    };
+    opportunities_changes_list: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                updatedSince?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpportunityChangesResult"];
+                };
+            };
+        };
+    };
+    opportunities_list: {
+        parameters: {
+            query?: {
+                pageNumber?: number;
+                pageSize?: number;
+                q?: string;
+                status?: string;
+                stageId?: string;
+                assigneeId?: string;
+                contactId?: string;
+                leadId?: string;
+                fromDate?: string;
+                toDate?: string;
+                sourceId?: string;
+                wonFrom?: string;
+                wonTo?: string;
+                overdue?: boolean;
+                pipelineId?: string;
+                valueGte?: number;
+                valueLte?: number;
+                f?: string;
+                campaignId?: string;
+                sortBy?: string;
+                nextCallFrom?: string;
+                nextCallTo?: string;
+                updatedSince?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfOpportunitySummaryDto"];
+                };
+            };
+        };
+    };
+    opportunities_stats_get: {
+        parameters: {
+            query?: {
+                periodDays?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpportunityStatsDto"];
+                };
+            };
+        };
+    };
+    opportunities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpportunityDetailDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    opportunities_stage_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MoveOpportunityStageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpportunityDetailDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    quotations_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: string;
+                contactId?: string;
+                opportunityId?: string;
+                assigneeId?: string;
+                fromDate?: string;
+                toDate?: string;
+                search?: string;
+                totalGte?: number;
+                totalLte?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfQuotationSummaryDto"];
+                };
+            };
+        };
+    };
+    crm_tasks_list: {
+        parameters: {
+            query?: {
+                pageNumber?: number;
+                pageSize?: number;
+                status?: string;
+                priority?: string;
+                assigneeId?: string;
+                contactId?: string;
+                opportunityId?: string;
+                ticketId?: string;
+                q?: string;
+                startDateFrom?: string;
+                startDateTo?: string;
+                dueDateFrom?: string;
+                dueDateTo?: string;
+                f?: string;
+                overdue?: boolean;
+                sortBy?: string;
+                sortDescending?: boolean;
+                columnFilters?: {
+                    [key: string]: string;
+                };
+                leadId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfTaskSummaryDto"];
+                };
+            };
+        };
+    };
+    tasks_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateTaskRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskDetailDto"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    tickets_list: {
+        parameters: {
+            query?: {
+                pageNumber?: number;
+                pageSize?: number;
+                status?: string;
+                category?: string;
+                priority?: string;
+                contactId?: string;
+                assigneeId?: string;
+                fromDate?: string;
+                toDate?: string;
+                search?: string;
+                source?: string;
+                f?: string;
+                sortBy?: string;
+                sortDescending?: boolean;
+                columnFilters?: {
+                    [key: string]: string;
+                };
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfTicketSummaryDto"];
+                };
+            };
+        };
+    };
     catalog_products_list: {
         parameters: {
             query?: {
@@ -7640,28 +8568,6 @@ export interface operations {
             };
         };
     };
-    daily_plans_unassigned_employees_list: {
-        parameters: {
-            query?: {
-                planDate?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UnassignedEmployeeDto"][];
-                };
-            };
-        };
-    };
     daily_plans_get: {
         parameters: {
             query?: never;
@@ -7689,107 +8595,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    daily_plans_today_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DmsMyDayPlanDto"];
-                };
-            };
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    daily_plans_my_visits_list: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyVisitDto"][];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    daily_plans_my_week_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyWeekScheduleDto"];
-                };
-            };
-        };
-    };
-    daily_plans_suggestions_list: {
-        parameters: {
-            query?: {
-                date?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DailyPlanSuggestionDto"][];
                 };
             };
         };
@@ -7934,29 +8739,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InvoiceDtoPagedResult"];
-                };
-            };
-        };
-    };
-    invoices_by_reference_code_get: {
-        parameters: {
-            query?: {
-                referenceType?: string;
-                referenceCode?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InvoiceDto"][];
                 };
             };
         };
@@ -8216,26 +8998,6 @@ export interface operations {
             };
         };
     };
-    email_campaigns_merge_variables_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmailMergeVariableGroupDto"][];
-                };
-            };
-        };
-    };
     email_campaigns_get: {
         parameters: {
             query?: never;
@@ -8351,31 +9113,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SenderProfileDto"][];
-                };
-            };
-        };
-    };
-    intents_completed_get: {
-        parameters: {
-            query?: {
-                workspaceId?: string;
-                referenceTypes?: string;
-                since?: string;
-                take?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CompletedIntentDto"][];
                 };
             };
         };
@@ -8814,6 +9551,387 @@ export interface operations {
             };
         };
     };
+    open_pre_orders_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateOpenApiPreOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiOrderStatusDto"];
+                };
+            };
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiOrderStatusDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    open_pre_orders_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                externalOrderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiOrderStatusDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    open_orders_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                externalOrderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CancelOpenApiOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiOrderStatusDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    open_pre_orders_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                externalOrderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CancelOpenApiOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiOrderStatusDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    open_orders_payments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                externalOrderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RecordOpenApiOrderPaymentRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiOrderStatusDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    open_branches_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiBranchDto"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    open_address_codes_provinces_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProvinceDto"][];
+                };
+            };
+        };
+    };
+    open_address_codes_provinces_districts_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provinceCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DistrictDto"][];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    open_customer_sources_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiCustomerSourceDto"][];
+                };
+            };
+        };
+    };
+    open_custom_fields_list: {
+        parameters: {
+            query?: {
+                entity?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenApiCustomFieldDto"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     orders_stats_get: {
         parameters: {
             query?: {
@@ -8864,6 +9982,8 @@ export interface operations {
                 orderIds?: string[];
                 outletId?: string;
                 deliveryEmployeeId?: string;
+                hasVat?: boolean;
+                vatExportStatus?: string;
             };
             header?: never;
             path?: never;
@@ -9358,306 +10478,12 @@ export interface operations {
             };
         };
     };
-    activities_list: {
-        parameters: {
-            query?: {
-                pageNumber?: number;
-                pageSize?: number;
-                activityType?: string;
-                fromDate?: string;
-                toDate?: string;
-                contactId?: string;
-                dayOfWeek?: number;
-                hour?: number;
-                activityTypes?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PagedResultOfWorkspaceActivityDto"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    contacts_enrichment_suggestions_list: {
-        parameters: {
-            query?: {
-                contactId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EnrichmentSuggestionDto"][];
-                };
-            };
-        };
-    };
-    contacts_list: {
-        parameters: {
-            query?: {
-                pageNumber?: number;
-                pageSize?: number;
-                q?: string;
-                tier?: string;
-                hasCustomerProfile?: boolean;
-                tagId?: string;
-                fromDate?: string;
-                toDate?: string;
-                lifecycleStage?: string;
-                assigneeId?: string;
-                sourceId?: string;
-                industryId?: string;
-                contactType?: string;
-                duplicatesOnly?: boolean;
-                lifecycleStages?: string[];
-                customerGroupId?: string;
-                contactStatusId?: string;
-                customerCreatedFrom?: string;
-                customerCreatedTo?: string;
-                inactiveDays?: number;
-                f?: string;
-                sortBy?: string;
-                sortDescending?: boolean;
-                columnFilters?: {
-                    [key: string]: string;
-                };
-                branchId?: string;
-                allBranches?: boolean;
-                slaOverdue?: boolean;
-                updatedSince?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PagedResultOfContactSummaryDto"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    contacts_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["CreateContactRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactDetailDto"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    contacts_branch_transfer_targets_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BranchDto"][];
-                };
-            };
-        };
-    };
-    contacts_branch_lookup_get: {
-        parameters: {
-            query?: {
-                q?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactBranchLookupDto"][];
-                };
-            };
-        };
-    };
-    contacts_changes_list: {
-        parameters: {
-            query?: {
-                cursor?: string;
-                updatedSince?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactChangesResult"];
-                };
-            };
-        };
-    };
-    contacts_facets_list: {
-        parameters: {
-            query?: {
-                fields?: string;
-                f?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: {
-                            [key: string]: number;
-                        };
-                    };
-                };
-            };
-        };
-    };
-    contacts_stats_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactListStatsDto"];
-                };
-            };
-        };
-    };
-    contacts_get: {
+    reports_export_get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                jobId: string;
             };
             cookie?: never;
         };
@@ -9669,333 +10495,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ContactDetailDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    opportunities_changes_list: {
-        parameters: {
-            query?: {
-                cursor?: string;
-                updatedSince?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OpportunityChangesResult"];
-                };
-            };
-        };
-    };
-    opportunities_list: {
-        parameters: {
-            query?: {
-                pageNumber?: number;
-                pageSize?: number;
-                q?: string;
-                status?: string;
-                stageId?: string;
-                assigneeId?: string;
-                contactId?: string;
-                leadId?: string;
-                fromDate?: string;
-                toDate?: string;
-                sourceId?: string;
-                wonFrom?: string;
-                wonTo?: string;
-                overdue?: boolean;
-                pipelineId?: string;
-                valueGte?: number;
-                valueLte?: number;
-                f?: string;
-                campaignId?: string;
-                sortBy?: string;
-                nextCallFrom?: string;
-                nextCallTo?: string;
-                updatedSince?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PagedResultOfOpportunitySummaryDto"];
-                };
-            };
-        };
-    };
-    opportunities_stats_get: {
-        parameters: {
-            query?: {
-                periodDays?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OpportunityStatsDto"];
-                };
-            };
-        };
-    };
-    opportunities_forecast_get: {
-        parameters: {
-            query?: {
-                q?: string;
-                status?: string;
-                stageId?: string;
-                assigneeId?: string;
-                contactId?: string;
-                leadId?: string;
-                fromDate?: string;
-                toDate?: string;
-                sourceId?: string;
-                wonFrom?: string;
-                wonTo?: string;
-                overdue?: boolean;
-                pipelineId?: string;
-                valueGte?: number;
-                valueLte?: number;
-                f?: string;
-                campaignId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OpportunityForecastStripDto"];
-                };
-            };
-        };
-    };
-    opportunities_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OpportunityDetailDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    opportunities_pipeline_stages_list: {
-        parameters: {
-            query?: {
-                pipelineId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PipelineStageDto"][];
-                };
-            };
-        };
-    };
-    opportunities_stage_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["MoveOpportunityStageRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OpportunityDetailDto"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    opportunities_stale_get: {
-        parameters: {
-            query?: {
-                daysOverdue?: number;
-                page?: number;
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StaleOpportunitiesDto"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    tasks_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["CreateTaskRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskDetailDto"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    conversations_messages_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["SendMessageRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MessageDto"];
+                    "application/json": components["schemas"]["ReportExportStatusDto"];
                 };
             };
             /** @description Not Found */
@@ -10009,15 +10509,6 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
                 headers: {
                     [name: string]: unknown;
                 };
