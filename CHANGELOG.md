@@ -2,6 +2,20 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.4.2 (2026-12-01)
+
+### Thêm mới
+
+- `#/ConversationSummaryDto`: Thêm trường zaloConsentStatus
+- `#/ConversationSummaryDto`: Thêm trường zaloConsentUntil
+- `#/ConversationSummaryDto`: Thêm trường zaloConsentExpiresAt
+- `#/ConversationSummaryDto`: Thêm trường zaloPhoneOnly
+- `#/OpenApiOrderShipmentDto`: Thêm trường statusText
+- `#/OpenApiOrderShipmentDto`: Thêm trường trackingUrl
+- `#/OpenApiOrderShipmentDto`: Thêm trường events
+- `#/CustomerListDto`: Thêm trường invoiceName
+- `#/OpenApiShipmentEventDto`: Thêm kiểu
+
 ## 0.4.1 (2026-11-29)
 
 ### Thêm mới

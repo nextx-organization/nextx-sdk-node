@@ -1,6 +1,6 @@
 {
   "name": "@nextxai/sdk",
-  "version": "0.4.1-beta.82",
+  "version": "0.4.2-beta.90",
   "description": "Official Node.js and TypeScript client for the NextX API",
   "keywords": [
     "nextx",
@@ -84,6 +84,6 @@
     "typescript": "5.6.3"
   },
   "nextx": {
-    "specSha256": "21fcd1f097119da60ceb3c768be273a0992d303f49b722915c065da2b210eea5"
+    "specSha256": "e23540ee35d0938b420007d41c9c5e56ab5e872f23039de97cd27f4b75958f05"
   }
 }

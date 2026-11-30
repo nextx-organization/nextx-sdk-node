@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "NextX Open Platform API",
-    "version": "2026-11-29",
+    "version": "2026-12-01",
     "description": "API công khai cho đối tác — sinh tự động từ mã nguồn các phân hệ. Xác thực: OAuth 2.0 (Bearer) hoặc khoá API. https://developers.nextx.vn"
   },
   "servers": [
@@ -12073,6 +12073,23 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          },
+          "zaloConsentStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "zaloConsentUntil": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "zaloConsentExpiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "zaloPhoneOnly": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -22704,6 +22721,43 @@
             "type": "number",
             "format": "double",
             "nullable": true
+          },
+          "statusText": {
+            "type": "string",
+            "nullable": true
+          },
+          "trackingUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpenApiShipmentEventDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OpenApiShipmentEventDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "location": {
+            "type": "string",
+            "nullable": true
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "additionalProperties": false
@@ -23531,6 +23585,10 @@
           "branchId": {
             "type": "string",
             "format": "uuid",
+            "nullable": true
+          },
+          "invoiceName": {
+            "type": "string",
             "nullable": true
           }
         },

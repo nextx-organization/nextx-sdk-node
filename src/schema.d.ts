@@ -2898,6 +2898,12 @@ export interface components {
             botHelpReason?: string | null;
             /** Format: date-time */
             followUpEndedAt?: string | null;
+            zaloConsentStatus?: string | null;
+            /** Format: date-time */
+            zaloConsentUntil?: string | null;
+            /** Format: date-time */
+            zaloConsentExpiresAt?: string | null;
+            zaloPhoneOnly?: boolean;
         };
         ConversationAdContextDto: {
             adId?: string | null;
@@ -6504,6 +6510,16 @@ export interface components {
             shippingFee?: number;
             /** Format: double */
             codAmount?: number | null;
+            statusText?: string | null;
+            trackingUrl?: string | null;
+            events?: components["schemas"]["OpenApiShipmentEventDto"][] | null;
+        };
+        OpenApiShipmentEventDto: {
+            code?: string | null;
+            description?: string | null;
+            location?: string | null;
+            /** Format: date-time */
+            time?: string;
         };
         CreateOpenApiOrderRequest: {
             externalOrderId?: string | null;
@@ -6801,6 +6817,7 @@ export interface components {
             netDebt?: number;
             /** Format: uuid */
             branchId?: string | null;
+            invoiceName?: string | null;
         };
     };
     responses: never;
