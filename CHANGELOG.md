@@ -2,6 +2,220 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.4.3 (2026-12-30)
+
+### Thêm mới
+
+- `GET /api/v1/call/audio-files/tts/voices`: Các giọng đọc có thể dùng để tạo tệp âm thanh từ văn bản.
+- `GET /api/v1/comm/settings/appointments`: Cài đặt nhắc lịch hẹn: thời điểm nhắc khách, nhắc nhân viên và nội dung tin mẫu.
+- `GET /api/v1/comm/reports/channels`: So sánh các kênh chat: số hội thoại, thời gian phản hồi đầu, tỷ lệ đã xử lý và doanh thu.
+- `GET /api/v1/comm/reports/agents/kpis`: Số liệu chung của đội trực chat: số người đang trực tuyến, số hội thoại mở bình quân và điểm hài lòng.
+- `GET /api/v1/comm/settings/broadcast`: Giới hạn gửi tin hàng loạt: giờ yên lặng, số tin mỗi khách và số tin mỗi tài khoản trong ngày.
+- `GET /api/v1/comm/settings/general`: Cấu hình chung của chat: tự chia hội thoại, giờ làm việc và số hội thoại tối đa mỗi người.
+- `GET /api/v1/comm/settings/chat-visibility`: Quy tắc nhân viên nào được xem hội thoại nào.
+- `GET /api/v1/comm/settings/zalo-personal`: Cài đặt kênh Zalo cá nhân: lời chào, trả lời ngoài giờ và xử lý lời mời kết bạn.
+- `GET /api/v1/comm/settings/sla-policies`: Thời hạn phản hồi và thời hạn xử lý đang áp dụng cho từng kênh.
+- `GET /api/v1/comm/settings/auto-resolve`: Số giờ im lặng trước khi hội thoại tự đóng.
+- `GET /api/v1/comm/tags/conversations`: Danh sách hội thoại kèm nhãn đang gắn, lọc theo nhãn hoặc tên khách.
+- `GET /api/v1/crm/assignment/settings`: Cấu hình phân bổ lead tự động: đang bật hay tắt, cách chia theo đội và thời hạn xử lý.
+- `GET /api/v1/crm/care-reminders/settings`: Cài đặt nhắc chăm sóc khách: nhắc sinh nhật, nhắc kỷ niệm hợp đồng và báo trước mấy ngày.
+- `GET /api/v1/crm/contacts/stats`: Tổng số khách hàng, chia theo hạng, giai đoạn vòng đời và trạng thái.
+- `GET /api/v1/crm/lead-scoring/settings`: Ngưỡng điểm để xếp lead vào nhóm nóng hoặc ấm.
+- `GET /api/v1/crm/reports/v2/revenue/series`: Doanh thu theo thời gian, mỗi mốc gồm số tiền và số chứng từ.
+- `GET /api/v1/crm/reports/v2/revenue/breakdown`: Doanh thu trong kỳ chia theo một chiều, ví dụ nhân viên hoặc nguồn khách.
+- `GET /api/v1/crm/reports/v2/customers`: Báo cáo khách hàng: tổng số, khách mới, khách nguội, mức tăng theo tháng và cơ cấu theo nhóm.
+- `GET /api/v1/crm/reports/v2/care`: Báo cáo chăm sóc trong kỳ: việc đúng hạn, việc trễ và lịch hẹn, chia theo tuần và theo nhân viên.
+- `GET /api/v1/crm/reports/v2/team-activity`: Hoạt động của từng nhân viên trong kỳ: khách đã chạm, tin nhắn, cuộc gọi, ghi chú, việc đã xong và lịch hẹn.
+- `GET /api/v1/crm/reports/v2/leads/speed`: Tốc độ xử lý lead: thời gian đến lần liên hệ đầu, số lead chưa ai chạm tới và số lead quá hạn.
+- `GET /api/v1/crm/reports/v2/leads/interactions`: Các lead có tương tác trong kỳ, gồm ghi chú, bình luận và đổi giai đoạn, kèm tổng hợp theo nhân viên.
+- `GET /api/v1/crm/reports/v2/retention`: Báo cáo mua lại: tỷ lệ khách quay lại, số ngày giữa hai lần mua và danh sách khách nguội.
+- `GET /api/v1/crm/reports/v2/conversations/revenue`: Doanh thu đến từ hội thoại: số cuộc hội thoại, số khách trả tiền và số tiền, chia theo chiều bạn chọn.
+- `GET /api/v1/crm/tags/usage`: Số khách hàng đang gắn từng nhãn.
+- `GET /api/v1/einvoice/invoices/paid-not-invoiced`: Các khoản đã thu tiền nhưng chưa phát hành hoá đơn, kèm lý do còn vướng.
+- `GET /api/v1/einvoice/reports/timeseries`: Số hoá đơn, giá trị và tiền thuế theo từng ngày.
+- `GET /api/v1/einvoice/reports/top-buyers`: Khách mua có tổng giá trị hoá đơn cao nhất trong kỳ.
+- `GET /api/v1/gym/contracts/{id}/remaining-value`: Giá trị còn lại của hợp đồng tại một ngày: phần đã dùng, số ngày và số buổi còn lại.
+- `GET /api/v1/gym/contracts/{id}/cancel-wallet-preview`: Tính trước số tiền hoàn vào ví nếu huỷ hợp đồng. Lệnh này chỉ tính, không huỷ hợp đồng.
+- `GET /api/v1/gym/workout/exercises`: Thư viện bài tập, lọc theo nhóm cơ, dụng cụ và mức độ.
+- `GET /api/v1/gym/workout/exercises/muscle-groups`: Danh sách nhóm cơ dùng để lọc thư viện bài tập.
+- `GET /api/v1/gym/workout/exercises/equipments`: Danh sách dụng cụ dùng để lọc thư viện bài tập.
+- `GET /api/v1/gym/nutrition/foods`: Thư viện món ăn kèm lượng calo, tìm theo tên hoặc nhóm.
+- `GET /api/v1/gym/members/stats`: Số hội viên: tổng, mới hôm nay, đang tập, sắp hết hạn và chưa có hợp đồng.
+- `GET /api/v1/gym/members/{id}/subscriptions/{subscriptionId}/time-slots`: Khung giờ và ngày trong tuần hội viên được tập theo gói, kèm lúc này có được vào hay không.
+- `GET /api/v1/gym/programs`: Danh sách chương trình tập nhiều bước dành cho hội viên.
+- `GET /api/v1/gym/programs/{id}`: Chi tiết một chương trình tập, kèm các bước, người thực hiện và hạn của từng bước.
+- `GET /api/v1/gym/reports/registrations`: Số hội viên mới theo tháng, quý hoặc năm.
+- `GET /api/v1/gym/reports/checkin/by-period`: Số lượt vào tập theo tháng, quý hoặc năm, tách lượt hợp lệ và không hợp lệ.
+- `GET /api/v1/gym/reports/service-frequency`: Mức độ sử dụng từng loại dịch vụ, tính theo lượt vào tập.
+- `GET /api/v1/gym/reports/revenue-by-service`: Doanh thu và lượt vào tập theo từng loại dịch vụ.
+- `GET /api/v1/gym/settings/staff-attendance/weekly-off`: Ngày nghỉ hằng tuần của nhân viên phòng tập.
+- `GET /api/v1/gym/settings/contract-expiring`: Hợp đồng còn bao nhiêu ngày thì được coi là sắp hết hạn.
+- `GET /api/v1/gym/settings/team-scope`: Phạm vi dữ liệu nhân viên được xem: theo chi nhánh hay theo đội.
+- `GET /api/v1/gym/settings/goal-tracking`: Các ngưỡng dùng để đánh giá tiến độ mục tiêu của hội viên.
+- `GET /api/v1/gym/settings/contract-approval-queue`: Quy định duyệt hợp đồng: có bật hay không, loại nào phải duyệt và thời hạn duyệt.
+- `GET /api/v1/gym/settings/action-discount-base`: Giảm giá khi gia hạn hoặc đổi gói được tính trên số tiền nào.
+- `GET /api/v1/gym/settings/overflow-cancel`: Quy định huỷ khi đặt vượt giới hạn: có cho gửi yêu cầu huỷ hay không và khi nào chặn huỷ lịch.
+- `GET /api/v1/gym/staff/status-counts`: Số nhân viên phòng tập đang làm, tạm ngưng và đã nghỉ.
+- `GET /api/v1/hrm/attendance/symbol-legend`: Ý nghĩa các ký hiệu trên bảng chấm công.
+- `GET /api/v1/hrm/contract-code-config`: Quy tắc đặt mã hợp đồng lao động và mã sẽ cấp tiếp theo.
+- `GET /api/v1/hrm/employee-code-config`: Quy tắc đặt mã nhân viên và mã sẽ cấp tiếp theo.
+- `GET /api/v1/hrm/recruitment/pipeline-stages`: Các bước trong quy trình tuyển dụng, theo thứ tự.
+- `GET /api/v1/marketing/settings/compliance`: Quy định gửi email: bắt buộc có link huỷ đăng ký, xác nhận hai bước và thời gian lưu dữ liệu.
+- `GET /api/v1/marketing/settings/automation`: Giới hạn của kịch bản tự động: số email mỗi khách mỗi ngày và múi giờ mặc định.
+- `GET /api/v1/marketing/settings/branding`: Logo, màu sắc, chân trang và chữ ký dùng trong email.
+- `GET /api/v1/office/docs/storage-usage`: Dung lượng kho tài liệu đã dùng và hạn mức của công ty.
+- `GET /api/v1/office/orgchart`: Sơ đồ tổ chức: các phòng ban, thành viên từng phòng và người chưa xếp phòng.
+- `GET /api/v1/sales/care-milestones/settings`: Cài đặt mốc chăm sóc sau bán: nhắc trước mấy ngày và quá bao lâu thì tính là trễ.
+- `GET /api/v1/sales/cashier-shifts/variance-settings`: Mức chênh lệch tiền két phải có người duyệt khi đóng ca.
+- `GET /api/v1/sales/customers/stats`: Số khách mua hàng: tổng, khách mới trong 30 ngày, tổng nợ và doanh thu tháng này.
+- `GET /api/v1/sales/customers/deleted`: Danh sách khách hàng đã xoá, tìm theo tên hoặc số điện thoại.
+- `GET /api/v1/sales/locations/provinces`: Danh sách tỉnh, thành dùng cho địa chỉ giao hàng.
+- `GET /api/v1/sales/settings/branches`: Các chi nhánh kèm cách tính giá vốn và quy định bán khi hết hàng.
+- `GET /api/v1/sales/settings/display`: Cách hiển thị số tiền: loại tiền, dấu phân cách và cách làm tròn.
+- `GET /api/v1/sales/settings/settings/return-policy`: Quy định trả hàng: số ngày được trả theo loại hàng và loại nào cần kiểm hàng.
+- `GET /api/v1/sales/settings/loyalty`: Quy định tích điểm: tỷ lệ tích, tỷ lệ đổi, điểm tối thiểu và hạn dùng.
+- `GET /api/v1/sales/settings/membership`: Quy định hạng thành viên: cách xét hạng, thời gian xét và giới hạn dùng điểm.
+- `GET /api/v1/sales/settings/pricing-policy`: Chính sách giá: có tự áp bảng giá hay không và mức giảm giá tay tối đa.
+- `GET /api/v1/sales/shipping/carriers/capabilities`: Các hãng vận chuyển và tính năng mỗi hãng hỗ trợ, ví dụ in nhãn hoặc theo dõi đơn.
+- `GET /api/v1/sales/shipping/config`: Cấu hình giao hàng: hãng mặc định, thu hộ, khổ nhãn in và thông báo.
+- `GET /api/v1/sales/stock-reasons`: Danh mục lý do nhập kho và xuất kho.
+- `GET /api/v1/sport/settings/booking-policy`: Chính sách đặt sân: thời gian giữ chỗ và nhắc khách trước giờ chơi.
+- `GET /api/v1/venue/fnb/dining/settings`: Cài đặt nhà hàng của một chi nhánh: phục vụ tại bàn, phí dịch vụ, gọi món bằng mã QR và giữ bàn.
+- `GET /api/v1/venue/automotive/rules`: Quy định của gara: đặt cọc, hạn huỷ lịch, giảm giá tối đa và chữ ký khách.
+- `GET /api/v1/venue/clinic/rules`: Quy định của phòng khám: đặt cọc, hạn huỷ lịch, giảm giá tối đa và chữ ký khách.
+- `GET /api/v1/venue/spa/rules`: Quy định của spa: đặt cọc, hạn huỷ lịch, giảm giá tối đa và chữ ký khách.
+- `GET /api/v1/venue/clinic/reviews/criteria`: Các tiêu chí khách chấm sao tại phòng khám.
+- `GET /api/v1/venue/spa/reviews/criteria`: Các tiêu chí khách chấm sao tại spa.
+- `GET /api/v1/venue/hotel/stay/settings`: Cài đặt lưu trú: giờ nhận phòng, giờ trả phòng, tính giờ và phụ thu.
+- `#/TtsVoicesResult`: Thêm kiểu
+- `#/AppointmentSettingsDto`: Thêm kiểu
+- `#/AppointmentTemplateDefaultsDto`: Thêm kiểu
+- `#/ChannelsReportDto`: Thêm kiểu
+- `#/ChannelReportDto`: Thêm kiểu
+- `#/ChannelAccountReportDto`: Thêm kiểu
+- `#/AgentsKpisDto`: Thêm kiểu
+- `#/BroadcastSettingsDto`: Thêm kiểu
+- `#/GeneralSettingsDto`: Thêm kiểu
+- `#/ChatVisibilitySettings`: Thêm kiểu
+- `#/ZaloPersonalSettingsDto`: Thêm kiểu
+- `#/QuickReplyItemDto`: Thêm kiểu
+- `#/GreetingImageDto`: Thêm kiểu
+- `#/SlaPolicyListDto`: Thêm kiểu
+- `#/SlaPolicyDto`: Thêm kiểu
+- `#/EffectiveSlaPreviewDto`: Thêm kiểu
+- `#/AutoResolveDto`: Thêm kiểu
+- `#/TaggableConversationPageDto`: Thêm kiểu
+- `#/TaggableConversationDto`: Thêm kiểu
+- `#/TagBriefDto`: Thêm kiểu
+- `#/LeadAssignmentSettingsDto`: Thêm kiểu
+- `#/BranchManager`: Thêm kiểu
+- `#/CareReminderSettings`: Thêm kiểu
+- `#/ContactListStatsDto`: Thêm kiểu
+- `#/LeadScoringSettingsDto`: Thêm kiểu
+- `#/RevenuePointDto`: Thêm kiểu
+- `#/RevenueBreakdownRowDto`: Thêm kiểu
+- `#/CustomerBaseDto`: Thêm kiểu
+- `#/CustomerBaseSummaryDto`: Thêm kiểu
+- `#/CustomerGrowthPointDto`: Thêm kiểu
+- `#/CustomerBaseRowDto`: Thêm kiểu
+- `#/CareReportDto`: Thêm kiểu
+- `#/CareSummaryDto`: Thêm kiểu
+- `#/CareWeekDto`: Thêm kiểu
+- `#/CareStaffRowDto`: Thêm kiểu
+- `#/TeamActivityDto`: Thêm kiểu
+- `#/TeamActivitySummaryDto`: Thêm kiểu
+- `#/TeamActivityRowDto`: Thêm kiểu
+- `#/HeatCellDto`: Thêm kiểu
+- `#/LeadSpeedDto`: Thêm kiểu
+- `#/LeadSpeedSummaryDto`: Thêm kiểu
+- `#/LeadSpeedRowDto`: Thêm kiểu
+- `#/LeadSpeedBucketDto`: Thêm kiểu
+- `#/LeadInteractionsDto`: Thêm kiểu
+- `#/LeadInteractionSummaryDto`: Thêm kiểu
+- `#/LeadInteractionStaffDto`: Thêm kiểu
+- `#/LeadInteractionStageDto`: Thêm kiểu
+- `#/LeadInteractionStatusDto`: Thêm kiểu
+- `#/LeadInteractionItemDto`: Thêm kiểu
+- `#/LeadInteractionContactDto`: Thêm kiểu
+- `#/LeadInteractionProjectDto`: Thêm kiểu
+- `#/RetentionDto`: Thêm kiểu
+- `#/RetentionSummaryDto`: Thêm kiểu
+- `#/RetentionCohortDto`: Thêm kiểu
+- `#/ColdBucketDto`: Thêm kiểu
+- `#/ColdCustomerDto`: Thêm kiểu
+- `#/ConversationRevenueDto`: Thêm kiểu
+- `#/ConversationRevenueRowDto`: Thêm kiểu
+- `#/ConversationRevenueContactDto`: Thêm kiểu
+- `#/TagUsageDto`: Thêm kiểu
+- `#/PaidNotInvoicedPageDto`: Thêm kiểu
+- `#/PaidNotInvoicedItemDto`: Thêm kiểu
+- `#/DailyPointDto`: Thêm kiểu
+- `#/TopBuyerDto`: Thêm kiểu
+- `#/ContractRemainingValueDto`: Thêm kiểu
+- `#/ContractCancelWalletPreviewDto`: Thêm kiểu
+- `#/PagedResultOfExerciseSummaryDto`: Thêm kiểu
+- `#/ExerciseSummaryDto`: Thêm kiểu
+- `#/PagedResultOfFoodSummaryDto`: Thêm kiểu
+- `#/FoodSummaryDto`: Thêm kiểu
+- `#/MemberStatsDto`: Thêm kiểu
+- `#/SubscriptionTimeSlotsDto`: Thêm kiểu
+- `#/SubscriptionTimeSlotDto`: Thêm kiểu
+- `#/ProgramDto`: Thêm kiểu
+- `#/ProgramDetailDto`: Thêm kiểu
+- `#/ProgramStepDto`: Thêm kiểu
+- `#/RegistrationsByPeriodDto`: Thêm kiểu
+- `#/RegistrationPeriodPointDto`: Thêm kiểu
+- `#/CheckinsByPeriodDto`: Thêm kiểu
+- `#/CheckinPeriodPointDto`: Thêm kiểu
+- `#/ServiceFrequencyReportDto`: Thêm kiểu
+- `#/ServiceFrequencyItemDto`: Thêm kiểu
+- `#/ServiceFrequencyTrendDto`: Thêm kiểu
+- `#/RevenueByServiceReportDto`: Thêm kiểu
+- `#/RevenueByServiceFullItemDto`: Thêm kiểu
+- `#/RevenueByServiceTimeDto`: Thêm kiểu
+- `#/StaffWeeklyOffDto`: Thêm kiểu
+- `#/ExpiringWarningDaysDto`: Thêm kiểu
+- `#/TeamScopeModeDto`: Thêm kiểu
+- `#/GoalTrackingConfigDto`: Thêm kiểu
+- `#/ContractApprovalQueueSettingsDto`: Thêm kiểu
+- `#/ActionDiscountBaseSettingsDto`: Thêm kiểu
+- `#/OverflowCancelSettingsDto`: Thêm kiểu
+- `#/StaffStatusCountsDto`: Thêm kiểu
+- `#/AttendanceSymbolLegendItemDto`: Thêm kiểu
+- `#/ContractCodeConfigDto`: Thêm kiểu
+- `#/EmployeeCodeConfigDto`: Thêm kiểu
+- `#/PipelineStageDto`: Thêm kiểu
+- `#/ComplianceSettingsDto`: Thêm kiểu
+- `#/AutomationSettingsDto`: Thêm kiểu
+- `#/BrandingSettingsDto`: Thêm kiểu
+- `#/DocStorageUsageDto`: Thêm kiểu
+- `#/OrgChartDto`: Thêm kiểu
+- `#/OrgUnitNodeDto`: Thêm kiểu
+- `#/OrgMemberDto`: Thêm kiểu
+- `#/CareMilestoneSettings`: Thêm kiểu
+- `#/CashierVarianceSettingsDto`: Thêm kiểu
+- `#/CustomerStatsDto`: Thêm kiểu
+- `#/PagedResultOfDeletedCustomerDto`: Thêm kiểu
+- `#/DeletedCustomerDto`: Thêm kiểu
+- `#/BranchListDto`: Thêm kiểu
+- `#/SettingsDisplaySettingsDto`: Thêm kiểu
+- `#/ReturnPolicyDto`: Thêm kiểu
+- `#/LoyaltySettingsDto`: Thêm kiểu
+- `#/MembershipSettingsDto`: Thêm kiểu
+- `#/PricingPolicyDto`: Thêm kiểu
+- `#/CarrierCapabilityDto`: Thêm kiểu
+- `#/ShippingConfigDto`: Thêm kiểu
+- `#/StockReasonDto`: Thêm kiểu
+- `#/BookingPolicyDto`: Thêm kiểu
+- `#/DiningSettingDto`: Thêm kiểu
+- `#/DiningExtras`: Thêm kiểu
+- `#/DiningPrinting`: Thêm kiểu
+- `#/VenueRulesDto`: Thêm kiểu
+- `#/CriterionDto`: Thêm kiểu
+- `#/StaySettingDto`: Thêm kiểu
+- `#/StayDeskDto`: Thêm kiểu
+- `#/StayAccountingDto`: Thêm kiểu
+
 ## 0.4.2 (2026-12-01)
 
 ### Thêm mới
