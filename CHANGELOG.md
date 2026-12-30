@@ -2,6 +2,161 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.5.1 (2026-12-30)
+
+### Thêm mới
+
+- `POST /api/v1/crm/pipelines`: Tạo quy trình bán hàng.
+- `POST /api/v1/mrp/boms`: Tạo định mức nguyên liệu cho một sản phẩm. Định mức mới ở trạng thái nháp.
+- `PUT /api/v1/mrp/boms/{id}`: Sửa định mức nguyên liệu. Danh sách nguyên liệu gửi lên thay hẳn danh sách cũ.
+- `POST /api/v1/crm/customer-groups`: Tạo nhóm khách hàng.
+- `PUT /api/v1/crm/customer-groups/{id}`: Sửa nhóm khách hàng.
+- `PATCH /api/v1/crm/pipelines/{id}`: Đổi tên hoặc lưu trữ một quy trình bán hàng.
+- `GET /api/v1/crm/products/search`: Tìm sản phẩm theo tên hoặc mã để đưa vào báo giá, hợp đồng hoặc cơ hội.
+- `GET /api/v1/crm/quotations/stats`: Số báo giá theo trạng thái, tổng giá trị và tỷ lệ khách đồng ý.
+- `GET /api/v1/crm/reports/v2/support`: Báo cáo phiếu hỗ trợ trong kỳ: số phiếu tạo, đã xử lý, còn tồn và thời gian phản hồi.
+- `POST /api/v1/crm/tags`: Tạo nhãn khách hàng.
+- `PUT /api/v1/crm/tags/{id}`: Sửa nhãn khách hàng.
+- `GET /api/v1/crm/tickets/stats`: Số phiếu hỗ trợ theo trạng thái, so với tháng trước.
+- `GET /api/v1/comm/settings/notifications`: Các loại thông báo tin nhắn đang bật hoặc tắt.
+- `GET /api/v1/golf/settings/checkin`: Cài đặt nhận khách tại sân golf: tự xác nhận, giới hạn lượt trong ngày và các ô chọn nhanh.
+- `GET /api/v1/gym/workout/exercises/{id}`: Chi tiết một bài tập: cách tập, nhóm cơ, dụng cụ và mức độ.
+- `GET /api/v1/gym/reports/goal-outcomes`: Số hội viên đạt mục tiêu tập ở mức tốt, trung bình hoặc chưa đạt, theo từng kỳ.
+- `GET /api/v1/gym/reports/customer-analytics`: Phân tích hội viên theo nguồn khách và theo giá trị hợp đồng.
+- `GET /api/v1/gym/settings/inactivity-reminder`: Cài đặt nhắc hội viên lâu không đến tập: bật hay tắt và số ngày.
+- `GET /api/v1/gym/settings/staff-notify-routes`: Vai trò nhân viên nhận từng loại thông báo của phòng tập.
+- `GET /api/v1/hrm/allowance-types`: Danh mục loại phụ cấp: mã, tên và cách tính theo kỳ hoặc theo ngày công.
+- `POST /api/v1/hrm/allowance-types`: Tạo loại phụ cấp.
+- `PUT /api/v1/hrm/allowance-types/{id}`: Sửa loại phụ cấp.
+- `GET /api/v1/hrm/recruitment/candidates`: Danh sách ứng viên, có phân trang.
+- `GET /api/v1/hrm/recruitment/candidates/{id}`: Chi tiết một ứng viên và các vị trí đã ứng tuyển.
+- `PUT /api/v1/hrm/recruitment/candidates/{id}`: Sửa thông tin ứng viên.
+- `GET /api/v1/hrm/shifts`: Danh sách ca làm việc: giờ vào, giờ ra, giờ nghỉ và số giờ công.
+- `POST /api/v1/hrm/shifts`: Tạo ca làm việc.
+- `GET /api/v1/hrm/shifts/{id}`: Chi tiết một ca làm việc.
+- `PUT /api/v1/hrm/shifts/{id}`: Sửa ca làm việc. Mã ca không đổi được.
+- `GET /api/v1/marketing/tracking-links/campaign-names`: Tên các chiến dịch đã dùng cho link theo dõi.
+- `GET /api/v1/mrp/calendars`: Danh sách lịch làm việc của xưởng: ca trong tuần và ngày nghỉ.
+- `POST /api/v1/mrp/calendars`: Tạo lịch làm việc cho xưởng.
+- `PUT /api/v1/mrp/calendars/{id}`: Sửa lịch làm việc của xưởng.
+- `GET /api/v1/mrp/reasons`: Danh mục lý do dùng khi báo phế, hạ loại, làm lại hoặc dừng máy.
+- `POST /api/v1/mrp/reasons`: Thêm lý do báo phế, hạ loại, làm lại hoặc dừng máy.
+- `PUT /api/v1/mrp/reasons/{id}`: Sửa một lý do.
+- `GET /api/v1/mrp/routings`: Danh sách quy trình sản xuất, có phân trang.
+- `POST /api/v1/mrp/routings`: Tạo quy trình sản xuất gồm nhiều công đoạn.
+- `GET /api/v1/mrp/routings/{id}`: Chi tiết một quy trình sản xuất và các công đoạn.
+- `PUT /api/v1/mrp/routings/{id}`: Sửa quy trình sản xuất. Danh sách công đoạn gửi lên thay hẳn danh sách cũ.
+- `GET /api/v1/mrp/equipment`: Danh sách máy móc: chi nhánh, tình trạng và giờ máy đã chạy.
+- `POST /api/v1/mrp/equipment`: Thêm máy móc.
+- `PUT /api/v1/mrp/equipment/{id}`: Sửa thông tin máy móc.
+- `GET /api/v1/mrp/order-statuses`: Các trạng thái riêng của lệnh sản xuất và những bước bị khoá ở mỗi trạng thái.
+- `POST /api/v1/mrp/order-statuses`: Tạo trạng thái riêng cho lệnh sản xuất.
+- `PUT /api/v1/mrp/order-statuses/{id}`: Sửa trạng thái riêng của lệnh sản xuất.
+- `GET /api/v1/mrp/quality/plans`: Danh sách kế hoạch kiểm tra chất lượng.
+- `POST /api/v1/mrp/quality/plans`: Tạo kế hoạch kiểm tra chất lượng.
+- `GET /api/v1/mrp/quality/plans/{id}`: Chi tiết một kế hoạch kiểm tra chất lượng và các tiêu chí đo.
+- `PUT /api/v1/mrp/quality/plans/{id}`: Sửa kế hoạch kiểm tra chất lượng.
+- `GET /api/v1/mrp/quality/instruments`: Danh sách dụng cụ đo và hạn hiệu chuẩn.
+- `POST /api/v1/mrp/quality/instruments`: Thêm dụng cụ đo.
+- `PUT /api/v1/mrp/quality/instruments/{id}`: Sửa dụng cụ đo.
+- `GET /api/v1/mrp/tools`: Danh sách khuôn, dao và đồ gá: số lượng, vị trí và tuổi thọ còn lại.
+- `POST /api/v1/mrp/tools`: Thêm khuôn, dao hoặc đồ gá.
+- `GET /api/v1/mrp/tools/{id}`: Chi tiết một khuôn, dao hoặc đồ gá.
+- `PUT /api/v1/mrp/tools/{id}`: Sửa khuôn, dao hoặc đồ gá.
+- `GET /api/v1/sales/settings/categories`: Danh sách nhóm hàng và số sản phẩm trong mỗi nhóm.
+- `GET /api/v1/sales/settings/categories/tree`: Cây nhóm hàng nhiều cấp.
+- `GET /api/v1/sales/settings/categories/{id}`: Chi tiết một nhóm hàng.
+- `GET /api/v1/sport/pro-shop/product-categories`: Nhóm hàng bán tại quầy của sân thể thao.
+- `GET /api/v1/venue/fnb/dining/products`: Sản phẩm bán hàng có thể gắn vào thực đơn nhà hàng, kèm giá và thuế.
+- `#/CreateCustomerGroupRequest`: Thêm kiểu
+- `#/CustomerGroupDto`: Thêm kiểu
+- `#/UpdateCustomerGroupRequest`: Thêm kiểu
+- `#/CreatePipelineRequest`: Thêm kiểu
+- `#/UpdatePipelineRequest`: Thêm kiểu
+- `#/ProductSearchResultDto`: Thêm kiểu
+- `#/CatalogVariantDto`: Thêm kiểu
+- `#/QuotationStatsDto`: Thêm kiểu
+- `#/SupportReportDto`: Thêm kiểu
+- `#/SupportSummaryDto`: Thêm kiểu
+- `#/SupportDayDto`: Thêm kiểu
+- `#/SupportGroupRowDto`: Thêm kiểu
+- `#/CreateTagRequest`: Thêm kiểu
+- `#/ClassificationTagDto`: Thêm kiểu
+- `#/UpdateTagRequest`: Thêm kiểu
+- `#/TicketStatsDto`: Thêm kiểu
+- `#/TicketStatsSnapshotDto`: Thêm kiểu
+- `#/NotificationSettingsDto`: Thêm kiểu
+- `#/NotificationConfig`: Thêm kiểu
+- `#/CheckinConfigDto`: Thêm kiểu
+- `#/ExerciseDto`: Thêm kiểu
+- `#/GoalOutcomesByPeriodDto`: Thêm kiểu
+- `#/GoalOutcomePeriodPointDto`: Thêm kiểu
+- `#/CustomerAnalyticsReportDto`: Thêm kiểu
+- `#/CustomerSourceBreakdownDto`: Thêm kiểu
+- `#/CustomerSourceRowDto`: Thêm kiểu
+- `#/ContractSizeBreakdownDto`: Thêm kiểu
+- `#/ContractSizeRowDto`: Thêm kiểu
+- `#/MonthlyTrainingRateDto`: Thêm kiểu
+- `#/MonthlyTrainingRateRowDto`: Thêm kiểu
+- `#/ContractKindBreakdownDto`: Thêm kiểu
+- `#/ContractKindRowDto`: Thêm kiểu
+- `#/RepeatCustomerRatioDto`: Thêm kiểu
+- `#/InactivityReminderConfigDto`: Thêm kiểu
+- `#/StaffNotifyRouteDto`: Thêm kiểu
+- `#/AllowanceTypeDto`: Thêm kiểu
+- `#/CreateAllowanceTypeRequest`: Thêm kiểu
+- `#/UpdateAllowanceTypeRequest`: Thêm kiểu
+- `#/PagedResultOfCandidateDto`: Thêm kiểu
+- `#/CandidateDto`: Thêm kiểu
+- `#/CandidateDetailDto`: Thêm kiểu
+- `#/CandidateApplicationSummaryDto`: Thêm kiểu
+- `#/UpdateCandidateRequest`: Thêm kiểu
+- `#/PagedResultOfShiftDto`: Thêm kiểu
+- `#/ShiftDto`: Thêm kiểu
+- `#/CreateShiftRequest`: Thêm kiểu
+- `#/CreateShiftResult`: Thêm kiểu
+- `#/UpdateShiftRequest`: Thêm kiểu
+- `#/CreateBomRequest`: Thêm kiểu
+- `#/BomLineInput`: Thêm kiểu
+- `#/BomByproductInput`: Thêm kiểu
+- `#/RecipeInput`: Thêm kiểu
+- `#/UpdateBomRequest`: Thêm kiểu
+- `#/MrpCalendarDto`: Thêm kiểu
+- `#/CalendarShift`: Thêm kiểu
+- `#/CalendarHoliday`: Thêm kiểu
+- `#/CalendarRequest`: Thêm kiểu
+- `#/ReasonDto`: Thêm kiểu
+- `#/ReasonItemRequest`: Thêm kiểu
+- `#/RoutingSummaryDtoPagedResult`: Thêm kiểu
+- `#/RoutingSummaryDto`: Thêm kiểu
+- `#/CreateRoutingRequest`: Thêm kiểu
+- `#/OperationSpec`: Thêm kiểu
+- `#/OperationTool`: Thêm kiểu
+- `#/RoutingDto`: Thêm kiểu
+- `#/UpdateRoutingRequest`: Thêm kiểu
+- `#/EquipmentDtoPagedResult`: Thêm kiểu
+- `#/EquipmentDto`: Thêm kiểu
+- `#/EquipmentRequest`: Thêm kiểu
+- `#/OrderStatusTagDto`: Thêm kiểu
+- `#/OrderStatusTagRequest`: Thêm kiểu
+- `#/InspectionPlanDto`: Thêm kiểu
+- `#/InspectionCriterion`: Thêm kiểu
+- `#/SamplingRule`: Thêm kiểu
+- `#/SamplingBand`: Thêm kiểu
+- `#/InspectionPlanSpec`: Thêm kiểu
+- `#/InstrumentDto`: Thêm kiểu
+- `#/InstrumentRequest`: Thêm kiểu
+- `#/ToolDtoPagedResult`: Thêm kiểu
+- `#/ToolDto`: Thêm kiểu
+- `#/ToolUsedForDto`: Thêm kiểu
+- `#/ToolRunningAtDto`: Thêm kiểu
+- `#/ToolRequest`: Thêm kiểu
+- `#/CategoryDto`: Thêm kiểu
+- `#/CategoryTreeDto`: Thêm kiểu
+- `#/CategoryDetailDto`: Thêm kiểu
+- `#/SalesProductCategoryDto`: Thêm kiểu
+- `#/DiningProductDto`: Thêm kiểu
+
 ## 0.5.0 (2026-12-30)
 
 ### Không tương thích ngược
