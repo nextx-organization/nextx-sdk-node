@@ -10055,7 +10055,13 @@
         ],
         "x-mcp-tool": "create_contact",
         "operationId": "contacts_create",
-        "x-summary-en": "Create a new contact."
+        "x-summary-en": "Create a new contact.",
+        "x-notes": [
+          [
+            "Gửi `referralCodeId`: khoá cần thêm quyền `crm.settings.manage`.",
+            "Sending `referralCodeId` also needs the `crm.settings.manage` permission."
+          ]
+        ]
       },
       "get": {
         "tags": [
@@ -10615,7 +10621,13 @@
           "api_key"
         ],
         "operationId": "contacts_returning_of_get",
-        "x-summary-en": "Existing contacts sharing this lead's phone number, with their latest care notes."
+        "x-summary-en": "Existing contacts sharing this lead's phone number, with their latest care notes.",
+        "x-notes": [
+          [
+            "Khoá không có quyền `sales.orders.view` thì danh sách đơn đã mua trả `null`; số đơn và tổng tiền vẫn có.",
+            "Without the `sales.orders.view` permission, the list of past orders is `null`; the order count and total are still returned."
+          ]
+        ]
       }
     },
     "/api/v1/crm/contacts/stats": {
@@ -10769,7 +10781,13 @@
           "api_key"
         ],
         "operationId": "contacts_update",
-        "x-summary-en": "Update a contact."
+        "x-summary-en": "Update a contact.",
+        "x-notes": [
+          [
+            "Đổi `createdAt`: khoá cần thêm quyền `crm.settings.manage`.",
+            "Changing `createdAt` also needs the `crm.settings.manage` permission."
+          ]
+        ]
       }
     },
     "/api/v1/crm/contacts/{id}/tags": {
@@ -12223,6 +12241,10 @@
           [
             "`note` chỉ được ghi khi khách chưa có ghi chú. `dob` nhận `yyyy-MM-dd` hoặc `dd/MM/yyyy`.",
             "`note` is saved only when the contact has none. `dob` accepts `yyyy-MM-dd` or `dd/MM/yyyy`."
+          ],
+          [
+            "Khoá cần thêm quyền `crm.contacts.create`, trừ khi gửi `createIfMissing: false`.",
+            "The key also needs the `crm.contacts.create` permission, unless you send `createIfMissing: false`."
           ]
         ]
       }
@@ -13541,7 +13563,13 @@
           "api_key"
         ],
         "operationId": "quotations_update",
-        "x-summary-en": "Update a quotation. Drafts only, otherwise 409 QUOTATION_NOT_EDITABLE."
+        "x-summary-en": "Update a quotation. Drafts only, otherwise 409 QUOTATION_NOT_EDITABLE.",
+        "x-notes": [
+          [
+            "Với quyền `crm.quotations.edit_own`, khoá chỉ sửa được báo giá do chính khoá đó tạo. Sửa báo giá của người khác: cần thêm quyền `crm.quotations.edit`.",
+            "With `crm.quotations.edit_own`, the key can only edit quotations it created. Editing other people's quotations also needs the `crm.quotations.edit` permission."
+          ]
+        ]
       }
     },
     "/api/v1/crm/quotations/{id}/print": {
@@ -21564,7 +21592,13 @@
         ],
         "operationId": "checkins_create",
         "summary": "Ghi một lượt vào phòng tập.",
-        "x-summary-en": "Record a gym check-in."
+        "x-summary-en": "Record a gym check-in.",
+        "x-notes": [
+          [
+            "Gửi `checkinType` là `PT`: khoá cần thêm quyền `gym.checkins.pt`.",
+            "Sending `checkinType` as `PT` also needs the `gym.checkins.pt` permission."
+          ]
+        ]
       }
     },
     "/api/v1/gym/classes": {
@@ -22631,7 +22665,17 @@
         "x-mcp-tool": "gym_list_contracts",
         "operationId": "gym_contracts_list",
         "summary": "Liệt kê hợp đồng gym (mã HĐ, gói, hạn, đã thanh toán/còn nợ, NV sale).",
-        "x-summary-en": "List gym contracts (contract code, plan, expiry, paid/outstanding, sales staff)."
+        "x-summary-en": "List gym contracts (contract code, plan, expiry, paid/outstanding, sales staff).",
+        "x-notes": [
+          [
+            "Lọc theo khoảng còn nợ hoặc sắp xếp theo cột tiền: khoá cần thêm quyền `gym.contracts.view_total`, thiếu thì bộ lọc và cách sắp xếp đó bị bỏ qua mà không báo lỗi.",
+            "Filtering by remaining debt or sorting by a money column also needs the `gym.contracts.view_total` permission; without it, that filter or sort is ignored without an error."
+          ],
+          [
+            "Đừng cấp quyền `gym.members.hide_contact` nếu cần số điện thoại và email đầy đủ: khoá có quyền này thì phần liên hệ bị che.",
+            "Do not grant `gym.members.hide_contact` if you need full phone numbers and emails: a key with it receives masked contact details."
+          ]
+        ]
       }
     },
     "/api/v1/gym/contracts/{id}": {
@@ -24019,7 +24063,13 @@
         "x-mcp-tool": "gym_list_members",
         "operationId": "gym_members_list",
         "summary": "Liệt kê hội viên gym (kèm SĐT, hạn gói, tổng đã thanh toán, NV phụ trách, lần check-in gần nhất).",
-        "x-summary-en": "List gym members (with phone, plan expiry, total paid, assigned staff, last check-in)."
+        "x-summary-en": "List gym members (with phone, plan expiry, total paid, assigned staff, last check-in).",
+        "x-notes": [
+          [
+            "Đừng cấp các quyền `gym.members.hide_contact`, `gym.members.hide_address`, `gym.members.hide_identity` nếu cần dữ liệu đầy đủ: khoá có quyền nào thì phần liên hệ, địa chỉ hoặc số giấy tờ tương ứng bị che.",
+            "Do not grant `gym.members.hide_contact`, `gym.members.hide_address` or `gym.members.hide_identity` if you need full data: each one masks the matching contact, address or identity fields."
+          ]
+        ]
       },
       "post": {
         "tags": [
@@ -24093,7 +24143,13 @@
         ],
         "operationId": "members_create",
         "summary": "Tạo hội viên mới.",
-        "x-summary-en": "Create a member."
+        "x-summary-en": "Create a member.",
+        "x-notes": [
+          [
+            "Gửi `notes`: khoá cần thêm quyền `gym.members.edit_note`.",
+            "Sending `notes` also needs the `gym.members.edit_note` permission."
+          ]
+        ]
       }
     },
     "/api/v1/gym/members/stats": {
@@ -24181,7 +24237,13 @@
         "x-mcp-tool": "gym_get_member",
         "operationId": "members_get",
         "summary": "Chi tiết 1 hội viên.",
-        "x-summary-en": "Details of one member."
+        "x-summary-en": "Details of one member.",
+        "x-notes": [
+          [
+            "Đừng cấp các quyền `gym.members.hide_contact`, `gym.members.hide_address`, `gym.members.hide_identity` nếu cần dữ liệu đầy đủ: khoá có quyền nào thì phần liên hệ, địa chỉ hoặc số giấy tờ tương ứng bị che.",
+            "Do not grant `gym.members.hide_contact`, `gym.members.hide_address` or `gym.members.hide_identity` if you need full data: each one masks the matching contact, address or identity fields."
+          ]
+        ]
       },
       "put": {
         "tags": [
@@ -24247,7 +24309,21 @@
         ],
         "operationId": "members_update",
         "summary": "Sửa hồ sơ hội viên.",
-        "x-summary-en": "Update a member."
+        "x-summary-en": "Update a member.",
+        "x-notes": [
+          [
+            "Đổi `notes`: khoá cần thêm quyền `gym.members.edit_note`.",
+            "Changing `notes` also needs the `gym.members.edit_note` permission."
+          ],
+          [
+            "Đổi `memberCode`, `deviceEmployeeNo` hoặc `devicePin` đã có giá trị: khoá cần thêm quyền `gym.members.change_code`.",
+            "Changing an existing `memberCode`, `deviceEmployeeNo` or `devicePin` also needs the `gym.members.change_code` permission."
+          ],
+          [
+            "Phòng tập bật Bảo vệ tài khoản app: đổi `email` cần thêm quyền `gym.members.change_email`.",
+            "When the gym has turned on app account protection, changing `email` also needs the `gym.members.change_email` permission."
+          ]
+        ]
       }
     },
     "/api/v1/gym/members/{id}/subscriptions": {
@@ -24522,7 +24598,13 @@
         ],
         "operationId": "members_search_get",
         "summary": "Tìm hội viên còn gói tập với huấn luyện viên theo tên hoặc số điện thoại, để đặt buổi. Tối đa 20 kết quả. Muốn tìm mọi hội viên thì dùng lệnh lấy danh sách hội viên.",
-        "x-summary-en": "Find members with an active personal training package by name or phone, for booking a session. Up to 20 results. To search all members, use the member list endpoint."
+        "x-summary-en": "Find members with an active personal training package by name or phone, for booking a session. Up to 20 results. To search all members, use the member list endpoint.",
+        "x-notes": [
+          [
+            "Đừng cấp quyền `gym.members.hide_contact` nếu cần số điện thoại và email đầy đủ: khoá có quyền này thì phần liên hệ bị che.",
+            "Do not grant `gym.members.hide_contact` if you need full phone numbers and emails: a key with it receives masked contact details."
+          ]
+        ]
       }
     },
     "/api/v1/gym/integrations/ping": {
@@ -24682,7 +24764,13 @@
         ],
         "operationId": "integrations_members_list",
         "summary": "Lấy hội viên về hệ thống của bạn. Dùng updatedSince để chỉ lấy phần mới thay đổi.",
-        "x-summary-en": "Pull members into your system. Use updatedSince to fetch only recent changes."
+        "x-summary-en": "Pull members into your system. Use updatedSince to fetch only recent changes.",
+        "x-notes": [
+          [
+            "Đừng cấp quyền `gym.members.hide_contact` nếu cần số điện thoại và email đầy đủ: khoá có quyền này thì phần liên hệ bị che.",
+            "Do not grant `gym.members.hide_contact` if you need full phone numbers and emails: a key with it receives masked contact details."
+          ]
+        ]
       }
     },
     "/api/v1/gym/integrations/members/{id}": {
@@ -24751,7 +24839,13 @@
         ],
         "operationId": "integrations_members_get",
         "summary": "Chi tiết một hội viên, cùng bộ trường với danh sách tích hợp.",
-        "x-summary-en": "One member, with the same fields as the integration list."
+        "x-summary-en": "One member, with the same fields as the integration list.",
+        "x-notes": [
+          [
+            "Đừng cấp quyền `gym.members.hide_contact` nếu cần số điện thoại và email đầy đủ: khoá có quyền này thì phần liên hệ bị che.",
+            "Do not grant `gym.members.hide_contact` if you need full phone numbers and emails: a key with it receives masked contact details."
+          ]
+        ]
       }
     },
     "/api/v1/gym/integrations/contracts": {
@@ -33685,7 +33779,13 @@
         ],
         "x-mcp-tool": "sales_list_inventory",
         "operationId": "inventory_get",
-        "x-summary-en": "Current stock by branch. branchId is required. Requires the sales.inventory.view scope."
+        "x-summary-en": "Current stock by branch. branchId is required. Requires the sales.inventory.view scope.",
+        "x-notes": [
+          [
+            "Khoá không có quyền `sales.products.view_cost` thì giá vốn trả `null`.",
+            "Without the `sales.products.view_cost` permission, cost prices are returned as `null`."
+          ]
+        ]
       }
     },
     "/api/v1/sales/inventory/alerts": {
@@ -33930,7 +34030,13 @@
         ],
         "x-mcp-tool": "sales_list_stock_movements",
         "operationId": "inventory_movements_list",
-        "x-summary-en": "Stock movements (ledger). Requires the sales.inventory.view scope."
+        "x-summary-en": "Stock movements (ledger). Requires the sales.inventory.view scope.",
+        "x-notes": [
+          [
+            "Khoá không có quyền `sales.products.view_cost` thì giá vốn trả `null`.",
+            "Without the `sales.products.view_cost` permission, cost prices are returned as `null`."
+          ]
+        ]
       }
     },
     "/api/v1/sales/inventory/lots": {
@@ -34128,7 +34234,13 @@
         ],
         "x-mcp-tool": "sales_push_order",
         "operationId": "open_orders_create",
-        "x-summary-en": "Push an order from your website/app into the system. The same externalOrderId returns the existing order (200, idempotentReplay=true) without creating a duplicate. The customer is matched by phone (8–15 digits) and auto-created if the workspace setting is on (on by default). Max 200 line items."
+        "x-summary-en": "Push an order from your website/app into the system. The same externalOrderId returns the existing order (200, idempotentReplay=true) without creating a duplicate. The customer is matched by phone (8–15 digits) and auto-created if the workspace setting is on (on by default). Max 200 line items.",
+        "x-notes": [
+          [
+            "Gửi `unitPrice` khác giá bán hoặc thấp hơn giá vốn: khoá cần thêm quyền `sales.orders.price_override`, thiếu thì trả 403 `PRICE_OVERRIDE_FORBIDDEN`.",
+            "Sending a `unitPrice` that differs from the list price or is below cost also needs the `sales.orders.price_override` permission; otherwise the call returns 403 `PRICE_OVERRIDE_FORBIDDEN`."
+          ]
+        ]
       }
     },
     "/api/v1/sales/open/orders/{externalOrderId}": {
@@ -34263,7 +34375,17 @@
         ],
         "x-mcp-tool": "sales_update_pushed_order",
         "operationId": "open_orders_update",
-        "x-summary-en": "Edit a pushed sale order (Draft / Confirmed, no shipment, unpaid): omitted fields are kept, items replaces all lines; changing discount / shipping requires items. Fires the order.updated webhook."
+        "x-summary-en": "Edit a pushed sale order (Draft / Confirmed, no shipment, unpaid): omitted fields are kept, items replaces all lines; changing discount / shipping requires items. Fires the order.updated webhook.",
+        "x-notes": [
+          [
+            "Sửa đơn đã xác nhận: khoá cần thêm quyền `sales.orders.create`. Sửa đơn đã hoàn thành: cần cả `sales.orders.create` và `sales.orders.complete`.",
+            "Editing a confirmed order also needs the `sales.orders.create` permission. Editing a completed order needs both `sales.orders.create` and `sales.orders.complete`."
+          ],
+          [
+            "Gửi `unitPrice` khác giá bán hoặc thấp hơn giá vốn: khoá cần thêm quyền `sales.orders.price_override`.",
+            "Sending a `unitPrice` that differs from the list price or is below cost also needs the `sales.orders.price_override` permission."
+          ]
+        ]
       }
     },
     "/api/v1/sales/open/pre-orders": {
@@ -34350,7 +34472,17 @@
         ],
         "x-mcp-tool": "sales_push_pre_order",
         "operationId": "open_pre_orders_create",
-        "x-summary-en": "Push a pre-order from your web/app: the price is locked at order time, stock is not reserved, with a deposit and an expected delivery date; the shop then converts it into sales orders. The same externalOrderId returns the existing pre-order (200, idempotentReplay=true)."
+        "x-summary-en": "Push a pre-order from your web/app: the price is locked at order time, stock is not reserved, with a deposit and an expected delivery date; the shop then converts it into sales orders. The same externalOrderId returns the existing pre-order (200, idempotentReplay=true).",
+        "x-notes": [
+          [
+            "Gửi `unitPrice` khác giá bán hoặc thấp hơn giá vốn: khoá cần thêm quyền `sales.orders.price_override`, thiếu thì trả 403 `PRICE_OVERRIDE_FORBIDDEN`.",
+            "Sending a `unitPrice` that differs from the list price or is below cost also needs the `sales.orders.price_override` permission; otherwise the call returns 403 `PRICE_OVERRIDE_FORBIDDEN`."
+          ],
+          [
+            "Cửa hàng bật tự xác nhận đơn Open API: khoá cần thêm quyền `sales.preorders.confirm`.",
+            "When the store auto-confirms Open API orders, the key also needs the `sales.preorders.confirm` permission."
+          ]
+        ]
       }
     },
     "/api/v1/sales/open/pre-orders/{externalOrderId}": {
@@ -34623,7 +34755,13 @@
         ],
         "x-mcp-tool": "sales_record_pushed_order_payment",
         "operationId": "open_orders_payments_create",
-        "x-summary-en": "Record an extra payment on a pushed order (sales order or pre-order): creates a receipt, updates paid/outstanding, fires the order.payment_updated webhook. Resending the same reference records nothing new."
+        "x-summary-en": "Record an extra payment on a pushed order (sales order or pre-order): creates a receipt, updates paid/outstanding, fires the order.payment_updated webhook. Resending the same reference records nothing new.",
+        "x-notes": [
+          [
+            "Khoá cần cả quyền ghi thanh toán lẫn quyền sửa đơn: `sales.orders.payment` và `sales.orders.edit` với đơn bán, `sales.preorders.payment` và `sales.preorders.edit` với đơn đặt.",
+            "The key needs both the payment and the edit permission: `sales.orders.payment` and `sales.orders.edit` for sales orders, `sales.preorders.payment` and `sales.preorders.edit` for pre-orders."
+          ]
+        ]
       }
     },
     "/api/v1/sales/open/orders/{externalOrderId}/returns": {
@@ -35044,7 +35182,17 @@
         ],
         "x-mcp-tool": "sales_create_open_products",
         "operationId": "open_products_create",
-        "x-summary-en": "Create products from your ERP (≤ 500 per call): name, price, cost, barcode, unit + conversions, VAT rate. Existing codes are reported as row errors, never overwritten."
+        "x-summary-en": "Create products from your ERP (≤ 500 per call): name, price, cost, barcode, unit + conversions, VAT rate. Existing codes are reported as row errors, never overwritten.",
+        "x-notes": [
+          [
+            "Nhóm hàng chưa có sẽ được tạo mới: khoá cần thêm quyền `sales.categories.create`. Bỏ trống `categoryName` thì hàng vào nhóm “Đồng bộ Open API”, lần đầu cũng phải tạo nhóm này.",
+            "A category that does not exist yet is created, which also needs the `sales.categories.create` permission. Without `categoryName`, products go to the “Đồng bộ Open API” category, which is created the first time too."
+          ],
+          [
+            "Đơn vị tính chưa có sẽ được tạo mới: khoá cần thêm quyền `sales.settings.manage`. Không muốn cấp quyền này thì tạo sẵn đơn vị tính trong phần mềm.",
+            "A unit that does not exist yet is created, which also needs the `sales.settings.manage` permission. To avoid granting it, create the units in the app first."
+          ]
+        ]
       },
       "put": {
         "tags": [
@@ -36958,7 +37106,13 @@
         ],
         "x-mcp-tool": "sales_list_products",
         "operationId": "products_list",
-        "x-summary-en": "List / search products (pageSize defaults to 50)."
+        "x-summary-en": "List / search products (pageSize defaults to 50).",
+        "x-notes": [
+          [
+            "Khoá không có quyền `sales.products.view_cost` thì giá vốn trả `null` và tổng giá trị tồn theo giá vốn trả 0.",
+            "Without the `sales.products.view_cost` permission, cost prices are `null` and the total stock value at cost is 0."
+          ]
+        ]
       }
     },
     "/api/v1/sales/products/deleted": {
@@ -37027,7 +37181,13 @@
         ],
         "x-mcp-tool": "sales_list_deleted_products",
         "operationId": "products_deleted_get",
-        "x-summary-en": "Soft-deleted products."
+        "x-summary-en": "Soft-deleted products.",
+        "x-notes": [
+          [
+            "Khoá không có quyền `sales.products.view_cost` thì giá vốn trả `null`.",
+            "Without the `sales.products.view_cost` permission, cost prices are returned as `null`."
+          ]
+        ]
       }
     },
     "/api/v1/sales/products/{id}": {
