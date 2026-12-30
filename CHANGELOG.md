@@ -2,6 +2,43 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.5.0 (2026-12-30)
+
+### Không tương thích ngược
+
+- `PATCH /api/v1/comm/conversations/{id}/app-fields (thân)`: ConversationAppFieldsControllerSetAppFieldsRequest → SetAppFieldsRequest
+- `GET /api/v1/office/directives`: Tham số query:box thành bắt buộc
+- `GET /api/v1/office/events`: Tham số query:from thành bắt buộc
+- `GET /api/v1/office/events`: Tham số query:to thành bắt buộc
+- `GET /api/v1/call/reports/missed-followup`: Tham số query:dateFrom thành bắt buộc
+- `GET /api/v1/call/reports/missed-followup`: Tham số query:dateTo thành bắt buộc
+- `GET /api/v1/call/reports/queues`: Tham số query:dateFrom thành bắt buộc
+- `GET /api/v1/call/reports/queues`: Tham số query:dateTo thành bắt buộc
+- `PATCH /api/v1/crm/contacts/{id}/app-fields (thân)`: ContactsControllerSetAppFieldsRequest → SetAppFieldsRequest
+- `GET /api/v1/crm/reports/v2/leads/stages`: Tham số query:from thành bắt buộc
+- `GET /api/v1/crm/reports/v2/leads/stages`: Tham số query:to thành bắt buộc
+- `GET /api/v1/crm/reports/v2/leads/stages/contacts`: Tham số query:from thành bắt buộc
+- `GET /api/v1/crm/reports/v2/leads/stages/contacts`: Tham số query:to thành bắt buộc
+- `GET /api/v1/crm/reports/v2/leads/notes`: Tham số query:from thành bắt buộc
+- `GET /api/v1/crm/reports/v2/leads/notes`: Tham số query:to thành bắt buộc
+- `GET /api/v1/hrm/attendance/shifts/range`: Tham số query:from thành bắt buộc
+- `GET /api/v1/hrm/attendance/shifts/range`: Tham số query:to thành bắt buộc
+- `GET /api/v1/hrm/attendance/raw`: Tham số query:date thành bắt buộc
+- `GET /api/v1/hrm/attendance/leaves/monthly-balance`: Tham số query:year thành bắt buộc
+- `GET /api/v1/hrm/attendance/leaves/monthly-balance`: Tham số query:month thành bắt buộc
+- `GET /api/v1/hrm/attendance/clock-history/daily`: Tham số query:from thành bắt buộc
+- `GET /api/v1/hrm/attendance/clock-history/daily`: Tham số query:to thành bắt buộc
+- `GET /api/v1/hrm/attendance/clock-history/timeline/{employeeId}`: Tham số query:from thành bắt buộc
+- `GET /api/v1/hrm/attendance/clock-history/timeline/{employeeId}`: Tham số query:to thành bắt buộc
+- `#/ConversationAppFieldsControllerSetAppFieldsRequest`: Gỡ kiểu
+- `#/ContactsControllerSetAppFieldsRequest`: Gỡ kiểu
+
+### Thêm mới
+
+- `#/RecordOrderPaymentResultDto`: Thêm trường paidAmount
+- `#/UpdateEmployeeRequest.dateOfBirth`: Có thể null
+- `#/UpdateEmployeeRequest.gender`: Có thể null
+
 ## 0.4.3 (2026-12-30)
 
 ### Thêm mới
