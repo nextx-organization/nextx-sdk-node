@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "NextX Open Platform API",
-    "version": "2026-12-30.4",
+    "version": "2026-12-30.5",
     "description": "API công khai cho đối tác — sinh tự động từ mã nguồn các phân hệ. Xác thực: OAuth 2.0 (Bearer) hoặc khoá API. https://developers.nextx.vn"
   },
   "servers": [
@@ -42074,6 +42074,1285 @@
         ],
         "operationId": "fnb_dining_products_list",
         "x-summary-en": "Sales products that can be linked to the restaurant menu, with price and tax."
+      }
+    },
+    "/api/v1/crm/lifecycle/gaps/{key}": {
+      "get": {
+        "tags": [
+          "crm"
+        ],
+        "summary": "Danh sách hồ sơ đang kẹt ở một khâu, ví dụ khách chưa có người phụ trách hoặc báo giá quá hạn chưa đóng.",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mã",
+            "x-description-en": "Key"
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            },
+            "description": "Trang cần lấy, bắt đầu từ 1",
+            "x-description-en": "Page number, starting at 1"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 15
+            },
+            "description": "Số bản ghi mỗi trang",
+            "x-description-en": "Records per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultOfLifecycleGapItemDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-scope": "crm.reports.view",
+        "x-auth": [
+          "api_key"
+        ],
+        "operationId": "lifecycle_gaps_get",
+        "x-summary-en": "Records stuck at a given step, such as contacts without an owner or expired quotations left open.",
+        "x-notes": [
+          [
+            "`key` nhận một trong: `won_without_contract`, `accepted_quote_opp_open`, `quote_expired_unclosed`, `opp_stale_14d`, `contact_no_owner`, `customer_stage_no_profile`. Giá trị khác trả 404.",
+            "`key` is one of: `won_without_contract`, `accepted_quote_opp_open`, `quote_expired_unclosed`, `opp_stale_14d`, `contact_no_owner`, `customer_stage_no_profile`. Anything else returns 404."
+          ]
+        ]
+      }
+    },
+    "/api/v1/crm/orders/stats": {
+      "get": {
+        "tags": [
+          "crm"
+        ],
+        "summary": "Số đơn hàng theo trạng thái, doanh thu và tỷ lệ hoàn tất, so với tháng trước.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrmOrdersOrderStatsDto"
+                }
+              }
+            }
+          }
+        },
+        "x-scope": "crm.orders.view",
+        "x-auth": [
+          "api_key"
+        ],
+        "operationId": "crm_orders_stats_get",
+        "x-summary-en": "Order counts by status, revenue and completion rate, compared with the previous month."
+      }
+    },
+    "/api/v1/crm/orders": {
+      "get": {
+        "tags": [
+          "crm"
+        ],
+        "summary": "Danh sách đơn hàng của khách, lọc theo khách, chi nhánh, nhân viên, trạng thái và khoảng tiền.",
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id khách trong Bán hàng (không phải id khách CRM)",
+            "x-description-en": "Sales customer id (not the CRM contact id)"
+          },
+          {
+            "name": "createdFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Tạo từ thời điểm",
+            "x-description-en": "Created from"
+          },
+          {
+            "name": "createdTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Tạo đến thời điểm",
+            "x-description-en": "Created to"
+          },
+          {
+            "name": "branchId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id chi nhánh",
+            "x-description-en": "Branch id"
+          },
+          {
+            "name": "paymentMethod",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cách thanh toán",
+            "x-description-en": "Payment method"
+          },
+          {
+            "name": "totalMin",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Tổng tiền từ, VND",
+            "x-description-en": "Total from, VND"
+          },
+          {
+            "name": "totalMax",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Tổng tiền đến, VND",
+            "x-description-en": "Total to, VND"
+          },
+          {
+            "name": "assignedTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id người phụ trách",
+            "x-description-en": "Id of the person in charge"
+          },
+          {
+            "name": "paymentStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Tình trạng thanh toán: `UNPAID` chưa trả, `PARTIAL` một phần, `PAID` đủ",
+            "x-description-en": "Payment status: `UNPAID`, `PARTIAL` or `PAID`"
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Từ khoá tìm kiếm",
+            "x-description-en": "Search keyword"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Trạng thái",
+            "x-description-en": "Status"
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            },
+            "description": "Trang cần lấy, bắt đầu từ 1",
+            "x-description-en": "Page number, starting at 1"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            },
+            "description": "Số bản ghi mỗi trang",
+            "x-description-en": "Records per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultOfOrderSummaryResultDto"
+                }
+              }
+            }
+          }
+        },
+        "x-scope": "crm.orders.view",
+        "x-auth": [
+          "api_key"
+        ],
+        "operationId": "crm_orders_list",
+        "x-summary-en": "List customer orders, filtered by customer, branch, staff, status and amount range.",
+        "x-notes": [
+          [
+            "`contactId` ở bộ lọc và kết quả là id khách trong Bán hàng, không phải id khách CRM. Tra khách bằng `GET /api/v1/sales/customers/{id}`.",
+            "`contactId`, both as a filter and in the result, is the Sales customer id, not the CRM contact id. Look the customer up with `GET /api/v1/sales/customers/{id}`."
+          ]
+        ]
+      }
+    },
+    "/api/v1/crm/orders/{id}": {
+      "get": {
+        "tags": [
+          "crm"
+        ],
+        "summary": "Chi tiết một đơn hàng: tiền, thuế và từng dòng hàng.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id bản ghi",
+            "x-description-en": "Record id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetailResultDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-scope": "crm.orders.view",
+        "x-auth": [
+          "api_key"
+        ],
+        "operationId": "crm_orders_get",
+        "x-summary-en": "One order in detail: amounts, tax and line items.",
+        "x-notes": [
+          [
+            "`contactId` là id khách trong Bán hàng, không phải id khách CRM. Tra khách bằng `GET /api/v1/sales/customers/{id}`.",
+            "`contactId` is the Sales customer id, not the CRM contact id. Look the customer up with `GET /api/v1/sales/customers/{id}`."
+          ]
+        ]
+      }
+    },
+    "/api/v1/gym/contracts/stats": {
+      "get": {
+        "tags": [
+          "gym"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Từ ngày",
+            "x-description-en": "From"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Đến ngày",
+            "x-description-en": "To"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractStatsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-scope": "gym.contracts.view",
+        "x-auth": [
+          "api_key"
+        ],
+        "operationId": "contracts_stats_get",
+        "summary": "Số hợp đồng theo tình trạng và doanh thu tháng này.",
+        "x-summary-en": "Contract counts by state and revenue this month.",
+        "x-notes": [
+          [
+            "Khoá không có quyền `gym.contracts.view_total` thì các ô tiền trả `null`; số lượng vẫn có.",
+            "Without the `gym.contracts.view_total` permission, money fields are `null`; counts are still returned."
+          ]
+        ]
+      }
+    },
+    "/api/v1/gym/contracts/totals": {
+      "get": {
+        "tags": [
+          "gym"
+        ],
+        "parameters": [
+          {
+            "name": "gymProfileId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id hồ sơ hội viên",
+            "x-description-en": "Member profile id"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Trạng thái",
+            "x-description-en": "Status"
+          },
+          {
+            "name": "packageType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Loại gói: `STANDARD` tập thường, `PT` huấn luyện viên, `CLASS` lớp",
+            "x-description-en": "Package type: `STANDARD`, `PT` or `CLASS`"
+          },
+          {
+            "name": "expiringWithinDays",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Hết hạn trong số ngày tới",
+            "x-description-en": "Expires within this many days"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Từ khoá tìm kiếm",
+            "x-description-en": "Search text"
+          },
+          {
+            "name": "activationStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Tình trạng kích hoạt hợp đồng, ví dụ `NOT_ACTIVATED`, `NOT_STARTED`",
+            "x-description-en": "Contract activation state, e.g. `NOT_ACTIVATED`, `NOT_STARTED`"
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id danh mục",
+            "x-description-en": "Category id"
+          },
+          {
+            "name": "createdFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Tạo từ thời điểm",
+            "x-description-en": "Created from"
+          },
+          {
+            "name": "createdTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Tạo đến thời điểm",
+            "x-description-en": "Created to"
+          },
+          {
+            "name": "expireFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Hết hạn từ ngày",
+            "x-description-en": "Expires on or after"
+          },
+          {
+            "name": "expireTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Hết hạn đến ngày",
+            "x-description-en": "Expires on or before"
+          },
+          {
+            "name": "registrationFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Đăng ký từ ngày",
+            "x-description-en": "Registered on or after"
+          },
+          {
+            "name": "registrationTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Đăng ký đến ngày",
+            "x-description-en": "Registered on or before"
+          },
+          {
+            "name": "contractKind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Loại giao dịch: `NEW` mới, `RENEW` gia hạn, `UPGRADE` nâng gói, `DOWNGRADE` hạ gói, `CONVERT` chuyển đổi",
+            "x-description-en": "Deal kind: `NEW`, `RENEW`, `UPGRADE`, `DOWNGRADE` or `CONVERT`"
+          },
+          {
+            "name": "sessionsRemainingMin",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Số buổi còn lại từ",
+            "x-description-en": "Sessions left from"
+          },
+          {
+            "name": "sessionsRemainingMax",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Số buổi còn lại đến",
+            "x-description-en": "Sessions left to"
+          },
+          {
+            "name": "ptId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id huấn luyện viên",
+            "x-description-en": "Trainer id"
+          },
+          {
+            "name": "saleStaffId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id nhân viên bán",
+            "x-description-en": "Sales staff id"
+          },
+          {
+            "name": "isSigned",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Đã ký",
+            "x-description-en": "Signed"
+          },
+          {
+            "name": "paymentState",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Tình trạng thanh toán: `PAID` đủ, `PARTIAL` một phần, `UNPAID` chưa trả",
+            "x-description-en": "Payment state: `PAID`, `PARTIAL` or `UNPAID`"
+          },
+          {
+            "name": "promotionId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id chương trình khuyến mãi",
+            "x-description-en": "Promotion id"
+          },
+          {
+            "name": "memberSource",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nguồn hội viên",
+            "x-description-en": "Member source"
+          },
+          {
+            "name": "createdBy",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id người tạo",
+            "x-description-en": "Id of the creator"
+          },
+          {
+            "name": "orderChannel",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Kênh đặt: `STAFF` nhân viên, `MEMBER_APP` hội viên tự đặt trên ứng dụng",
+            "x-description-en": "Order channel: `STAFF` or `MEMBER_APP`"
+          },
+          {
+            "name": "packageId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id gói",
+            "x-description-en": "Package id"
+          },
+          {
+            "name": "packageIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "description": "Id các gói",
+            "x-description-en": "Package ids"
+          },
+          {
+            "name": "branchId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id chi nhánh",
+            "x-description-en": "Branch id"
+          },
+          {
+            "name": "allBranches",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "`true` lấy mọi chi nhánh trong phạm vi quyền",
+            "x-description-en": "`true` covers every branch you are allowed to see"
+          },
+          {
+            "name": "applicableBranchId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Lọc hợp đồng dùng được tại chi nhánh này",
+            "x-description-en": "Contracts usable at this branch"
+          },
+          {
+            "name": "debtRemainingMin",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Nợ còn lại từ, VND",
+            "x-description-en": "Remaining debt from, VND"
+          },
+          {
+            "name": "debtRemainingMax",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Nợ còn lại đến, VND",
+            "x-description-en": "Remaining debt to, VND"
+          },
+          {
+            "name": "f",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "columnFilters",
+            "in": "query",
+            "style": "deepObject",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "description": "Bộ lọc theo từng cột",
+            "x-description-en": "Filters per column"
+          },
+          {
+            "name": "approvalStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Trạng thái duyệt",
+            "x-description-en": "Approval status"
+          },
+          {
+            "name": "createdAtFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Tạo từ ngày",
+            "x-description-en": "Created on or after"
+          },
+          {
+            "name": "createdAtTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Tạo đến ngày",
+            "x-description-en": "Created on or before"
+          },
+          {
+            "name": "esignStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Trạng thái ký điện tử",
+            "x-description-en": "E-signature status"
+          },
+          {
+            "name": "signedFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Ký từ ngày",
+            "x-description-en": "Signed on or after"
+          },
+          {
+            "name": "signedTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Ký đến ngày",
+            "x-description-en": "Signed on or before"
+          },
+          {
+            "name": "signMethod",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cách ký",
+            "x-description-en": "Signing method"
+          },
+          {
+            "name": "signStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Trạng thái ký",
+            "x-description-en": "Signing status"
+          },
+          {
+            "name": "activatedFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Kích hoạt từ ngày",
+            "x-description-en": "Activated on or after"
+          },
+          {
+            "name": "activatedTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Kích hoạt đến ngày",
+            "x-description-en": "Activated on or before"
+          },
+          {
+            "name": "branchIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "description": "Id các chi nhánh",
+            "x-description-en": "Branch ids"
+          },
+          {
+            "name": "memberStaffId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id nhân viên phụ trách hội viên",
+            "x-description-en": "Id of the staff in charge of the member"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractListTotalsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-scope": "gym.contracts.view",
+        "x-auth": [
+          "api_key"
+        ],
+        "operationId": "contracts_totals_get",
+        "summary": "Tổng số hợp đồng và tổng tiền theo cùng bộ lọc với danh sách hợp đồng.",
+        "x-summary-en": "Contract count and money totals, using the same filters as the contract list.",
+        "x-notes": [
+          [
+            "Khoá không có quyền `gym.contracts.view_total` thì các ô tiền trả `null`; số lượng vẫn có.",
+            "Without the `gym.contracts.view_total` permission, money fields are `null`; counts are still returned."
+          ]
+        ]
+      }
+    },
+    "/api/v1/gym/members/totals": {
+      "get": {
+        "tags": [
+          "gym"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Từ khoá tìm kiếm",
+            "x-description-en": "Search text"
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Đang dùng",
+            "x-description-en": "In use"
+          },
+          {
+            "name": "joinedFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Gia nhập từ ngày",
+            "x-description-en": "Joined on or after"
+          },
+          {
+            "name": "joinedTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Gia nhập đến ngày",
+            "x-description-en": "Joined on or before"
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nguồn",
+            "x-description-en": "Source"
+          },
+          {
+            "name": "endDateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Kết thúc từ ngày",
+            "x-description-en": "Ends on or after"
+          },
+          {
+            "name": "endDateTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Kết thúc đến ngày",
+            "x-description-en": "Ends on or before"
+          },
+          {
+            "name": "isExpiringSoon",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Sắp hết hạn",
+            "x-description-en": "Expiring soon"
+          },
+          {
+            "name": "hasNoContract",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Chưa có hợp đồng nào",
+            "x-description-en": "Has no contract"
+          },
+          {
+            "name": "assignedStaffId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id nhân viên phụ trách hội viên",
+            "x-description-en": "Id of the staff member in charge of the member"
+          },
+          {
+            "name": "dobFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Ngày sinh từ",
+            "x-description-en": "Date of birth from"
+          },
+          {
+            "name": "dobTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Ngày sinh đến",
+            "x-description-en": "Date of birth to"
+          },
+          {
+            "name": "branchId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id chi nhánh",
+            "x-description-en": "Branch id"
+          },
+          {
+            "name": "allBranches",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "`true` lấy mọi chi nhánh trong phạm vi quyền",
+            "x-description-en": "`true` covers every branch you are allowed to see"
+          },
+          {
+            "name": "homeBranchId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id chi nhánh gốc của hội viên",
+            "x-description-en": "Id of the member home branch"
+          },
+          {
+            "name": "trainingBranchId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id chi nhánh hội viên tập",
+            "x-description-en": "Id of the branch where the member trains"
+          },
+          {
+            "name": "referrerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id người giới thiệu",
+            "x-description-en": "Referrer id"
+          },
+          {
+            "name": "hasLoyaltyPoints",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Có điểm tích luỹ",
+            "x-description-en": "Has loyalty points"
+          },
+          {
+            "name": "cardTierId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id hạng thẻ",
+            "x-description-en": "Card tier id"
+          },
+          {
+            "name": "memberStatus",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "NOT_REGISTERED",
+                "NOT_ACTIVATED",
+                "TRANSFERRED",
+                "CANCELLED",
+                "ACTIVE",
+                "EXPIRING_SOON",
+                "FROZEN",
+                "NOT_STARTED",
+                "EXPIRED",
+                "OUT_OF_SESSIONS"
+              ],
+              "type": "string"
+            },
+            "description": "Trạng thái hội viên",
+            "x-description-en": "Member status"
+          },
+          {
+            "name": "expiringInDays",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Hết hạn trong số ngày tới",
+            "x-description-en": "Expires within this many days"
+          },
+          {
+            "name": "sourceId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id nguồn",
+            "x-description-en": "Source id"
+          },
+          {
+            "name": "customerGroupId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Id nhóm khách",
+            "x-description-en": "Customer group id"
+          },
+          {
+            "name": "gender",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Giới tính",
+            "x-description-en": "Gender"
+          },
+          {
+            "name": "hasActiveStandard",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Đang có gói tập thường còn hạn",
+            "x-description-en": "Has an active standard package"
+          },
+          {
+            "name": "hasActiveClass",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Đang có gói lớp còn hạn",
+            "x-description-en": "Has an active class package"
+          },
+          {
+            "name": "hasActivePt",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Đang có gói huấn luyện viên còn hạn",
+            "x-description-en": "Has an active personal training package"
+          },
+          {
+            "name": "typeExpiryType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Loại gói dùng để lọc ngày hết hạn",
+            "x-description-en": "Package type used for the expiry filter"
+          },
+          {
+            "name": "typeExpiryFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Loại gói đang lọc hết hạn từ ngày",
+            "x-description-en": "Chosen package type expires on or after"
+          },
+          {
+            "name": "typeExpiryTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Loại gói đang lọc hết hạn đến ngày",
+            "x-description-en": "Chosen package type expires on or before"
+          },
+          {
+            "name": "funnelStage",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bước trong phễu bán hàng",
+            "x-description-en": "Sales funnel stage"
+          },
+          {
+            "name": "birthdayFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Sinh nhật từ ngày",
+            "x-description-en": "Birthday from"
+          },
+          {
+            "name": "birthdayTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Sinh nhật đến ngày",
+            "x-description-en": "Birthday to"
+          },
+          {
+            "name": "credentialType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cách nhận diện: `FACE`, `FINGERPRINT`, `CARD`, `QR_CODE`, `MIFARE`",
+            "x-description-en": "Identification method: `FACE`, `FINGERPRINT`, `CARD`, `QR_CODE` or `MIFARE`"
+          },
+          {
+            "name": "noCheckinDays",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Số ngày chưa vào tập",
+            "x-description-en": "Days without a check-in"
+          },
+          {
+            "name": "neverCheckedIn",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Chưa từng vào tập",
+            "x-description-en": "Has never checked in"
+          },
+          {
+            "name": "f",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberTotalsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-scope": "gym.members.view",
+        "x-auth": [
+          "api_key"
+        ],
+        "operationId": "members_totals_get",
+        "summary": "Tổng số hội viên và tổng tiền theo cùng bộ lọc với danh sách hội viên.",
+        "x-summary-en": "Member count and money totals, using the same filters as the member list.",
+        "x-notes": [
+          [
+            "Khoá không có quyền `gym.contracts.view_total` thì các ô tiền trả `null`; số lượng vẫn có.",
+            "Without the `gym.contracts.view_total` permission, money fields are `null`; counts are still returned."
+          ]
+        ]
       }
     }
   },
@@ -115859,6 +117138,793 @@
             "nullable": true,
             "description": "Đang gắn với các món",
             "x-description-en": "Menu items linked to it"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PagedResultOfLifecycleGapItemDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LifecycleGapItemDto"
+            },
+            "nullable": true,
+            "description": "Danh sách các dòng",
+            "x-description-en": "List of items"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Tổng số bản ghi khớp bộ lọc",
+            "x-description-en": "Total matching records"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Trang cần lấy, bắt đầu từ 1",
+            "x-description-en": "Page number, starting at 1"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số bản ghi mỗi trang",
+            "x-description-en": "Records per page"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true,
+            "description": "Tổng số trang",
+            "x-description-en": "Total pages"
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Còn trang sau",
+            "x-description-en": "Has a next page"
+          },
+          "hasPreviousPage": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Có trang trước",
+            "x-description-en": "Has a previous page"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LifecycleGapItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Id bản ghi",
+            "x-description-en": "Record id"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true,
+            "description": "Mã",
+            "x-description-en": "Code"
+          },
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên khách hoặc tên hồ sơ đang kẹt",
+            "x-description-en": "Name of the stuck contact or record"
+          },
+          "contactName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên khách",
+            "x-description-en": "Contact name"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Số tiền, VND",
+            "x-description-en": "Amount, VND"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "description": "Ngày",
+            "x-description-en": "Date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CrmOrdersOrderStatsDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Tổng cộng",
+            "x-description-en": "Total"
+          },
+          "draft": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số nháp",
+            "x-description-en": "Drafts"
+          },
+          "confirmed": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đã xác nhận",
+            "x-description-en": "Confirmed"
+          },
+          "shipping": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đang giao",
+            "x-description-en": "Being delivered"
+          },
+          "completed": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đã hoàn tất",
+            "x-description-en": "Completed"
+          },
+          "cancelled": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đã huỷ",
+            "x-description-en": "Cancelled"
+          },
+          "totalRevenue": {
+            "type": "number",
+            "format": "double",
+            "description": "Tổng doanh thu, VND",
+            "x-description-en": "Total revenue, VND"
+          },
+          "completionRatePercent": {
+            "type": "number",
+            "format": "double",
+            "description": "Tỷ lệ hoàn tất, %",
+            "x-description-en": "Completion rate, %"
+          },
+          "previousMonth": {
+            "$ref": "#/components/schemas/OrdersOrderStatsSnapshotDto",
+            "description": "Tháng trước",
+            "x-description-en": "Previous month"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OrdersOrderStatsSnapshotDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Tổng cộng",
+            "x-description-en": "Total"
+          },
+          "draft": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số nháp",
+            "x-description-en": "Drafts"
+          },
+          "confirmed": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đã xác nhận",
+            "x-description-en": "Confirmed"
+          },
+          "shipping": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đang giao",
+            "x-description-en": "Being delivered"
+          },
+          "completed": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đã hoàn tất",
+            "x-description-en": "Completed"
+          },
+          "cancelled": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đã huỷ",
+            "x-description-en": "Cancelled"
+          },
+          "totalRevenue": {
+            "type": "number",
+            "format": "double",
+            "description": "Tổng doanh thu, VND",
+            "x-description-en": "Total revenue, VND"
+          },
+          "completionRatePercent": {
+            "type": "number",
+            "format": "double",
+            "description": "Tỷ lệ hoàn tất, %",
+            "x-description-en": "Completion rate, %"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PagedResultOfOrderSummaryResultDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderSummaryResultDto"
+            },
+            "nullable": true,
+            "description": "Danh sách các dòng",
+            "x-description-en": "List of items"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Tổng số bản ghi khớp bộ lọc",
+            "x-description-en": "Total matching records"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Trang cần lấy, bắt đầu từ 1",
+            "x-description-en": "Page number, starting at 1"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số bản ghi mỗi trang",
+            "x-description-en": "Records per page"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true,
+            "description": "Tổng số trang",
+            "x-description-en": "Total pages"
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Còn trang sau",
+            "x-description-en": "Has a next page"
+          },
+          "hasPreviousPage": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Có trang trước",
+            "x-description-en": "Has a previous page"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OrderSummaryResultDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Id đơn hàng",
+            "x-description-en": "Order id"
+          },
+          "orderCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "Mã đơn hàng",
+            "x-description-en": "Order code"
+          },
+          "status": {
+            "type": "string",
+            "nullable": true,
+            "description": "Trạng thái",
+            "x-description-en": "Status"
+          },
+          "total": {
+            "type": "number",
+            "format": "double",
+            "description": "Tổng cộng",
+            "x-description-en": "Total"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "nullable": true,
+            "description": "Cách thanh toán",
+            "x-description-en": "Payment method"
+          },
+          "paymentStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tình trạng thanh toán: `UNPAID` chưa trả, `PARTIAL` một phần, `PAID` đủ",
+            "x-description-en": "Payment status: `UNPAID`, `PARTIAL` or `PAID`"
+          },
+          "contactId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Id khách trong Bán hàng (không phải id khách CRM)",
+            "x-description-en": "Sales customer id (not the CRM contact id)"
+          },
+          "contactName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên khách",
+            "x-description-en": "Contact name"
+          },
+          "branchId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Id chi nhánh",
+            "x-description-en": "Branch id"
+          },
+          "branchName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên chi nhánh",
+            "x-description-en": "Branch name"
+          },
+          "assignedToId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "assignedToName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên người phụ trách",
+            "x-description-en": "Name of the person in charge"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Thời điểm tạo",
+            "x-description-en": "Creation time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OrderDetailResultDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Id đơn hàng",
+            "x-description-en": "Order id"
+          },
+          "orderCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "Mã đơn hàng",
+            "x-description-en": "Order code"
+          },
+          "orderType": {
+            "type": "string",
+            "nullable": true,
+            "description": "Loại đơn, ví dụ `SALE` đơn bán, `PRE_ORDER` đơn đặt",
+            "x-description-en": "Order type, e.g. `SALE`, `PRE_ORDER`"
+          },
+          "status": {
+            "type": "string",
+            "nullable": true,
+            "description": "Trạng thái",
+            "x-description-en": "Status"
+          },
+          "subtotal": {
+            "type": "number",
+            "format": "double",
+            "description": "Tạm tính, VND",
+            "x-description-en": "Subtotal, VND"
+          },
+          "discountAmount": {
+            "type": "number",
+            "format": "double",
+            "description": "Tiền giảm giá, VND",
+            "x-description-en": "Discount amount, VND"
+          },
+          "discountType": {
+            "type": "string",
+            "nullable": true,
+            "description": "Kiểu giảm giá: `PERCENT` theo %, `AMOUNT` theo số tiền",
+            "x-description-en": "Discount type: `PERCENT` or `AMOUNT`"
+          },
+          "discountValue": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Mức giảm, hiểu theo `discountType`",
+            "x-description-en": "Discount value, read according to `discountType`"
+          },
+          "taxAmount": {
+            "type": "number",
+            "format": "double",
+            "description": "Tiền thuế, VND",
+            "x-description-en": "Tax amount, VND"
+          },
+          "vatPercent": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Thuế suất GTGT, %",
+            "x-description-en": "VAT rate, %"
+          },
+          "vatIncluded": {
+            "type": "boolean",
+            "description": "Giá đã gồm thuế GTGT",
+            "x-description-en": "VAT included"
+          },
+          "total": {
+            "type": "number",
+            "format": "double",
+            "description": "Tổng cộng",
+            "x-description-en": "Total"
+          },
+          "paidAmount": {
+            "type": "number",
+            "format": "double",
+            "description": "Số tiền đã trả, VND",
+            "x-description-en": "Amount paid, VND"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "nullable": true,
+            "description": "Cách thanh toán",
+            "x-description-en": "Payment method"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true,
+            "description": "Ghi chú",
+            "x-description-en": "Notes"
+          },
+          "cancelReason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Lý do huỷ",
+            "x-description-en": "Cancellation reason"
+          },
+          "contactId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Id khách trong Bán hàng (không phải id khách CRM)",
+            "x-description-en": "Sales customer id (not the CRM contact id)"
+          },
+          "contactName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên khách",
+            "x-description-en": "Contact name"
+          },
+          "branchId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Id chi nhánh",
+            "x-description-en": "Branch id"
+          },
+          "branchName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên chi nhánh",
+            "x-description-en": "Branch name"
+          },
+          "assignedToId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "assignedToName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên người phụ trách",
+            "x-description-en": "Name of the person in charge"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Thời điểm tạo",
+            "x-description-en": "Creation time"
+          },
+          "confirmedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Xác nhận lúc",
+            "x-description-en": "Confirmed at"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Thời điểm hoàn tất",
+            "x-description-en": "Completion time"
+          },
+          "cancelledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Thời điểm huỷ",
+            "x-description-en": "Time cancelled"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderDetailLineItemDto"
+            },
+            "nullable": true,
+            "description": "Danh sách các dòng",
+            "x-description-en": "List of items"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OrderDetailLineItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Id sản phẩm",
+            "x-description-en": "Product id"
+          },
+          "productName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Tên sản phẩm",
+            "x-description-en": "Product name"
+          },
+          "sku": {
+            "type": "string",
+            "nullable": true,
+            "description": "Mã hàng",
+            "x-description-en": "SKU"
+          },
+          "unitCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "Mã đơn vị tính",
+            "x-description-en": "Unit code"
+          },
+          "quantity": {
+            "type": "number",
+            "format": "double",
+            "description": "Số lượng",
+            "x-description-en": "Quantity"
+          },
+          "unitPrice": {
+            "type": "number",
+            "format": "double",
+            "description": "Đơn giá, VND",
+            "x-description-en": "Unit price, VND"
+          },
+          "discountAmount": {
+            "type": "number",
+            "format": "double",
+            "description": "Tiền giảm giá, VND",
+            "x-description-en": "Discount amount, VND"
+          },
+          "subtotal": {
+            "type": "number",
+            "format": "double",
+            "description": "Tạm tính, VND",
+            "x-description-en": "Subtotal, VND"
+          },
+          "taxRate": {
+            "type": "number",
+            "format": "double",
+            "description": "Thuế suất, %",
+            "x-description-en": "Tax rate, %"
+          },
+          "taxAmount": {
+            "type": "number",
+            "format": "double",
+            "description": "Tiền thuế, VND",
+            "x-description-en": "Tax amount, VND"
+          },
+          "lineTotal": {
+            "type": "number",
+            "format": "double",
+            "description": "Thành tiền, VND",
+            "x-description-en": "Line total, VND"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContractStatsDto": {
+        "required": [
+          "activeContracts",
+          "expiredContracts",
+          "expiringWarningDays",
+          "frozenContracts",
+          "periodFrom",
+          "periodTo",
+          "totalContracts"
+        ],
+        "type": "object",
+        "properties": {
+          "totalContracts": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Tổng số hợp đồng",
+            "x-description-en": "Total contracts"
+          },
+          "activeContracts": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số hợp đồng đang hiệu lực",
+            "x-description-en": "Active contracts"
+          },
+          "expiredContracts": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số hợp đồng đã hết hạn",
+            "x-description-en": "Expired contracts"
+          },
+          "frozenContracts": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số hợp đồng đang bảo lưu",
+            "x-description-en": "Frozen contracts"
+          },
+          "revenueThisMonth": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "description": "Doanh thu trong kỳ, VND; `null` khi khoá thiếu quyền xem tổng tiền",
+            "x-description-en": "Revenue for the period, VND; `null` when the key cannot view money totals"
+          },
+          "periodFrom": {
+            "type": "string",
+            "format": "date",
+            "description": "Kỳ từ ngày",
+            "x-description-en": "Period from"
+          },
+          "periodTo": {
+            "type": "string",
+            "format": "date",
+            "description": "Kỳ đến ngày",
+            "x-description-en": "Period to"
+          },
+          "statusCounts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true,
+            "description": "Số lượng theo từng trạng thái",
+            "x-description-en": "Count per status"
+          },
+          "expiringWarningDays": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Còn bao nhiêu ngày thì tính là sắp hết hạn",
+            "x-description-en": "Days left at which a contract counts as expiring soon"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContractListTotalsDto": {
+        "required": [
+          "canViewTotal",
+          "totalContracts"
+        ],
+        "type": "object",
+        "properties": {
+          "totalContracts": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Tổng số hợp đồng",
+            "x-description-en": "Total contracts"
+          },
+          "totalContractValue": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Tổng giá trị hợp đồng, VND",
+            "x-description-en": "Total contract value, VND"
+          },
+          "totalPaid": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Tổng đã trả, VND",
+            "x-description-en": "Total paid, VND"
+          },
+          "totalDebtRemaining": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Tổng còn nợ, VND",
+            "x-description-en": "Total remaining debt, VND"
+          },
+          "totalPricePaid": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Tổng giá bán sau giảm giá, VND",
+            "x-description-en": "Total selling price after discounts, VND"
+          },
+          "canViewTotal": {
+            "type": "boolean",
+            "description": "Khoá có được xem tổng tiền không; `false` thì các ô tiền là `null`",
+            "x-description-en": "Whether the key can view money totals; when `false`, money fields are `null`"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MemberTotalsDto": {
+        "required": [
+          "active",
+          "canViewTotal",
+          "expiringSoon",
+          "joinedToday",
+          "noContract",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Tổng cộng",
+            "x-description-en": "Total"
+          },
+          "joinedToday": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số hội viên mới hôm nay",
+            "x-description-en": "Members who joined today"
+          },
+          "active": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số đang hoạt động",
+            "x-description-en": "Active"
+          },
+          "expiringSoon": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số hội viên sắp hết hạn",
+            "x-description-en": "Members expiring soon"
+          },
+          "noContract": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Số hội viên chưa có hợp đồng",
+            "x-description-en": "Members without a contract"
+          },
+          "totalSales": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Tổng đã mua, VND",
+            "x-description-en": "Total bought, VND"
+          },
+          "totalPaid": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Tổng đã trả, VND",
+            "x-description-en": "Total paid, VND"
+          },
+          "totalDebt": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Tổng nợ, VND",
+            "x-description-en": "Total debt, VND"
+          },
+          "canViewTotal": {
+            "type": "boolean",
+            "description": "Khoá có được xem tổng tiền không; `false` thì các ô tiền là `null`",
+            "x-description-en": "Whether the key can view money totals; when `false`, money fields are `null`"
           }
         },
         "additionalProperties": false

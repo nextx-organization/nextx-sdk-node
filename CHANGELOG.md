@@ -2,6 +2,29 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.5.3 (2026-12-30)
+
+### Thêm mới
+
+- `GET /api/v1/crm/lifecycle/gaps/{key}`: Danh sách hồ sơ đang kẹt ở một khâu, ví dụ khách chưa có người phụ trách hoặc báo giá quá hạn chưa đóng.
+- `GET /api/v1/crm/orders/stats`: Số đơn hàng theo trạng thái, doanh thu và tỷ lệ hoàn tất, so với tháng trước.
+- `GET /api/v1/crm/orders`: Danh sách đơn hàng của khách, lọc theo khách, chi nhánh, nhân viên, trạng thái và khoảng tiền.
+- `GET /api/v1/crm/orders/{id}`: Chi tiết một đơn hàng: tiền, thuế và từng dòng hàng.
+- `GET /api/v1/gym/contracts/stats`: Số hợp đồng theo tình trạng và doanh thu tháng này.
+- `GET /api/v1/gym/contracts/totals`: Tổng số hợp đồng và tổng tiền theo cùng bộ lọc với danh sách hợp đồng.
+- `GET /api/v1/gym/members/totals`: Tổng số hội viên và tổng tiền theo cùng bộ lọc với danh sách hội viên.
+- `#/PagedResultOfLifecycleGapItemDto`: Thêm kiểu
+- `#/LifecycleGapItemDto`: Thêm kiểu
+- `#/CrmOrdersOrderStatsDto`: Thêm kiểu
+- `#/OrdersOrderStatsSnapshotDto`: Thêm kiểu
+- `#/PagedResultOfOrderSummaryResultDto`: Thêm kiểu
+- `#/OrderSummaryResultDto`: Thêm kiểu
+- `#/OrderDetailResultDto`: Thêm kiểu
+- `#/OrderDetailLineItemDto`: Thêm kiểu
+- `#/ContractStatsDto`: Thêm kiểu
+- `#/ContractListTotalsDto`: Thêm kiểu
+- `#/MemberTotalsDto`: Thêm kiểu
+
 ## 0.5.2 (2026-12-30)
 
 ### Sửa mô tả
