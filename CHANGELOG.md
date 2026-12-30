@@ -2,6 +2,12 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.5.2 (2026-12-30)
+
+### Sửa mô tả
+
+- `(chung)`: Đổi mô tả/ví dụ
+
 ## 0.5.1 (2026-12-30)
 
 ### Thêm mới
