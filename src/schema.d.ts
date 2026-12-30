@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/v1/comm/settings/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cài đặt nhắc lịch hẹn: thời điểm nhắc khách, nhắc nhân viên và nội dung tin mẫu. */
+        get: operations["settings_appointments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/comm/channels": {
         parameters: {
             query?: never;
@@ -348,6 +365,159 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/comm/reports/channels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** So sánh các kênh chat: số hội thoại, thời gian phản hồi đầu, tỷ lệ đã xử lý và doanh thu. */
+        get: operations["reports_channels_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/reports/agents/kpis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số liệu chung của đội trực chat: số người đang trực tuyến, số hội thoại mở bình quân và điểm hài lòng. */
+        get: operations["reports_agents_kpis_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/settings/broadcast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Giới hạn gửi tin hàng loạt: giờ yên lặng, số tin mỗi khách và số tin mỗi tài khoản trong ngày. */
+        get: operations["settings_broadcast_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/settings/general": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cấu hình chung của chat: tự chia hội thoại, giờ làm việc và số hội thoại tối đa mỗi người. */
+        get: operations["settings_general_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/settings/chat-visibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quy tắc nhân viên nào được xem hội thoại nào. */
+        get: operations["settings_chat_visibility_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/settings/zalo-personal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cài đặt kênh Zalo cá nhân: lời chào, trả lời ngoài giờ và xử lý lời mời kết bạn. */
+        get: operations["settings_zalo_personal_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/settings/sla-policies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Thời hạn phản hồi và thời hạn xử lý đang áp dụng cho từng kênh. */
+        get: operations["settings_sla_policies_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/settings/auto-resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số giờ im lặng trước khi hội thoại tự đóng. */
+        get: operations["settings_auto_resolve_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comm/tags/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách hội thoại kèm nhãn đang gắn, lọc theo nhãn hoặc tên khách. */
+        get: operations["tags_conversations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/objects/types": {
         parameters: {
             query?: never;
@@ -591,6 +761,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/office/docs/storage-usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dung lượng kho tài liệu đã dùng và hạn mức của công ty. */
+        get: operations["docs_storage_usage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/office/docs/search": {
         parameters: {
             query?: never;
@@ -673,6 +860,23 @@ export interface paths {
         put?: never;
         /** Giờ bận của một nhóm người. Chỉ trả mốc giờ, không trả nội dung lịch. */
         post: operations["availability_people"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/office/orgchart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sơ đồ tổ chức: các phòng ban, thành viên từng phòng và người chưa xếp phòng. */
+        get: operations["orgchart_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -862,6 +1066,23 @@ export interface paths {
         };
         /** Chi tiết một tổng đài viên, kèm trạng thái trực tuyến hiện tại. */
         get: operations["agents_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/call/audio-files/tts/voices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Các giọng đọc có thể dùng để tạo tệp âm thanh từ văn bản. */
+        get: operations["audio_files_tts_voices_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1777,6 +1998,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/crm/assignment/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cấu hình phân bổ lead tự động: đang bật hay tắt, cách chia theo đội và thời hạn xử lý. */
+        get: operations["assignment_settings_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/care-reminders/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cài đặt nhắc chăm sóc khách: nhắc sinh nhật, nhắc kỷ niệm hợp đồng và báo trước mấy ngày. */
+        get: operations["care_reminders_settings_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/crm/contacts": {
         parameters: {
             query?: never;
@@ -1838,6 +2093,23 @@ export interface paths {
         };
         /** Các khách cũ trùng số điện thoại với khách tiềm năng này, kèm ghi chú chăm sóc gần nhất. */
         get: operations["contacts_returning_of_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/contacts/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tổng số khách hàng, chia theo hạng, giai đoạn vòng đời và trạng thái. */
+        get: operations["contacts_stats_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2156,6 +2428,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/crm/lead-scoring/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngưỡng điểm để xếp lead vào nhóm nóng hoặc ấm. */
+        get: operations["lead_scoring_settings_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/crm/opportunities/changes": {
         parameters: {
             query?: never;
@@ -2349,6 +2638,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/crm/reports/v2/revenue/series": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Doanh thu theo thời gian, mỗi mốc gồm số tiền và số chứng từ. */
+        get: operations["reports_v2_revenue_series_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/reports/v2/revenue/breakdown": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Doanh thu trong kỳ chia theo một chiều, ví dụ nhân viên hoặc nguồn khách. */
+        get: operations["reports_v2_revenue_breakdown_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/reports/v2/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Báo cáo khách hàng: tổng số, khách mới, khách nguội, mức tăng theo tháng và cơ cấu theo nhóm. */
+        get: operations["reports_v2_customers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/reports/v2/care": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Báo cáo chăm sóc trong kỳ: việc đúng hạn, việc trễ và lịch hẹn, chia theo tuần và theo nhân viên. */
+        get: operations["reports_v2_care_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/reports/v2/team-activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hoạt động của từng nhân viên trong kỳ: khách đã chạm, tin nhắn, cuộc gọi, ghi chú, việc đã xong và lịch hẹn. */
+        get: operations["reports_v2_team_activity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/reports/v2/leads/speed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tốc độ xử lý lead: thời gian đến lần liên hệ đầu, số lead chưa ai chạm tới và số lead quá hạn. */
+        get: operations["reports_v2_leads_speed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/crm/reports/v2/leads/stages": {
         parameters: {
             query?: never;
@@ -2400,6 +2791,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/crm/reports/v2/leads/interactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Các lead có tương tác trong kỳ, gồm ghi chú, bình luận và đổi giai đoạn, kèm tổng hợp theo nhân viên. */
+        get: operations["reports_v2_leads_interactions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/reports/v2/retention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Báo cáo mua lại: tỷ lệ khách quay lại, số ngày giữa hai lần mua và danh sách khách nguội. */
+        get: operations["reports_v2_retention_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/reports/v2/conversations/revenue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Doanh thu đến từ hội thoại: số cuộc hội thoại, số khách trả tiền và số tiền, chia theo chiều bạn chọn. */
+        get: operations["reports_v2_conversations_revenue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/crm/settings/lead-screen": {
         parameters: {
             query?: never;
@@ -2411,6 +2853,23 @@ export interface paths {
         get: operations["settings_lead_screen_get"];
         /** Đổi cài đặt màn Lead: chỉ khách chưa mua, giữ khách đã chốt thêm một số ngày, hoặc hiện tất cả. */
         put: operations["settings_lead_screen_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crm/tags/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số khách hàng đang gắn từng nhãn. */
+        get: operations["tags_usage_get"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -3006,6 +3465,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/einvoice/invoices/paid-not-invoiced": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Các khoản đã thu tiền nhưng chưa phát hành hoá đơn, kèm lý do còn vướng. */
+        get: operations["invoices_paid_not_invoiced_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/einvoice/invoices/{id}": {
         parameters: {
             query?: never;
@@ -3032,6 +3508,40 @@ export interface paths {
         };
         /** Tổng hợp báo cáo hoá đơn theo khoảng ngày. */
         get: operations["reports_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/einvoice/reports/timeseries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số hoá đơn, giá trị và tiền thuế theo từng ngày. */
+        get: operations["reports_timeseries_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/einvoice/reports/top-buyers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Khách mua có tổng giá trị hoá đơn cao nhất trong kỳ. */
+        get: operations["reports_top_buyers_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3604,6 +4114,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/gym/contracts/{id}/remaining-value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Giá trị còn lại của hợp đồng tại một ngày: phần đã dùng, số ngày và số buổi còn lại. */
+        get: operations["contracts_remaining_value_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/contracts/{id}/cancel-wallet-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tính trước số tiền hoàn vào ví nếu huỷ hợp đồng. Lệnh này chỉ tính, không huỷ hợp đồng. */
+        get: operations["contracts_cancel_wallet_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/gym/contracts/{id}/payments": {
         parameters: {
             query?: never;
@@ -3630,6 +4174,74 @@ export interface paths {
         };
         /** Các chỉ số tổng quan của phòng tập. */
         get: operations["dashboard_kpi_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/workout/exercises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Thư viện bài tập, lọc theo nhóm cơ, dụng cụ và mức độ. */
+        get: operations["workout_exercises_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/workout/exercises/muscle-groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách nhóm cơ dùng để lọc thư viện bài tập. */
+        get: operations["workout_exercises_muscle_groups_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/workout/exercises/equipments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách dụng cụ dùng để lọc thư viện bài tập. */
+        get: operations["workout_exercises_equipments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/nutrition/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Thư viện món ăn kèm lượng calo, tìm theo tên hoặc nhóm. */
+        get: operations["nutrition_foods_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3726,6 +4338,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/gym/members/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số hội viên: tổng, mới hôm nay, đang tập, sắp hết hạn và chưa có hợp đồng. */
+        get: operations["members_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/gym/members/{id}": {
         parameters: {
             query?: never;
@@ -3770,6 +4399,23 @@ export interface paths {
         };
         /** Toàn bộ gói tập của hội viên, có phân trang. */
         get: operations["members_subscriptions_all_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/members/{id}/subscriptions/{subscriptionId}/time-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Khung giờ và ngày trong tuần hội viên được tập theo gói, kèm lúc này có được vào hay không. */
+        get: operations["members_subscriptions_time_slots_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4085,6 +4731,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/gym/programs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách chương trình tập nhiều bước dành cho hội viên. */
+        get: operations["programs_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/programs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chi tiết một chương trình tập, kèm các bước, người thực hiện và hạn của từng bước. */
+        get: operations["programs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/gym/pt/sessions": {
         parameters: {
             query?: never;
@@ -4131,6 +4811,210 @@ export interface paths {
         get?: never;
         /** Đổi trạng thái một buổi tập với huấn luyện viên. */
         put: operations["pt_sessions_status_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/reports/registrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số hội viên mới theo tháng, quý hoặc năm. */
+        get: operations["reports_registrations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/reports/checkin/by-period": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số lượt vào tập theo tháng, quý hoặc năm, tách lượt hợp lệ và không hợp lệ. */
+        get: operations["reports_checkin_by_period_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/reports/service-frequency": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mức độ sử dụng từng loại dịch vụ, tính theo lượt vào tập. */
+        get: operations["reports_service_frequency_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/reports/revenue-by-service": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Doanh thu và lượt vào tập theo từng loại dịch vụ. */
+        get: operations["reports_revenue_by_service_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/settings/staff-attendance/weekly-off": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ngày nghỉ hằng tuần của nhân viên phòng tập. */
+        get: operations["settings_staff_attendance_weekly_off_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/settings/contract-expiring": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hợp đồng còn bao nhiêu ngày thì được coi là sắp hết hạn. */
+        get: operations["settings_contract_expiring_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/settings/team-scope": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Phạm vi dữ liệu nhân viên được xem: theo chi nhánh hay theo đội. */
+        get: operations["settings_team_scope_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/settings/goal-tracking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Các ngưỡng dùng để đánh giá tiến độ mục tiêu của hội viên. */
+        get: operations["settings_goal_tracking_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/settings/contract-approval-queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quy định duyệt hợp đồng: có bật hay không, loại nào phải duyệt và thời hạn duyệt. */
+        get: operations["settings_contract_approval_queue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/settings/action-discount-base": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Giảm giá khi gia hạn hoặc đổi gói được tính trên số tiền nào. */
+        get: operations["settings_action_discount_base_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/settings/overflow-cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quy định huỷ khi đặt vượt giới hạn: có cho gửi yêu cầu huỷ hay không và khi nào chặn huỷ lịch. */
+        get: operations["settings_overflow_cancel_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gym/staff/status-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số nhân viên phòng tập đang làm, tạm ngưng và đã nghỉ. */
+        get: operations["staff_status_counts_list"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -4293,6 +5177,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/hrm/attendance/symbol-legend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ý nghĩa các ký hiệu trên bảng chấm công. */
+        get: operations["attendance_symbol_legend_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/hrm/attendance/summary/{year}/{month}/employees/{id}": {
         parameters: {
             query?: never;
@@ -4379,6 +5280,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/hrm/contract-code-config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quy tắc đặt mã hợp đồng lao động và mã sẽ cấp tiếp theo. */
+        get: operations["contract_code_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/hrm/contracts": {
         parameters: {
             query?: never;
@@ -4439,6 +5357,23 @@ export interface paths {
         };
         /** Các hợp đồng lao động sắp hết hạn trong số ngày cho trước. */
         get: operations["contracts_expiring_soon_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hrm/employee-code-config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quy tắc đặt mã nhân viên và mã sẽ cấp tiếp theo. */
+        get: operations["employee_code_config_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4543,6 +5478,23 @@ export interface paths {
         };
         /** Danh sách đơn tăng ca, lọc theo nhân viên, trạng thái và ngày làm. */
         get: operations["overtime_requests_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hrm/recruitment/pipeline-stages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Các bước trong quy trình tuyển dụng, theo thứ tự. */
+        get: operations["recruitment_pipeline_stages_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4749,7 +5701,7 @@ export interface paths {
             cookie?: never;
         };
         /** Hiệu quả gửi theo từng kênh: email, SMS và Zalo. */
-        get: operations["reports_channels_list"];
+        get: operations["marketing_reports_channels_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4784,6 +5736,57 @@ export interface paths {
         };
         /** Liệt kê hồ sơ người gửi (sender info). */
         get: operations["settings_sender_info_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/marketing/settings/compliance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quy định gửi email: bắt buộc có link huỷ đăng ký, xác nhận hai bước và thời gian lưu dữ liệu. */
+        get: operations["settings_compliance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/marketing/settings/automation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Giới hạn của kịch bản tự động: số email mỗi khách mỗi ngày và múi giờ mặc định. */
+        get: operations["settings_automation_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/marketing/settings/branding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Logo, màu sắc, chân trang và chữ ký dùng trong email. */
+        get: operations["settings_branding_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4963,6 +5966,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mrp/boms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách định mức sản xuất, lọc theo sản phẩm và trạng thái. */
+        get: operations["boms_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mrp/boms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chi tiết định mức, kèm nguyên vật liệu và phụ phẩm. */
+        get: operations["boms_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mrp/production-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách lệnh sản xuất, lọc theo trạng thái, sản phẩm, phân xưởng và chi nhánh. */
+        get: operations["production_orders_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mrp/production-orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chi tiết lệnh sản xuất, kèm nguyên vật liệu cần dùng, đã cấp, đã trả và đã dùng. */
+        get: operations["production_orders_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mrp/production-orders/{id}/labor-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Giờ công và giờ máy của lệnh, tối đa 1.000 dòng mới nhất. */
+        get: operations["production_orders_labor_logs_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mrp/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cài đặt sản xuất đang áp dụng cho phân xưởng, hoặc cho cả công ty nếu phân xưởng không đặt riêng. */
+        get: operations["mrp_settings_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mrp/workshops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách phân xưởng. Mặc định chỉ gồm phân xưởng đang dùng. */
+        get: operations["workshops_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/payment/intents/{id}": {
         parameters: {
             query?: never;
@@ -5065,6 +6187,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sales/care-milestones/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cài đặt mốc chăm sóc sau bán: nhắc trước mấy ngày và quá bao lâu thì tính là trễ. */
+        get: operations["care_milestones_settings_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sales/cashbook/transactions": {
         parameters: {
             query?: never;
@@ -5082,6 +6221,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sales/cashier-shifts/variance-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mức chênh lệch tiền két phải có người duyệt khi đóng ca. */
+        get: operations["cashier_shifts_variance_settings_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/customers/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số khách mua hàng: tổng, khách mới trong 30 ngày, tổng nợ và doanh thu tháng này. */
+        get: operations["customers_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sales/customers": {
         parameters: {
             query?: never;
@@ -5091,6 +6264,23 @@ export interface paths {
         };
         /** Liệt kê khách hàng. branchId chỉ có hiệu lực khi nhà bật "Phân khách theo chi nhánh" (mặc định TẮT) — khi tắt, tham số bị bỏ qua. */
         get: operations["customers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/customers/deleted": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách khách hàng đã xoá, tìm theo tên hoặc số điện thoại. */
+        get: operations["customers_deleted_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5244,6 +6434,23 @@ export interface paths {
         };
         /** Danh sách lô hàng, lô sắp hết hạn đứng trước. */
         get: operations["inventory_lots_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/locations/provinces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách tỉnh, thành dùng cho địa chỉ giao hàng. */
+        get: operations["locations_provinces_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5938,1264 +7145,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/sales/suppliers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách nhà cung cấp, có tìm kiếm và phân trang. */
-        get: operations["suppliers_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sales/suppliers/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Chi tiết một nhà cung cấp. */
-        get: operations["suppliers_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sales/vouchers/validate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Kiểm tra mã giảm giá có dùng được cho đơn hàng không. Không trừ lượt dùng. */
-        get: operations["vouchers_validate_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mrp/boms": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách định mức sản xuất, lọc theo sản phẩm và trạng thái. */
-        get: operations["boms_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mrp/boms/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Chi tiết định mức, kèm nguyên vật liệu và phụ phẩm. */
-        get: operations["boms_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mrp/production-orders": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách lệnh sản xuất, lọc theo trạng thái, sản phẩm, phân xưởng và chi nhánh. */
-        get: operations["production_orders_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mrp/production-orders/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Chi tiết lệnh sản xuất, kèm nguyên vật liệu cần dùng, đã cấp, đã trả và đã dùng. */
-        get: operations["production_orders_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mrp/production-orders/{id}/labor-logs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Giờ công và giờ máy của lệnh, tối đa 1.000 dòng mới nhất. */
-        get: operations["production_orders_labor_logs_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mrp/settings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Cài đặt sản xuất đang áp dụng cho phân xưởng, hoặc cho cả công ty nếu phân xưởng không đặt riêng. */
-        get: operations["mrp_settings_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mrp/workshops": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách phân xưởng. Mặc định chỉ gồm phân xưởng đang dùng. */
-        get: operations["workshops_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/call/audio-files/tts/voices": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Các giọng đọc có thể dùng để tạo tệp âm thanh từ văn bản. */
-        get: operations["audio_files_tts_voices_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/settings/appointments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Cài đặt nhắc lịch hẹn: thời điểm nhắc khách, nhắc nhân viên và nội dung tin mẫu. */
-        get: operations["settings_appointments_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/reports/channels": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** So sánh các kênh chat: số hội thoại, thời gian phản hồi đầu, tỷ lệ đã xử lý và doanh thu. */
-        get: operations["comm_reports_channels_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/reports/agents/kpis": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số liệu chung của đội trực chat: số người đang trực tuyến, số hội thoại mở bình quân và điểm hài lòng. */
-        get: operations["reports_agents_kpis_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/settings/broadcast": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Giới hạn gửi tin hàng loạt: giờ yên lặng, số tin mỗi khách và số tin mỗi tài khoản trong ngày. */
-        get: operations["settings_broadcast_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/settings/general": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Cấu hình chung của chat: tự chia hội thoại, giờ làm việc và số hội thoại tối đa mỗi người. */
-        get: operations["settings_general_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/settings/chat-visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Quy tắc nhân viên nào được xem hội thoại nào. */
-        get: operations["settings_chat_visibility_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/settings/zalo-personal": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Cài đặt kênh Zalo cá nhân: lời chào, trả lời ngoài giờ và xử lý lời mời kết bạn. */
-        get: operations["settings_zalo_personal_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/settings/sla-policies": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Thời hạn phản hồi và thời hạn xử lý đang áp dụng cho từng kênh. */
-        get: operations["settings_sla_policies_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/settings/auto-resolve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số giờ im lặng trước khi hội thoại tự đóng. */
-        get: operations["settings_auto_resolve_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/comm/tags/conversations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách hội thoại kèm nhãn đang gắn, lọc theo nhãn hoặc tên khách. */
-        get: operations["tags_conversations_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/assignment/settings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Cấu hình phân bổ lead tự động: đang bật hay tắt, cách chia theo đội và thời hạn xử lý. */
-        get: operations["assignment_settings_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/care-reminders/settings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Cài đặt nhắc chăm sóc khách: nhắc sinh nhật, nhắc kỷ niệm hợp đồng và báo trước mấy ngày. */
-        get: operations["care_reminders_settings_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/contacts/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Tổng số khách hàng, chia theo hạng, giai đoạn vòng đời và trạng thái. */
-        get: operations["contacts_stats_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/lead-scoring/settings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Ngưỡng điểm để xếp lead vào nhóm nóng hoặc ấm. */
-        get: operations["lead_scoring_settings_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/revenue/series": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Doanh thu theo thời gian, mỗi mốc gồm số tiền và số chứng từ. */
-        get: operations["reports_v2_revenue_series_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/revenue/breakdown": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Doanh thu trong kỳ chia theo một chiều, ví dụ nhân viên hoặc nguồn khách. */
-        get: operations["reports_v2_revenue_breakdown_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/customers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Báo cáo khách hàng: tổng số, khách mới, khách nguội, mức tăng theo tháng và cơ cấu theo nhóm. */
-        get: operations["reports_v2_customers_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/care": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Báo cáo chăm sóc trong kỳ: việc đúng hạn, việc trễ và lịch hẹn, chia theo tuần và theo nhân viên. */
-        get: operations["reports_v2_care_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/team-activity": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Hoạt động của từng nhân viên trong kỳ: khách đã chạm, tin nhắn, cuộc gọi, ghi chú, việc đã xong và lịch hẹn. */
-        get: operations["reports_v2_team_activity_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/leads/speed": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Tốc độ xử lý lead: thời gian đến lần liên hệ đầu, số lead chưa ai chạm tới và số lead quá hạn. */
-        get: operations["reports_v2_leads_speed_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/leads/interactions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Các lead có tương tác trong kỳ, gồm ghi chú, bình luận và đổi giai đoạn, kèm tổng hợp theo nhân viên. */
-        get: operations["reports_v2_leads_interactions_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/retention": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Báo cáo mua lại: tỷ lệ khách quay lại, số ngày giữa hai lần mua và danh sách khách nguội. */
-        get: operations["reports_v2_retention_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/reports/v2/conversations/revenue": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Doanh thu đến từ hội thoại: số cuộc hội thoại, số khách trả tiền và số tiền, chia theo chiều bạn chọn. */
-        get: operations["reports_v2_conversations_revenue_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/crm/tags/usage": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số khách hàng đang gắn từng nhãn. */
-        get: operations["tags_usage_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/einvoice/invoices/paid-not-invoiced": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Các khoản đã thu tiền nhưng chưa phát hành hoá đơn, kèm lý do còn vướng. */
-        get: operations["invoices_paid_not_invoiced_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/einvoice/reports/timeseries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số hoá đơn, giá trị và tiền thuế theo từng ngày. */
-        get: operations["reports_timeseries_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/einvoice/reports/top-buyers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Khách mua có tổng giá trị hoá đơn cao nhất trong kỳ. */
-        get: operations["reports_top_buyers_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/contracts/{id}/remaining-value": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Giá trị còn lại của hợp đồng tại một ngày: phần đã dùng, số ngày và số buổi còn lại. */
-        get: operations["contracts_remaining_value_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/contracts/{id}/cancel-wallet-preview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Tính trước số tiền hoàn vào ví nếu huỷ hợp đồng. Lệnh này chỉ tính, không huỷ hợp đồng. */
-        get: operations["contracts_cancel_wallet_preview_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/workout/exercises": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Thư viện bài tập, lọc theo nhóm cơ, dụng cụ và mức độ. */
-        get: operations["workout_exercises_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/workout/exercises/muscle-groups": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách nhóm cơ dùng để lọc thư viện bài tập. */
-        get: operations["workout_exercises_muscle_groups_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/workout/exercises/equipments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách dụng cụ dùng để lọc thư viện bài tập. */
-        get: operations["workout_exercises_equipments_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/nutrition/foods": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Thư viện món ăn kèm lượng calo, tìm theo tên hoặc nhóm. */
-        get: operations["nutrition_foods_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/members/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số hội viên: tổng, mới hôm nay, đang tập, sắp hết hạn và chưa có hợp đồng. */
-        get: operations["members_stats_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/members/{id}/subscriptions/{subscriptionId}/time-slots": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Khung giờ và ngày trong tuần hội viên được tập theo gói, kèm lúc này có được vào hay không. */
-        get: operations["members_subscriptions_time_slots_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/programs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách chương trình tập nhiều bước dành cho hội viên. */
-        get: operations["programs_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/programs/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Chi tiết một chương trình tập, kèm các bước, người thực hiện và hạn của từng bước. */
-        get: operations["programs_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/reports/registrations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số hội viên mới theo tháng, quý hoặc năm. */
-        get: operations["reports_registrations_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/reports/checkin/by-period": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số lượt vào tập theo tháng, quý hoặc năm, tách lượt hợp lệ và không hợp lệ. */
-        get: operations["reports_checkin_by_period_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/reports/service-frequency": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Mức độ sử dụng từng loại dịch vụ, tính theo lượt vào tập. */
-        get: operations["reports_service_frequency_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/reports/revenue-by-service": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Doanh thu và lượt vào tập theo từng loại dịch vụ. */
-        get: operations["reports_revenue_by_service_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/settings/staff-attendance/weekly-off": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Ngày nghỉ hằng tuần của nhân viên phòng tập. */
-        get: operations["settings_staff_attendance_weekly_off_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/settings/contract-expiring": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Hợp đồng còn bao nhiêu ngày thì được coi là sắp hết hạn. */
-        get: operations["settings_contract_expiring_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/settings/team-scope": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Phạm vi dữ liệu nhân viên được xem: theo chi nhánh hay theo đội. */
-        get: operations["settings_team_scope_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/settings/goal-tracking": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Các ngưỡng dùng để đánh giá tiến độ mục tiêu của hội viên. */
-        get: operations["settings_goal_tracking_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/settings/contract-approval-queue": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Quy định duyệt hợp đồng: có bật hay không, loại nào phải duyệt và thời hạn duyệt. */
-        get: operations["settings_contract_approval_queue_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/settings/action-discount-base": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Giảm giá khi gia hạn hoặc đổi gói được tính trên số tiền nào. */
-        get: operations["settings_action_discount_base_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/settings/overflow-cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Quy định huỷ khi đặt vượt giới hạn: có cho gửi yêu cầu huỷ hay không và khi nào chặn huỷ lịch. */
-        get: operations["settings_overflow_cancel_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gym/staff/status-counts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số nhân viên phòng tập đang làm, tạm ngưng và đã nghỉ. */
-        get: operations["staff_status_counts_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/hrm/attendance/symbol-legend": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Ý nghĩa các ký hiệu trên bảng chấm công. */
-        get: operations["attendance_symbol_legend_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/hrm/contract-code-config": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Quy tắc đặt mã hợp đồng lao động và mã sẽ cấp tiếp theo. */
-        get: operations["contract_code_config_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/hrm/employee-code-config": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Quy tắc đặt mã nhân viên và mã sẽ cấp tiếp theo. */
-        get: operations["employee_code_config_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/hrm/recruitment/pipeline-stages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Các bước trong quy trình tuyển dụng, theo thứ tự. */
-        get: operations["recruitment_pipeline_stages_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/marketing/settings/compliance": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Quy định gửi email: bắt buộc có link huỷ đăng ký, xác nhận hai bước và thời gian lưu dữ liệu. */
-        get: operations["settings_compliance_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/marketing/settings/automation": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Giới hạn của kịch bản tự động: số email mỗi khách mỗi ngày và múi giờ mặc định. */
-        get: operations["settings_automation_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/marketing/settings/branding": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Logo, màu sắc, chân trang và chữ ký dùng trong email. */
-        get: operations["settings_branding_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/office/docs/storage-usage": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Dung lượng kho tài liệu đã dùng và hạn mức của công ty. */
-        get: operations["docs_storage_usage_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/office/orgchart": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Sơ đồ tổ chức: các phòng ban, thành viên từng phòng và người chưa xếp phòng. */
-        get: operations["orgchart_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sales/care-milestones/settings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Cài đặt mốc chăm sóc sau bán: nhắc trước mấy ngày và quá bao lâu thì tính là trễ. */
-        get: operations["care_milestones_settings_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sales/cashier-shifts/variance-settings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Mức chênh lệch tiền két phải có người duyệt khi đóng ca. */
-        get: operations["cashier_shifts_variance_settings_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sales/customers/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Số khách mua hàng: tổng, khách mới trong 30 ngày, tổng nợ và doanh thu tháng này. */
-        get: operations["customers_stats_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sales/customers/deleted": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách khách hàng đã xoá, tìm theo tên hoặc số điện thoại. */
-        get: operations["customers_deleted_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sales/locations/provinces": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Danh sách tỉnh, thành dùng cho địa chỉ giao hàng. */
-        get: operations["locations_provinces_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/sales/settings/branches": {
         parameters: {
             query?: never;
@@ -7324,6 +7273,57 @@ export interface paths {
         };
         /** Cấu hình giao hàng: hãng mặc định, thu hộ, khổ nhãn in và thông báo. */
         get: operations["shipping_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách nhà cung cấp, có tìm kiếm và phân trang. */
+        get: operations["suppliers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/suppliers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chi tiết một nhà cung cấp. */
+        get: operations["suppliers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sales/vouchers/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kiểm tra mã giảm giá có dùng được cho đơn hàng không. Không trừ lượt dùng. */
+        get: operations["vouchers_validate_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7489,6 +7489,277 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        TaggableConversationPageDto: {
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["TaggableConversationDto"][] | null;
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total?: number;
+            /**
+             * Format: int32
+             * @description Trang cần lấy, bắt đầu từ 1
+             */
+            page?: number;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            pageSize?: number;
+            /** @description Còn dữ liệu phía sau */
+            hasMore?: boolean;
+        };
+        TaggableConversationDto: {
+            /**
+             * Format: uuid
+             * @description Id hội thoại
+             */
+            conversationId?: string;
+            /**
+             * Format: uuid
+             * @description Id khách trên kênh
+             */
+            channelContactId?: string;
+            /** @description Tên khách */
+            contactName?: string | null;
+            /** @description Loại kênh */
+            channelType?: string | null;
+            /**
+             * Format: date-time
+             * @description Tin nhắn gần nhất lúc
+             */
+            lastMessageAt?: string | null;
+            /** @description Các nhãn */
+            tags?: components["schemas"]["TagBriefDto"][] | null;
+        };
+        TagBriefDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Tên */
+            name?: string | null;
+            /** @description Màu hiển thị */
+            color?: string | null;
+        };
+        AutoResolveDto: {
+            /** Format: int32 */
+            hours?: number;
+            /** @description Là mặc định */
+            isDefault?: boolean;
+        };
+        SlaPolicyListDto: {
+            policies?: components["schemas"]["SlaPolicyDto"][] | null;
+            effective?: components["schemas"]["EffectiveSlaPreviewDto"][] | null;
+        };
+        EffectiveSlaPreviewDto: {
+            /**
+             * @description Loại kênh
+             * @enum {string}
+             */
+            channelType?: "Facebook" | "ZaloOa" | "ZaloPersonal" | "Widget" | "Shopee" | "Lazada" | "TiktokShop" | "SupportWidget" | "WhatsApp" | "Instagram" | "TiktokPersonal" | "TiktokLive" | "TiktokBusiness" | "Threads" | "Telegram" | "TelegramPersonal" | "KakaoTalk" | "YouTube" | "Shopify" | "Tiki" | "GoogleShopping" | "Email";
+            /**
+             * @description Loại
+             * @enum {string}
+             */
+            kind?: "Message" | "Comment";
+            slaEnabled?: boolean;
+            /** Format: int32 */
+            firstResponseMinutes?: number;
+            resolutionSlaEnabled?: boolean;
+            /** Format: int32 */
+            resolutionMinutes?: number;
+        };
+        SlaPolicyDto: {
+            /**
+             * @description Loại kênh
+             * @enum {string|null}
+             */
+            channelType?: "Facebook" | "ZaloOa" | "ZaloPersonal" | "Widget" | "Shopee" | "Lazada" | "TiktokShop" | "SupportWidget" | "WhatsApp" | "Instagram" | "TiktokPersonal" | "TiktokLive" | "TiktokBusiness" | "Threads" | "Telegram" | "TelegramPersonal" | "KakaoTalk" | "YouTube" | "Shopify" | "Tiki" | "GoogleShopping" | "Email" | null;
+            /**
+             * Format: uuid
+             * @description Id tài khoản kênh: trang Facebook, Zalo OA, gian hàng
+             */
+            channelAccountId?: string | null;
+            /**
+             * @description Loại
+             * @enum {string|null}
+             */
+            kind?: "Message" | "Comment" | null;
+            slaEnabled?: boolean | null;
+            /** Format: int32 */
+            firstResponseMinutes?: number | null;
+            resolutionSlaEnabled?: boolean | null;
+            /** Format: int32 */
+            resolutionMinutes?: number | null;
+            /** @description Ghi chú */
+            note?: string | null;
+        };
+        ZaloPersonalSettingsDto: {
+            isEnabled?: boolean;
+            autoReplyWhenOffline?: boolean;
+            offlineReplyMessage?: string | null;
+            greetingEnabled?: boolean;
+            greetingMessage?: string | null;
+            greetingBySchedule?: boolean;
+            greetingMessageOnline?: string | null;
+            greetingMessageOffline?: string | null;
+            quickRepliesEnabled?: boolean;
+            quickReplies?: components["schemas"]["QuickReplyItemDto"][] | null;
+            greetingSkipWhenBot?: boolean;
+            friendRequestEnabled?: boolean;
+            friendAutoAccept?: boolean;
+            friendWelcomeMessage?: string | null;
+            greetingImages?: components["schemas"]["GreetingImageDto"][] | null;
+            greetingImagesOnline?: components["schemas"]["GreetingImageDto"][] | null;
+            greetingImagesOffline?: components["schemas"]["GreetingImageDto"][] | null;
+            friendWelcomeImages?: components["schemas"]["GreetingImageDto"][] | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm cập nhật gần nhất
+             */
+            updatedAt?: string | null;
+            /** Format: uuid */
+            updatedBy?: string | null;
+        };
+        GreetingImageDto: {
+            /** @description Khoá tệp đã tải lên */
+            storageKey?: string | null;
+            /** @description Đường dẫn */
+            url?: string | null;
+        };
+        QuickReplyItemDto: {
+            /** @description Nhãn hiển thị */
+            label: string | null;
+            botAnswer?: string | null;
+            escalate?: boolean;
+        };
+        ChatVisibilitySettings: {
+            followCrmOwner?: boolean;
+            queueManagersOnly?: boolean;
+        };
+        GeneralSettingsDto: {
+            autoAssign?: boolean;
+            /** Format: int32 */
+            maxChatsPerAgent?: number;
+            workingHoursStart?: string | null;
+            workingHoursEnd?: string | null;
+            /** Format: int32 */
+            historyRetentionDays?: number;
+            autoReassignEnabled?: boolean;
+            /** Format: int32 */
+            reassignIdleMinutes?: number;
+            /** Format: int32 */
+            reassignMaxAttempts?: number;
+            dormantReassignEnabled?: boolean;
+            /** Format: int32 */
+            dormantReassignHours?: number;
+            timezoneId?: string | null;
+            clearTagsOnReopen?: boolean;
+            autoAssignComments?: boolean;
+            adWelcomeEnabled?: boolean;
+            adWelcomeMessage?: string | null;
+            slaEnabled?: boolean;
+            /** Format: int32 */
+            slaWarningMinutes?: number;
+            /** @description Tự bổ sung thông tin khách */
+            autoEnrichContactEnabled?: boolean;
+            autoLeadCondition?: string | null;
+            businessHoursSlaEnabled?: boolean;
+            workingDays?: string | null;
+            resolutionSlaEnabled?: boolean;
+            /** Format: int32 */
+            resolutionSlaMinutes?: number;
+            autoTranslateOutboundEnabled?: boolean;
+            autoLeadChannelRules?: {
+                [key: string]: string;
+            } | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm cập nhật gần nhất
+             */
+            updatedAt?: string | null;
+            /** Format: uuid */
+            updatedBy?: string | null;
+        };
+        BroadcastSettingsDto: {
+            hotline?: string | null;
+            quietHourStart?: string | null;
+            quietHourEnd?: string | null;
+            /** Format: int32 */
+            frequencyCapCount?: number;
+            /** Format: int32 */
+            frequencyCapDays?: number;
+            /** Format: int32 */
+            dailyCapPerAccount?: number;
+            /** Format: int32 */
+            autoPauseErrorPct?: number;
+        };
+        AgentsKpisDto: {
+            /** Format: int32 */
+            onlineCount?: number;
+            /** Format: int32 */
+            totalAgents?: number;
+            /** Format: double */
+            avgOpenPerOnlineAgent?: number;
+            /** Format: double */
+            avgCsat?: number | null;
+            /** Format: int64 */
+            totalOnlineSeconds?: number;
+        };
+        ChannelsReportDto: {
+            channels?: components["schemas"]["ChannelReportDto"][] | null;
+        };
+        ChannelReportDto: {
+            /** @description Loại kênh */
+            channelType?: string | null;
+            /** Format: int32 */
+            accountCount?: number;
+            accounts?: components["schemas"]["ChannelAccountReportDto"][] | null;
+            /**
+             * Format: int32
+             * @description Các hội thoại
+             */
+            conversations?: number;
+            /** Format: int32 */
+            messages?: number;
+            /** Format: double */
+            avgFirstResponseSeconds?: number | null;
+            /** Format: double */
+            resolvedPct?: number;
+            /**
+             * Format: int32
+             * @description Đã quá hạn phản hồi
+             */
+            slaBreached?: number | null;
+            /** Format: double */
+            revenueWon?: number;
+            sparkline?: number[] | null;
+        };
+        ChannelAccountReportDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Tên hiển thị */
+            displayName?: string | null;
+            /** @description Trạng thái */
+            status?: string | null;
+            /**
+             * Format: int32
+             * @description Các hội thoại
+             */
+            conversations?: number;
+            /** Format: int32 */
+            messages?: number;
+            /** Format: int32 */
+            returning?: number;
+            /** Format: int32 */
+            newPhones?: number;
+        };
         AssignTagRequest: {
             /**
              * Format: uuid
@@ -8644,7 +8915,7 @@ export interface components {
             /** @description Các trường */
             fields?: components["schemas"]["AppDataField"][] | null;
         };
-        ConversationAppFieldsControllerSetAppFieldsRequest: {
+        SetAppFieldsRequest: {
             /** @description Các giá trị */
             values: {
                 [key: string]: unknown;
@@ -8730,6 +9001,30 @@ export interface components {
              * @description Số thành viên
              */
             memberCount?: number;
+        };
+        AppointmentSettingsDto: {
+            customerOffsetsMinutes?: number[] | null;
+            /** Format: int32 */
+            staffReminderMinutes?: number;
+            /** Format: int32 */
+            defaultDurationMinutes?: number;
+            defaultMeetingProvider?: string | null;
+            zaloNativeReminder?: boolean;
+            sendConfirmation?: boolean;
+            respectQuietHours?: boolean;
+            confirmationTemplate?: string | null;
+            reminderTemplate?: string | null;
+            rescheduledTemplate?: string | null;
+            cancelledTemplate?: string | null;
+            builtIn?: components["schemas"]["AppointmentTemplateDefaultsDto"];
+            syncZaloAppReminders?: boolean;
+        };
+        AppointmentTemplateDefaultsDto: {
+            confirmation?: string | null;
+            reminder?: string | null;
+            rescheduled?: string | null;
+            /** @description Số đã huỷ */
+            cancelled?: string | null;
         };
         ObjectLinkDto: {
             /**
@@ -9636,6 +9931,70 @@ export interface components {
             /** @description Giá trị từng cột của dòng, dạng mã cột và giá trị */
             data?: unknown;
         };
+        OrgChartDto: {
+            /** @description Các đơn vị tính */
+            units?: components["schemas"]["OrgUnitNodeDto"][] | null;
+            unassignedMembers?: components["schemas"]["OrgMemberDto"][] | null;
+        };
+        OrgMemberDto: {
+            /**
+             * Format: uuid
+             * @description Id tài khoản
+             */
+            userId?: string;
+            /** @description Họ và tên */
+            fullName?: string | null;
+            /** @description Địa chỉ email */
+            email?: string | null;
+            /** @description Số điện thoại */
+            phone?: string | null;
+            /** @description Đường dẫn ảnh đại diện */
+            avatarUrl?: string | null;
+            /** @description Chức danh */
+            jobTitle?: string | null;
+            /** Format: uuid */
+            managerUserId?: string | null;
+            /** @description Mã nhân viên */
+            employeeCode?: string | null;
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string | null;
+            /** @description Tên chi nhánh */
+            branchName?: string | null;
+            /**
+             * Format: date-time
+             * @description Ngày gia nhập
+             */
+            joinedAt?: string | null;
+            isAiEmployee?: boolean;
+        };
+        OrgUnitNodeDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Tên */
+            name?: string | null;
+            /**
+             * Format: uuid
+             * @description Id mục cha
+             */
+            parentId?: string | null;
+            /**
+             * Format: int32
+             * @description Thứ tự hiển thị
+             */
+            displayOrder?: number;
+            heads?: components["schemas"]["OrgMemberDto"][] | null;
+            headsDerived?: boolean;
+            /** @description Danh sách thành viên */
+            members?: components["schemas"]["OrgMemberDto"][] | null;
+            /** @description Các mục con */
+            children?: components["schemas"]["OrgUnitNodeDto"][] | null;
+        };
         BusySlotDto: {
             /** Format: date-time */
             startAt?: string;
@@ -10078,6 +10437,16 @@ export interface components {
             nodeType?: "Space" | "Folder" | "File" | "Doc" | "Shortcut" | "Base" | "Form";
             /** @description Tên */
             name?: string | null;
+        };
+        DocStorageUsageDto: {
+            /** Format: int64 */
+            usedBytes?: number | null;
+            /** Format: int64 */
+            quotaBytes?: number | null;
+            /** Format: int32 */
+            usedPercent?: number | null;
+            isMeasured?: boolean;
+            isEnforced?: boolean;
         };
         DocNodePageDto: {
             /** @description Danh sách các dòng */
@@ -12723,6 +13092,9 @@ export interface components {
              */
             updatedAt?: string;
         };
+        TtsVoicesResult: {
+            voices?: string[] | null;
+        };
         AgentDetailDto: {
             /**
              * Format: uuid
@@ -14331,6 +14703,15 @@ export interface components {
             /** @description Mã loại việc lấy từ cài đặt loại việc; chuỗi rỗng là bỏ loại */
             taskKind?: string | null;
         };
+        TagUsageDto: {
+            /**
+             * Format: uuid
+             * @description Id nhãn
+             */
+            tagId?: string;
+            /** Format: int32 */
+            contactCount?: number;
+        };
         UpdateLeadScreenSettingsRequest: {
             /**
              * Format: int32
@@ -14355,6 +14736,402 @@ export interface components {
             mode?: string | null;
             /** @description Ẩn mục Khách hàng; chỉ dùng khi `mode` là `all` */
             hideCustomersMenu?: boolean;
+        };
+        ConversationRevenueDto: {
+            report?: string | null;
+            /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
+            by?: string | null;
+            /** @description Loại */
+            kind?: string | null;
+            /**
+             * Format: int32
+             * @description Số ngày sau tương tác mà khoản thu vẫn được tính
+             */
+            windowDays?: number;
+            /**
+             * Format: date
+             * @description Từ ngày
+             */
+            from?: string;
+            /**
+             * Format: date
+             * @description Đến ngày
+             */
+            to?: string;
+            /** @description Trạng thái */
+            status?: string | null;
+            /** @description Nội dung */
+            message?: string | null;
+            /**
+             * Format: int32
+             * @description Các hội thoại
+             */
+            conversations?: number;
+            /**
+             * Format: int32
+             * @description Các khách hàng
+             */
+            contacts?: number;
+            /** Format: int32 */
+            payingContacts?: number;
+            /** Format: int32 */
+            newPayingContacts?: number;
+            /**
+             * Format: double
+             * @description Số tiền, VND
+             */
+            amount?: number;
+            /** @description Các dòng */
+            rows?: components["schemas"]["ConversationRevenueRowDto"][] | null;
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["ConversationRevenueContactDto"][] | null;
+            /** @description Danh sách đã bị cắt bớt */
+            truncated?: boolean;
+            /** @description Số liệu chỉ gồm phần bạn được xem */
+            scopeRestricted?: boolean;
+            /** @description Phiên bản cách tính */
+            metricVersion?: string | null;
+        };
+        ConversationRevenueContactDto: {
+            /**
+             * Format: uuid
+             * @description Id khách hàng trong CRM
+             */
+            contactId?: string;
+            /** @description Tên khách */
+            contactName?: string | null;
+            /** @description Mã khách */
+            contactCode?: string | null;
+            /** Format: uuid */
+            firstConversationId?: string;
+            /** Format: date-time */
+            firstConversationAt?: string;
+            /** @description Mã */
+            key?: string | null;
+            /**
+             * Format: double
+             * @description Số tiền, VND
+             */
+            amount?: number;
+            /** Format: date */
+            firstPaidOn?: string | null;
+            newCustomer?: boolean;
+        };
+        ConversationRevenueRowDto: {
+            /** @description Mã */
+            key?: string | null;
+            /** @description Nhãn hiển thị */
+            label?: string | null;
+            /**
+             * Format: int32
+             * @description Các hội thoại
+             */
+            conversations?: number;
+            /**
+             * Format: int32
+             * @description Các khách hàng
+             */
+            contacts?: number;
+            /** Format: int32 */
+            payingContacts?: number;
+            /** Format: int32 */
+            newPayingContacts?: number;
+            /**
+             * Format: double
+             * @description Số tiền, VND
+             */
+            amount?: number;
+            /**
+             * Format: double
+             * @description Tỷ lệ chuyển đổi, %
+             */
+            conversionRate?: number;
+            /**
+             * Format: double
+             * @description Tỷ trọng, %
+             */
+            share?: number;
+        };
+        RetentionDto: {
+            /** @description Phần tổng hợp */
+            summary?: components["schemas"]["RetentionSummaryDto"];
+            cohorts?: components["schemas"]["RetentionCohortDto"][] | null;
+            coldBuckets?: components["schemas"]["ColdBucketDto"][] | null;
+            coldCustomers?: components["schemas"]["ColdCustomerDto"][] | null;
+            /** @description Số liệu chỉ gồm phần bạn được xem */
+            scopeRestricted?: boolean;
+            /** @description Phiên bản cách tính */
+            metricVersion?: string | null;
+        };
+        ColdCustomerDto: {
+            /**
+             * Format: uuid
+             * @description Id khách hàng trong CRM
+             */
+            contactId?: string;
+            /** @description Tên */
+            name?: string | null;
+            /** @description Mã */
+            code?: string | null;
+            /** Format: date */
+            lastPaidOn?: string;
+            /** Format: int32 */
+            daysSince?: number;
+            /** Format: double */
+            spent?: number;
+            /**
+             * Format: uuid
+             * @description Id người phụ trách
+             */
+            ownerId?: string | null;
+            /** Format: date-time */
+            lastTouchAt?: string | null;
+        };
+        ColdBucketDto: {
+            /** @description Mức đạt: `GOOD` tốt, `AVERAGE` trung bình, `NONE` chưa có */
+            bucket?: string | null;
+            /**
+             * Format: int32
+             * @description Số lượng
+             */
+            count?: number;
+        };
+        RetentionCohortDto: {
+            /**
+             * Format: date
+             * @description Tháng, 1 đến 12
+             */
+            month?: string;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            size?: number;
+            retained?: number[] | null;
+        };
+        RetentionSummaryDto: {
+            /** Format: int32 */
+            payingCustomers?: number;
+            /** Format: int32 */
+            repeat?: number;
+            /** Format: double */
+            repeatRate?: number;
+            /** Format: double */
+            medianDaysBetweenPurchases?: number | null;
+            /** Format: int32 */
+            newCold?: number;
+            /** Format: double */
+            avgLifetimeValue?: number;
+        };
+        LeadInteractionsDto: {
+            /** @description Phần tổng hợp */
+            summary?: components["schemas"]["LeadInteractionSummaryDto"];
+            /** @description Nhân viên */
+            staff?: components["schemas"]["LeadInteractionStaffDto"][] | null;
+            /** @description Các bước */
+            stages?: components["schemas"]["LeadInteractionStageDto"][] | null;
+            /** @description Các trạng thái */
+            statuses?: components["schemas"]["LeadInteractionStatusDto"][] | null;
+            /** @description Cách trình bày danh sách: timeline theo thời gian, contact theo khách */
+            view?: string | null;
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["LeadInteractionItemDto"][] | null;
+            /** @description Các khách hàng */
+            contacts?: components["schemas"]["LeadInteractionContactDto"][] | null;
+            /**
+             * Format: int32
+             * @description Tổng số bản ghi khớp bộ lọc
+             */
+            totalCount?: number;
+            /**
+             * Format: int32
+             * @description Trang cần lấy, bắt đầu từ 1
+             */
+            page?: number;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            pageSize?: number;
+            projects?: components["schemas"]["LeadInteractionProjectDto"][] | null;
+        };
+        LeadInteractionProjectDto: {
+            /**
+             * Format: uuid
+             * @description Id khách hàng trong CRM
+             */
+            contactId?: string;
+            /**
+             * Format: int32
+             * @description Số lượng
+             */
+            count?: number;
+            latestStatus?: string | null;
+        };
+        LeadInteractionContactDto: {
+            /**
+             * Format: uuid
+             * @description Id khách hàng trong CRM
+             */
+            contactId?: string;
+            /** @description Mã khách */
+            contactCode?: string | null;
+            /** @description Tên khách */
+            contactName?: string | null;
+            /** Format: uuid */
+            currentStatusId?: string | null;
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total?: number;
+            /**
+             * Format: date-time
+             * @description Lần gần nhất
+             */
+            lastAt?: string;
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["LeadInteractionItemDto"][] | null;
+        };
+        LeadInteractionItemDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Loại */
+            kind?: string | null;
+            /**
+             * Format: uuid
+             * @description Id khách hàng trong CRM
+             */
+            contactId?: string;
+            /** @description Mã khách */
+            contactCode?: string | null;
+            /** @description Tên khách */
+            contactName?: string | null;
+            /**
+             * Format: uuid
+             * @description Id người thực hiện
+             */
+            actorId?: string | null;
+            automated?: boolean;
+            /**
+             * Format: date-time
+             * @description Thời điểm
+             */
+            at?: string;
+            /**
+             * Format: uuid
+             * @description Id bước
+             */
+            stageId?: string | null;
+            stageKnown?: boolean;
+            /** Format: uuid */
+            fromStatusId?: string | null;
+            /** Format: uuid */
+            toStatusId?: string | null;
+            /** @description Tiêu đề */
+            title?: string | null;
+            /** @description Nội dung */
+            body?: string | null;
+        };
+        LeadInteractionStatusDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Tên */
+            name?: string | null;
+            /** @description Màu hiển thị */
+            color?: string | null;
+        };
+        LeadInteractionStageDto: {
+            /**
+             * Format: uuid
+             * @description Id trạng thái
+             */
+            statusId?: string | null;
+            unknown?: boolean;
+            /**
+             * Format: int32
+             * @description Các khách hàng
+             */
+            contacts?: number;
+            /**
+             * Format: int32
+             * @description Các lần đổi bước
+             */
+            stageChanges?: number;
+            /**
+             * Format: int32
+             * @description Ghi chú
+             */
+            notes?: number;
+            /**
+             * Format: int32
+             * @description Số bình luận
+             */
+            comments?: number;
+        };
+        LeadInteractionStaffDto: {
+            /**
+             * Format: uuid
+             * @description Id người thực hiện
+             */
+            actorId?: string | null;
+            /**
+             * Format: int32
+             * @description Các khách hàng
+             */
+            contacts?: number;
+            /**
+             * Format: int32
+             * @description Các lần đổi bước
+             */
+            stageChanges?: number;
+            /**
+             * Format: int32
+             * @description Ghi chú
+             */
+            notes?: number;
+            /**
+             * Format: int32
+             * @description Số bình luận
+             */
+            comments?: number;
+            /**
+             * Format: date-time
+             * @description Lần gần nhất
+             */
+            lastAt?: string;
+        };
+        LeadInteractionSummaryDto: {
+            /**
+             * Format: int32
+             * @description Các khách hàng
+             */
+            contacts?: number;
+            /**
+             * Format: int32
+             * @description Các lần đổi bước
+             */
+            stageChanges?: number;
+            /**
+             * Format: int32
+             * @description Ghi chú
+             */
+            notes?: number;
+            /**
+             * Format: int32
+             * @description Số bình luận
+             */
+            comments?: number;
+            /** Format: int32 */
+            automated?: number;
+            /** Format: int32 */
+            projects?: number;
         };
         LeadNoteItemsDto: {
             /** @description Danh sách các dòng */
@@ -14651,6 +15428,324 @@ export interface components {
              * @description Số chưa phân bước
              */
             noStage?: number;
+        };
+        LeadSpeedDto: {
+            /** @description Phần tổng hợp */
+            summary?: components["schemas"]["LeadSpeedSummaryDto"];
+            /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
+            by?: string | null;
+            /** @description Các dòng */
+            rows?: components["schemas"]["LeadSpeedRowDto"][] | null;
+            buckets?: components["schemas"]["LeadSpeedBucketDto"][] | null;
+            arrivals?: components["schemas"]["HeatCellDto"][] | null;
+            /** @description Số liệu chỉ gồm phần bạn được xem */
+            scopeRestricted?: boolean;
+            /** @description Phiên bản cách tính */
+            metricVersion?: string | null;
+        };
+        HeatCellDto: {
+            /** Format: int32 */
+            dow?: number;
+            /**
+             * Format: int32
+             * @description Giờ trong ngày, 0 đến 23
+             */
+            hour?: number;
+            /**
+             * Format: int32
+             * @description Số lượng
+             */
+            count?: number;
+        };
+        LeadSpeedBucketDto: {
+            /** @description Mức đạt: `GOOD` tốt, `AVERAGE` trung bình, `NONE` chưa có */
+            bucket?: string | null;
+            /**
+             * Format: int32
+             * @description Số lượng
+             */
+            count?: number;
+        };
+        LeadSpeedRowDto: {
+            /** @description Mã */
+            key?: string | null;
+            /**
+             * Format: int32
+             * @description Số lead
+             */
+            leads?: number;
+            /** Format: int32 */
+            untouched?: number;
+            /** Format: double */
+            medianMinutesToFirstTouch?: number | null;
+            /**
+             * Format: int32
+             * @description `true` chỉ lấy mục quá hạn
+             */
+            overdue?: number;
+            /** Format: int32 */
+            paying?: number;
+        };
+        LeadSpeedSummaryDto: {
+            /**
+             * Format: int32
+             * @description Số lead
+             */
+            leads?: number;
+            /** Format: int32 */
+            untouched?: number;
+            /** Format: double */
+            medianMinutesToFirstTouch?: number | null;
+            /** Format: double */
+            touchedWithinHourRate?: number;
+            /**
+             * Format: int32
+             * @description `true` chỉ lấy mục quá hạn
+             */
+            overdue?: number;
+            /** Format: int32 */
+            paying?: number;
+        };
+        TeamActivityDto: {
+            /** @description Phần tổng hợp */
+            summary?: components["schemas"]["TeamActivitySummaryDto"];
+            /** @description Các dòng */
+            rows?: components["schemas"]["TeamActivityRowDto"][] | null;
+            heatmap?: components["schemas"]["HeatCellDto"][] | null;
+            /** @description Số liệu chỉ gồm phần bạn được xem */
+            scopeRestricted?: boolean;
+            /** @description Phiên bản cách tính */
+            metricVersion?: string | null;
+        };
+        TeamActivityRowDto: {
+            /**
+             * Format: uuid
+             * @description Id nhân viên
+             */
+            staffId?: string;
+            /** Format: int32 */
+            contactsTouched?: number;
+            /** Format: int32 */
+            messages?: number;
+            /** Format: int32 */
+            calls?: number;
+            /**
+             * Format: int32
+             * @description Ghi chú
+             */
+            notes?: number;
+            /** Format: int32 */
+            tasksDone?: number;
+            /** Format: int32 */
+            appointments?: number;
+            /** Format: int32 */
+            payingCustomers?: number;
+        };
+        TeamActivitySummaryDto: {
+            /** Format: int32 */
+            contactsTouched?: number;
+            /** Format: int32 */
+            messages?: number;
+            /** Format: int32 */
+            calls?: number;
+            /**
+             * Format: int32
+             * @description Ghi chú
+             */
+            notes?: number;
+            /** Format: int32 */
+            tasksDone?: number;
+            /** Format: int32 */
+            appointments?: number;
+        };
+        CareReportDto: {
+            /** @description Phần tổng hợp */
+            summary?: components["schemas"]["CareSummaryDto"];
+            weeks?: components["schemas"]["CareWeekDto"][] | null;
+            byStaff?: components["schemas"]["CareStaffRowDto"][] | null;
+            /** @description Số liệu chỉ gồm phần bạn được xem */
+            scopeRestricted?: boolean;
+            /** @description Phiên bản cách tính */
+            metricVersion?: string | null;
+        };
+        CareStaffRowDto: {
+            /**
+             * Format: uuid
+             * @description Id nhân viên
+             */
+            staffId?: string | null;
+            /**
+             * Format: int32
+             * @description Bạn được đổi hạn
+             */
+            due?: number;
+            /** Format: int32 */
+            onTime?: number;
+            /** Format: int32 */
+            late?: number;
+            /** Format: int32 */
+            appointments?: number;
+            /** Format: int32 */
+            noShow?: number;
+        };
+        CareWeekDto: {
+            /** Format: date */
+            weekStart?: string;
+            /**
+             * Format: int32
+             * @description Bạn được đổi hạn
+             */
+            due?: number;
+            /** Format: int32 */
+            onTime?: number;
+            /** Format: int32 */
+            late?: number;
+        };
+        CareSummaryDto: {
+            /** Format: int32 */
+            tasksDue?: number;
+            /** Format: int32 */
+            onTime?: number;
+            /** Format: int32 */
+            late?: number;
+            /** Format: int32 */
+            openNotDue?: number;
+            /** Format: double */
+            onTimeRate?: number;
+            /** Format: int32 */
+            appointments?: number;
+            /** Format: int32 */
+            appointmentsCompleted?: number;
+            /** Format: int32 */
+            noShow?: number;
+            /**
+             * Format: int32
+             * @description Số đã huỷ
+             */
+            cancelled?: number;
+            /** Format: double */
+            attendRate?: number;
+        };
+        CustomerBaseDto: {
+            /**
+             * Format: date
+             * @description Số liệu tính đến thời điểm
+             */
+            asOf?: string;
+            /** @description Phần tổng hợp */
+            summary?: components["schemas"]["CustomerBaseSummaryDto"];
+            growth?: components["schemas"]["CustomerGrowthPointDto"][] | null;
+            /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
+            by?: string | null;
+            /** @description Các dòng */
+            rows?: components["schemas"]["CustomerBaseRowDto"][] | null;
+            /** @description Số liệu chỉ gồm phần bạn được xem */
+            scopeRestricted?: boolean;
+            /** @description Phiên bản cách tính */
+            metricVersion?: string | null;
+        };
+        CustomerBaseRowDto: {
+            /** @description Mã */
+            key?: string | null;
+            /** @description Nhãn hiển thị */
+            label?: string | null;
+            /**
+             * Format: int32
+             * @description Các khách hàng
+             */
+            contacts?: number;
+            /**
+             * Format: double
+             * @description Tỷ trọng, %
+             */
+            share?: number;
+            /**
+             * Format: int32
+             * @description Số đang hoạt động
+             */
+            active?: number;
+            /** Format: double */
+            cashIn?: number;
+            /** Format: double */
+            avgCashPerContact?: number;
+        };
+        CustomerGrowthPointDto: {
+            /**
+             * Format: date
+             * @description Tháng, 1 đến 12
+             */
+            month?: string;
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total?: number;
+            /** Format: int32 */
+            new?: number;
+        };
+        CustomerBaseSummaryDto: {
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total?: number;
+            /** Format: int32 */
+            new?: number;
+            /** Format: int32 */
+            newPrevious?: number | null;
+            /**
+             * Format: int32
+             * @description Số đang hoạt động
+             */
+            active?: number;
+            /** Format: int32 */
+            cold?: number;
+            /** Format: int32 */
+            withOwner?: number;
+            /** Format: double */
+            withOwnerShare?: number;
+            /** Format: int32 */
+            withSource?: number;
+            /** Format: double */
+            withSourceShare?: number;
+        };
+        RevenueBreakdownRowDto: {
+            /** @description Mã */
+            key?: string | null;
+            /** @description Nhãn hiển thị */
+            label?: string | null;
+            /**
+             * Format: double
+             * @description Số tiền, VND
+             */
+            amount?: number;
+            /** Format: int32 */
+            docs?: number;
+            /** Format: int32 */
+            customers?: number;
+            /** Format: double */
+            previousAmount?: number | null;
+            /**
+             * Format: double
+             * @description Tỷ trọng, %
+             */
+            share?: number;
+        };
+        RevenuePointDto: {
+            /**
+             * Format: date
+             * @description Kỳ
+             */
+            period?: string;
+            /** @description Ký hiệu */
+            series?: string | null;
+            /**
+             * Format: double
+             * @description Số tiền, VND
+             */
+            amount?: number;
+            /** Format: int32 */
+            docs?: number;
         };
         UpdateQuotationRequest: {
             /** @description Tiêu đề */
@@ -15842,6 +16937,12 @@ export interface components {
              */
             deletedAt?: string | null;
         };
+        LeadScoringSettingsDto: {
+            /** Format: int32 */
+            hotThreshold?: number;
+            /** Format: int32 */
+            warmThreshold?: number;
+        };
         UpsertIntegrationContactResultDto: {
             /**
              * Format: uuid
@@ -16927,12 +18028,6 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
-        ContactsControllerSetAppFieldsRequest: {
-            /** @description Các giá trị */
-            values: {
-                [key: string]: unknown;
-            } | null;
-        };
         AddContactAppEventRequest: {
             /** @description Tiêu đề */
             title: string | null;
@@ -17148,6 +18243,24 @@ export interface components {
             name: string | null;
             /** @description Khách chưa chắc về nhu cầu */
             readonly isUnsure?: boolean;
+        };
+        ContactListStatsDto: {
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total?: number;
+            /** Format: int32 */
+            withCustomerProfile?: number;
+            byTier?: {
+                [key: string]: number;
+            } | null;
+            byLifecycleStage?: {
+                [key: string]: number;
+            } | null;
+            byContactStatus?: {
+                [key: string]: number;
+            } | null;
         };
         ContactReturningOfDetailDto: {
             /** @description Khách hàng */
@@ -18194,6 +19307,106 @@ export interface components {
             contactPersonRelationship?: string | null;
             /** @description Các sản phẩm khách quan tâm */
             productInterests?: components["schemas"]["ContactProductInterest"][] | null;
+        };
+        CareReminderSettings: {
+            birthdayEnabled?: boolean;
+            /** Format: int32 */
+            daysBefore?: number;
+            fallbackToLeader?: boolean;
+            contractAnniversaryEnabled?: boolean;
+        };
+        LeadAssignmentSettingsDto: {
+            enabled?: boolean;
+            assignOnCreate?: boolean;
+            assignOnImport?: boolean;
+            accountMatch?: boolean;
+            presenceAware?: boolean;
+            slaReassign?: boolean;
+            notifyOnAssign?: boolean;
+            teamRoutingMode?: string | null;
+            /** Format: uuid */
+            defaultTeamId?: string | null;
+            /** Format: int32 */
+            defaultMaxLeadsPerUser?: number | null;
+            slaDefaultEnabled?: boolean;
+            /** Format: int32 */
+            slaDefaultRemindMinutes?: number | null;
+            /** Format: int32 */
+            slaDefaultWarnMinutes?: number | null;
+            /** Format: int32 */
+            slaDefaultRecallMinutes?: number | null;
+            slaDefaultEscalationUserIds?: string[] | null;
+            slaDefaultInteractionTypes?: string | null;
+            slaDefaultBusinessHoursOnly?: boolean;
+            slaDefaultWorkStart?: string | null;
+            slaDefaultWorkEnd?: string | null;
+            /** Format: int32 */
+            slaDefaultWorkDays?: number | null;
+            notifyOnNewLead?: boolean;
+            newLeadNotifyUserIds?: string[] | null;
+            /** Format: date-time */
+            slaDefaultEnabledAt?: string | null;
+            routingByDoor?: boolean;
+            chatViaDistribution?: boolean;
+            ownerFromReplyClaim?: boolean;
+            slaWarnManagers?: boolean;
+            slaQueueWhenExhausted?: boolean;
+            defaultChatOwnerMode?: string | null;
+            defaultTargetUserIds?: string[] | null;
+            defaultTargetUserWeights?: number[] | null;
+            /** Format: int32 */
+            holdMaxDays?: number | null;
+            /** Format: int32 */
+            holdRemindDays?: number | null;
+            slaKeepOwnerWhenNoOne?: boolean;
+            slaSkipRecalledOwners?: boolean;
+            manualCreateSelfAssign?: boolean;
+            slaBreakStart?: string | null;
+            slaBreakEnd?: string | null;
+            slaSaturdayEnd?: string | null;
+            /** Format: int32 */
+            maxWaitingFirstContact?: number | null;
+            blockManualWhenFull?: boolean;
+            requireReassignReason?: boolean;
+            slaHandoverToTeams?: boolean;
+            /** Format: int32 */
+            slaLeaderRemindMinutes?: number | null;
+            /** Format: int32 */
+            slaLeaderRecallMinutes?: number | null;
+            /** Format: int32 */
+            careWarnWorkingDays?: number | null;
+            /** Format: int32 */
+            careRecallWorkingDays?: number | null;
+            /** Format: int32 */
+            pauseMaxDays?: number | null;
+            /** Format: int32 */
+            pauseLeaderTimes?: number;
+            /** Format: int32 */
+            demoDueWorkingDays?: number | null;
+            /** Format: int32 */
+            demoExtendMaxDays?: number;
+            branchManagers?: components["schemas"]["BranchManager"][] | null;
+            /** Format: int32 */
+            managerRemindMinutes?: number | null;
+            /** Format: int32 */
+            managerAutoAssignMinutes?: number | null;
+            slaRequireResult?: boolean;
+            ownerFromChatTransfer?: boolean;
+            lateBranchAction?: string | null;
+            ownerFromGymContract?: boolean;
+            slaIncludeNoPhone?: boolean;
+        };
+        BranchManager: {
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string;
+            /**
+             * Format: uuid
+             * @description Id tài khoản
+             */
+            userId?: string;
         };
         UpdateAppointmentRequest: {
             /** @description Tiêu đề */
@@ -19366,6 +20579,11 @@ export interface components {
             remainingAmount?: number;
             /** @description Trạng thái đơn */
             orderStatus?: string | null;
+            /**
+             * Format: double
+             * @description Số tiền đã trả, VND
+             */
+            paidAmount?: number;
         };
         RecordOrderPaymentRequest: {
             /**
@@ -20634,6 +21852,44 @@ export interface components {
              */
             updatedAt?: string;
         };
+        TopBuyerDto: {
+            /** @description Tên người mua */
+            buyerName?: string | null;
+            /**
+             * Format: int32
+             * @description Số lượng
+             */
+            count?: number;
+            /**
+             * Format: double
+             * @description Số tiền, VND
+             */
+            amount?: number;
+        };
+        DailyPointDto: {
+            /**
+             * Format: date
+             * @description Ngày
+             */
+            date?: string;
+            /**
+             * Format: int32
+             * @description Số lượng
+             */
+            count?: number;
+            /** Format: int32 */
+            issuedCount?: number;
+            /**
+             * Format: double
+             * @description Số tiền, VND
+             */
+            amount?: number;
+            /**
+             * Format: double
+             * @description Tiền thuế, VND
+             */
+            taxAmount?: number;
+        };
         InvoiceSummaryDto: {
             /**
              * Format: int32
@@ -20957,6 +22213,68 @@ export interface components {
             /** @description Kho nhập */
             importWarehouse?: string | null;
         };
+        PaidNotInvoicedPageDto: {
+            /**
+             * Format: int32
+             * @description Tổng số bản ghi khớp bộ lọc
+             */
+            totalCount?: number;
+            /**
+             * Format: double
+             * @description Tổng tiền, VND
+             */
+            totalAmount?: number;
+            /**
+             * Format: int32
+             * @description Trang cần lấy, bắt đầu từ 1
+             */
+            pageNumber?: number;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            pageSize?: number;
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["PaidNotInvoicedItemDto"][] | null;
+        };
+        PaidNotInvoicedItemDto: {
+            /** Format: uuid */
+            invoiceId?: string;
+            /** @description Loại chứng từ liên quan */
+            referenceType?: string | null;
+            /**
+             * Format: uuid
+             * @description Id chứng từ liên quan
+             */
+            referenceId?: string;
+            /** @description Mã chứng từ liên quan */
+            referenceCode?: string | null;
+            /** @description Tên người mua */
+            buyerName?: string | null;
+            /**
+             * Format: double
+             * @description Tổng cộng
+             */
+            total?: number;
+            /**
+             * @description Trạng thái
+             * @enum {string}
+             */
+            status?: "DRAFT" | "PENDING" | "ISSUED" | "ADJUSTED" | "CANCELLED" | "ERROR" | "DELETED_AT_PROVIDER" | "REPLACED_AT_PROVIDER" | "ADJUSTED_AT_PROVIDER" | "MERGED";
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm tạo
+             */
+            createdAt?: string;
+            /** @description Nội dung lỗi */
+            errorMessage?: string | null;
+            stuckReason?: string | null;
+        };
         InvoiceDtoPagedResult: {
             /** @description Danh sách các dòng */
             items?: components["schemas"]["InvoiceDto"][] | null;
@@ -21270,12 +22588,6 @@ export interface components {
             } | null;
             /** @description Các trường */
             fields?: components["schemas"]["AppDataField"][] | null;
-        };
-        SetAppFieldsRequest: {
-            /** @description Các giá trị */
-            values: {
-                [key: string]: unknown;
-            } | null;
         };
         InvoiceListDto: {
             /**
@@ -22537,6 +23849,250 @@ export interface components {
             /** @description Đã nghỉ việc */
             isTerminated?: boolean;
         };
+        StaffStatusCountsDto: {
+            /** Format: int32 */
+            working: number;
+            /** Format: int32 */
+            suspended: number;
+            /** Format: int32 */
+            terminated: number;
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total: number;
+        };
+        OverflowCancelSettingsDto: {
+            requestCancelAllowed: boolean;
+            bookingCancelBlock: string | null;
+        };
+        ActionDiscountBaseSettingsDto: {
+            actionDiscountBase: string | null;
+        };
+        ContractApprovalQueueSettingsDto: {
+            approvalQueueEnabled: boolean;
+            approvalQueueTypes: string[] | null;
+            /** Format: int32 */
+            approvalExpiryDays: number;
+            approvalOnlyWithDiscount: boolean;
+        };
+        GoalTrackingConfigDto: {
+            /** Format: int32 */
+            goodThresholdPct: number;
+            /** Format: int32 */
+            averageThresholdPct: number;
+            /** Format: int32 */
+            behindTolerancePct: number;
+            /** Format: int32 */
+            criticalLagPct: number;
+            /** Format: int32 */
+            staleMeasurementDays: number;
+        };
+        TeamScopeModeDto: {
+            /** @description Chế độ */
+            mode: string | null;
+        };
+        ExpiringWarningDaysDto: {
+            /** Format: int32 */
+            expiringWarningDays: number;
+        };
+        StaffWeeklyOffDto: {
+            weekOffDows: number[] | null;
+            /** @description Nguồn */
+            source: string | null;
+            /**
+             * Format: int32
+             * @description Năm
+             */
+            year: number;
+            managedByHr: boolean;
+            managedReason?: string | null;
+        };
+        RevenueByServiceReportDto: {
+            byService: components["schemas"]["RevenueByServiceFullItemDto"][] | null;
+            /** @description Dòng thời gian */
+            timeline?: components["schemas"]["RevenueByServiceTimeDto"][] | null;
+            /**
+             * Format: double
+             * @description Tổng doanh thu, VND
+             */
+            totalRevenue: number;
+            /** Format: int32 */
+            totalCheckins: number;
+            /** Format: double */
+            unattributedRevenue: number;
+            /** Format: int32 */
+            unattributedCount: number;
+            /** Format: double */
+            unlinkedRevenue: number;
+            /** Format: int32 */
+            unlinkedCount: number;
+        };
+        RevenueByServiceTimeDto: {
+            /**
+             * Format: date
+             * @description Kỳ
+             */
+            period: string;
+            /** @description Các dịch vụ */
+            services: components["schemas"]["RevenueByServiceFullItemDto"][] | null;
+        };
+        RevenueByServiceFullItemDto: {
+            /** @description Mã dịch vụ */
+            serviceCode: string | null;
+            serviceDisplayName?: string | null;
+            serviceGroup: string | null;
+            /**
+             * Format: double
+             * @description Doanh thu, VND
+             */
+            revenue: number;
+            /**
+             * Format: int32
+             * @description Số lượt vào
+             */
+            checkinCount: number;
+            /** Format: double */
+            percentageOfTotal: number;
+        };
+        ServiceFrequencyReportDto: {
+            /** @description Danh sách các dòng */
+            items: components["schemas"]["ServiceFrequencyItemDto"][] | null;
+            /** Format: int32 */
+            totalCheckins: number;
+            /**
+             * Format: double
+             * @description Tổng doanh thu, VND
+             */
+            totalRevenue: number;
+        };
+        ServiceFrequencyItemDto: {
+            /** @description Mã dịch vụ */
+            serviceCode: string | null;
+            serviceDisplayName?: string | null;
+            serviceGroup: string | null;
+            /**
+             * Format: int32
+             * @description Số lượt vào
+             */
+            checkinCount: number;
+            /** Format: double */
+            revenueAmount: number;
+            /** Format: double */
+            percentageOfTotal: number;
+            trend?: components["schemas"]["ServiceFrequencyTrendDto"][] | null;
+        };
+        ServiceFrequencyTrendDto: {
+            /**
+             * Format: date
+             * @description Kỳ
+             */
+            period: string;
+            /**
+             * Format: int32
+             * @description Số lượt vào
+             */
+            checkinCount: number;
+            /**
+             * Format: double
+             * @description Doanh thu, VND
+             */
+            revenue: number;
+        };
+        CheckinsByPeriodDto: {
+            /**
+             * @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service
+             * @enum {string}
+             */
+            groupBy: "MONTH" | "QUARTER" | "YEAR";
+            /**
+             * Format: date
+             * @description Từ ngày
+             */
+            from: string;
+            /**
+             * Format: date
+             * @description Đến ngày
+             */
+            to: string;
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total: number;
+            /** Format: int32 */
+            valid: number;
+            /** Format: int32 */
+            invalid: number;
+            /** @description Ký hiệu */
+            series: components["schemas"]["CheckinPeriodPointDto"][] | null;
+        };
+        CheckinPeriodPointDto: {
+            /** @description Kỳ */
+            period: string | null;
+            /**
+             * Format: date
+             * @description Giờ bắt đầu
+             */
+            start: string;
+            /**
+             * Format: date
+             * @description Giờ kết thúc
+             */
+            end: string;
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total: number;
+            /** Format: int32 */
+            valid: number;
+            /** Format: int32 */
+            invalid: number;
+        };
+        RegistrationsByPeriodDto: {
+            /**
+             * @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service
+             * @enum {string}
+             */
+            groupBy: "MONTH" | "QUARTER" | "YEAR";
+            /**
+             * Format: date
+             * @description Từ ngày
+             */
+            from: string;
+            /**
+             * Format: date
+             * @description Đến ngày
+             */
+            to: string;
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total: number;
+            /** @description Ký hiệu */
+            series: components["schemas"]["RegistrationPeriodPointDto"][] | null;
+        };
+        RegistrationPeriodPointDto: {
+            /** @description Kỳ */
+            period: string | null;
+            /**
+             * Format: date
+             * @description Giờ bắt đầu
+             */
+            start: string;
+            /**
+             * Format: date
+             * @description Giờ kết thúc
+             */
+            end: string;
+            /**
+             * Format: int32
+             * @description Hội viên mới
+             */
+            newMembers: number;
+        };
         UpdatePtSessionStatusRequest: {
             /**
              * @description Trạng thái mới
@@ -22760,6 +24316,95 @@ export interface components {
             readonly hasNextPage?: boolean;
             /** @description Có trang trước */
             readonly hasPreviousPage?: boolean;
+        };
+        ProgramDetailDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id: string;
+            /** @description Tên */
+            name: string | null;
+            /** @description Mô tả */
+            description?: string | null;
+            /**
+             * Format: int32
+             * @description Thời hạn, ngày
+             */
+            durationDays: number;
+            dayZeroMode: string | null;
+            alertsEnabled: boolean;
+            /** Format: int32 */
+            autoCloseGraceDays: number;
+            /** @description Đang dùng */
+            isActive: boolean;
+            /** @description Các bước */
+            steps: components["schemas"]["ProgramStepDto"][] | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm tạo
+             */
+            createdAt: string;
+        };
+        ProgramStepDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id: string;
+            /**
+             * Format: int32
+             * @description Thứ tự hiển thị
+             */
+            sortOrder: number;
+            /** @description Tên */
+            name: string | null;
+            stepType: string | null;
+            isAnchor: boolean;
+            /** @description Bắt buộc */
+            isRequired: boolean;
+            /** @description Người thực hiện */
+            actor: string | null;
+            /** Format: int32 */
+            dueDayFrom?: number | null;
+            /** Format: int32 */
+            dueDayTo?: number | null;
+            guidance?: string | null;
+            paramsJson: string | null;
+        };
+        ProgramDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id: string;
+            /** @description Tên */
+            name: string | null;
+            /** @description Mô tả */
+            description?: string | null;
+            /**
+             * Format: int32
+             * @description Thời hạn, ngày
+             */
+            durationDays: number;
+            dayZeroMode: string | null;
+            alertsEnabled: boolean;
+            /** Format: int32 */
+            autoCloseGraceDays: number;
+            /** @description Đang dùng */
+            isActive: boolean;
+            /**
+             * Format: int32
+             * @description Số bước
+             */
+            stepCount: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm tạo
+             */
+            createdAt: string;
+            /** Format: int32 */
+            anchorStepCount: number;
         };
         PackageDetailDto: {
             /**
@@ -24437,6 +26082,24 @@ export interface components {
              */
             sessionsUsed: number;
         };
+        SubscriptionTimeSlotsDto: {
+            restricted: boolean;
+            allowedNow: boolean;
+            /** @description Các thứ trong tuần */
+            daysOfWeek: string[] | null;
+            slots: components["schemas"]["SubscriptionTimeSlotDto"][] | null;
+        };
+        SubscriptionTimeSlotDto: {
+            /** @description Nhãn hiển thị */
+            label?: string | null;
+            /** @description Giờ bắt đầu */
+            startTime?: string | null;
+            /** @description Giờ kết thúc */
+            endTime?: string | null;
+            /** @description Các thứ trong tuần */
+            daysOfWeek: string[] | null;
+            isNow: boolean;
+        };
         PagedResultOfSubscriptionSummaryDto: {
             /** @description Danh sách các dòng */
             items?: components["schemas"]["SubscriptionSummaryDto"][] | null;
@@ -24658,6 +26321,24 @@ export interface components {
             referralCode?: string | null;
             /** @description Tên trên hoá đơn */
             invoiceName?: string | null;
+        };
+        MemberStatsDto: {
+            /**
+             * Format: int32
+             * @description Tổng cộng
+             */
+            total: number;
+            /** Format: int32 */
+            joinedToday: number;
+            /**
+             * Format: int32
+             * @description Số đang hoạt động
+             */
+            active: number;
+            /** Format: int32 */
+            expiringSoon: number;
+            /** Format: int32 */
+            noContract: number;
         };
         MemberDetailDto: {
             /**
@@ -25439,6 +27120,119 @@ export interface components {
             /** @description Id bản ghi bên hệ thống của bạn; dùng để tránh tạo trùng */
             externalId?: string | null;
         };
+        PagedResultOfFoodSummaryDto: {
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["FoodSummaryDto"][] | null;
+            /**
+             * Format: int32
+             * @description Tổng số bản ghi khớp bộ lọc
+             */
+            totalCount?: number;
+            /**
+             * Format: int32
+             * @description Trang cần lấy, bắt đầu từ 1
+             */
+            page?: number;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            pageSize?: number;
+            /**
+             * Format: int32
+             * @description Tổng số trang
+             */
+            readonly totalPages?: number;
+            /** @description Còn trang sau */
+            readonly hasNextPage?: boolean;
+            /** @description Có trang trước */
+            readonly hasPreviousPage?: boolean;
+        };
+        FoodSummaryDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id: string;
+            /** @description Tên */
+            name: string | null;
+            /** @description Tên gợi nhớ */
+            alias?: string | null;
+            /** @description Nhóm phân loại */
+            category?: string | null;
+            /** Format: double */
+            caloriesPer100g?: number | null;
+            /** @description Đơn vị tính */
+            unit?: string | null;
+            /** @description Có sẵn của hệ thống */
+            isSystem: boolean;
+            servingUnit?: string | null;
+            /** Format: double */
+            servingGrams?: number | null;
+            /** Format: double */
+            servingStep?: number | null;
+            isLibrary: boolean;
+            /** @description Đường dẫn ảnh */
+            imageUrl?: string | null;
+        };
+        PagedResultOfExerciseSummaryDto: {
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["ExerciseSummaryDto"][] | null;
+            /**
+             * Format: int32
+             * @description Tổng số bản ghi khớp bộ lọc
+             */
+            totalCount?: number;
+            /**
+             * Format: int32
+             * @description Trang cần lấy, bắt đầu từ 1
+             */
+            page?: number;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            pageSize?: number;
+            /**
+             * Format: int32
+             * @description Tổng số trang
+             */
+            readonly totalPages?: number;
+            /** @description Còn trang sau */
+            readonly hasNextPage?: boolean;
+            /** @description Có trang trước */
+            readonly hasPreviousPage?: boolean;
+        };
+        ExerciseSummaryDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id: string;
+            /** @description Tên */
+            name: string | null;
+            /** @description Tên gợi nhớ */
+            alias?: string | null;
+            /**
+             * Format: uuid
+             * @description Id danh mục
+             */
+            categoryId?: string | null;
+            /** @description Tên danh mục */
+            categoryName?: string | null;
+            /** @description Lọc theo dụng cụ */
+            equipment?: string | null;
+            /** @description Cấp */
+            level?: string | null;
+            /** @description Có sẵn của hệ thống */
+            isSystem: boolean;
+            /** @description Ảnh thu nhỏ */
+            thumbnailUrl?: string | null;
+            hasVideo: boolean;
+            muscleGroups?: string[] | null;
+            isLibrary: boolean;
+            isAdHoc: boolean;
+        };
         DashboardKpiDetailDto: {
             /** @description Doanh thu, VND */
             revenue: components["schemas"]["RevenueKpiDto"];
@@ -25768,6 +27562,101 @@ export interface components {
             staffCode?: string | null;
             /** @description Vai trò */
             role?: string | null;
+        };
+        ContractCancelWalletPreviewDto: {
+            /** @description Mã hợp đồng */
+            contractCode: string | null;
+            /** Format: double */
+            contractValue: number;
+            /**
+             * Format: double
+             * @description Giá trị đã dùng, VND
+             */
+            usedValue: number;
+            /** @description Cách tính định mức: `FIXED` cố định, `PERCENT` theo tỷ lệ, `FILL` bù cho đủ */
+            basis: string | null;
+            /**
+             * Format: int32
+             * @description Số buổi đã dùng
+             */
+            usedSessions: number;
+            /**
+             * Format: int32
+             * @description Tổng số buổi
+             */
+            totalSessions: number;
+            /** Format: int32 */
+            usedDays: number;
+            /**
+             * Format: int32
+             * @description Tổng số ngày
+             */
+            totalDays: number;
+            /**
+             * Format: double
+             * @description Đã trả, VND
+             */
+            paid: number;
+            /** Format: double */
+            walletCredit: number;
+            /** Format: double */
+            walletBalance: number;
+            /** Format: double */
+            walletBalanceAfter: number;
+            walletEnabled: boolean;
+        };
+        ContractRemainingValueDto: {
+            /** @description Mã hợp đồng */
+            contractCode: string | null;
+            /** @description Tên gói */
+            packageName: string | null;
+            /** Format: double */
+            paidCash: number;
+            /** Format: double */
+            creditReceived: number;
+            /** Format: double */
+            paidBase: number;
+            /** Format: double */
+            contractValue: number;
+            /**
+             * Format: double
+             * @description Giá trị đã dùng, VND
+             */
+            usedValue: number;
+            /**
+             * Format: double
+             * @description Giá trị còn lại, VND
+             */
+            remainingValue: number;
+            /** Format: double */
+            oldDebt: number;
+            /**
+             * Format: double
+             * @description Nợ chuyển từ hợp đồng cũ, VND
+             */
+            carriedDebt: number;
+            /** @description Cách tính định mức: `FIXED` cố định, `PERCENT` theo tỷ lệ, `FILL` bù cho đủ */
+            basis: string | null;
+            /**
+             * Format: int32
+             * @description Số ngày còn lại
+             */
+            remainingDays: number;
+            /**
+             * Format: int32
+             * @description Tổng số ngày
+             */
+            totalDays: number;
+            /**
+             * Format: int32
+             * @description Số buổi còn lại
+             */
+            remainingSessions: number;
+            /**
+             * Format: int32
+             * @description Tổng số buổi
+             */
+            totalSessions: number;
         };
         ContractsContractDetailDto: {
             /**
@@ -28466,6 +30355,25 @@ export interface components {
              */
             masterPunchId?: string | null;
         };
+        PipelineStageDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Mã */
+            code?: string | null;
+            labelVi?: string | null;
+            labelEn?: string | null;
+            /** @description Màu hiển thị */
+            color?: string | null;
+            /** Format: int32 */
+            order?: number;
+            isTerminal?: boolean;
+            terminalKind?: string | null;
+            /** @description Đang dùng */
+            isActive?: boolean;
+        };
         PagedResultOfOvertimeRequestDto: {
             /** @description Danh sách các dòng */
             items?: components["schemas"]["OvertimeRequestDto"][] | null;
@@ -28584,12 +30492,12 @@ export interface components {
              * Format: date
              * @description Ngày sinh
              */
-            dateOfBirth?: string;
+            dateOfBirth?: string | null;
             /**
              * @description Giới tính
-             * @enum {string}
+             * @enum {string|null}
              */
-            gender?: "MALE" | "FEMALE" | "OTHER";
+            gender?: "MALE" | "FEMALE" | "OTHER" | null;
             /** @description Nơi sinh */
             placeOfBirth?: string | null;
             /** @description Địa chỉ thường trú */
@@ -29105,6 +31013,14 @@ export interface components {
             /** @description Tên thiết bị */
             deviceName?: string | null;
         };
+        EmployeeCodeConfigDto: {
+            prefix?: string | null;
+            /** Format: int32 */
+            padding?: number;
+            /** Format: int32 */
+            currentCounter?: number;
+            nextPreview?: string | null;
+        };
         PagedResultOfExpiringContractDto: {
             /** @description Danh sách các dòng */
             items?: components["schemas"]["ExpiringContractDto"][] | null;
@@ -29300,6 +31216,15 @@ export interface components {
              * @description Số ngày đến khi hết hạn
              */
             daysUntilExpiry?: number | null;
+        };
+        ContractCodeConfigDto: {
+            template?: string | null;
+            prefix?: string | null;
+            /** Format: int32 */
+            padding?: number;
+            /** Format: int32 */
+            counter?: number;
+            nextPreview?: string | null;
         };
         TimelineEventRow: {
             /**
@@ -29964,6 +31889,13 @@ export interface components {
             otShortfallMinutes?: number;
             /** @description Đủ mức tối thiểu để tính làm thêm */
             otThresholdMet?: boolean | null;
+        };
+        AttendanceSymbolLegendItemDto: {
+            /** @description Mã */
+            code?: string | null;
+            nameVi?: string | null;
+            /** @description Tên tiếng Anh */
+            nameEn?: string | null;
         };
         AttendanceSummaryMonthDto: {
             /**
@@ -31232,6 +33164,27 @@ export interface components {
             /** @description Có trang trước */
             readonly hasPreviousPage?: boolean;
         };
+        BrandingSettingsDto: {
+            logoUrl?: string | null;
+            primaryColor?: string | null;
+            secondaryColor?: string | null;
+            defaultFooter?: string | null;
+            emailSignature?: string | null;
+        };
+        AutomationSettingsDto: {
+            /** Format: int32 */
+            maxEmailsPerContactPerDay?: number;
+            /** Format: int32 */
+            globalFrequencyCapHours?: number;
+            /** @description Múi giờ mặc định */
+            defaultTimezone?: string | null;
+        };
+        ComplianceSettingsDto: {
+            requireUnsubscribeLink?: boolean;
+            doubleOptinEnabled?: boolean;
+            /** Format: int32 */
+            contactEventRetentionDays?: number;
+        };
         SenderProfileDto: {
             /**
              * Format: uuid
@@ -32020,6 +33973,1227 @@ export interface components {
             /** @description Có trang trước */
             readonly hasPreviousPage?: boolean;
         };
+        WorkCenterDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Mã */
+            code?: string | null;
+            /** @description Tên */
+            name?: string | null;
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string;
+            /**
+             * Format: uuid
+             * @description Id kho nguyên liệu
+             */
+            rmWarehouseId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id kho dở dang
+             */
+            wipWarehouseId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id kho thành phẩm
+             */
+            fgWarehouseId?: string | null;
+            /**
+             * Format: double
+             * @description Công suất bình thường
+             */
+            normalCapacity?: number | null;
+            /** @description Đơn vị công suất */
+            capacityUom?: string | null;
+            /** @description Đang dùng */
+            isActive?: boolean;
+        };
+        MrpSettingsDto: {
+            /**
+             * Format: uuid
+             * @description Id tổ sản xuất
+             */
+            workcenterId?: string | null;
+            /**
+             * @description Khi dùng quá định mức: `BLOCK` chặn, `WARN_APPROVE` cảnh báo và chờ duyệt, `ALLOW` cho phép
+             * @enum {string}
+             */
+            consumptionPolicy?: "BLOCK" | "WARN_APPROVE" | "ALLOW";
+            /**
+             * Format: double
+             * @description Mức cho xuất vượt, %
+             */
+            overissueTolerancePct?: number;
+            /** @description Dùng kho sản phẩm dở dang */
+            useWipWarehouse?: boolean;
+            /**
+             * @description Tự tạo lệnh cho phần còn thiếu: `ASK` hỏi, `ALWAYS` luôn tạo, `NEVER` không tạo
+             * @enum {string}
+             */
+            autoBackorder?: "ASK" | "ALWAYS" | "NEVER";
+            /** @description Cách đánh số */
+            numbering?: string | null;
+            /** @description Phải xuất vật tư theo lệnh */
+            requireIssueByOrder?: boolean;
+            /** @description Đã chỉnh khác mặc định */
+            isCustomized?: boolean;
+            /**
+             * Format: double
+             * @description Mức tự duyệt yêu cầu mua, VND
+             */
+            prAutoApproveLimit?: number | null;
+            /** @description Giữ vật tư khi phát lệnh */
+            reserveOnRelease?: boolean;
+            /**
+             * @description Khi phát lệnh mà thiếu vật tư
+             * @enum {string}
+             */
+            releaseShortagePolicy?: "ALLOW" | "WARN" | "BLOCK" | "APPROVE";
+            /** @description Tự tạo lệnh con */
+            autoChildOrders?: boolean;
+            /**
+             * @description Cách chọn lô: `FEFO` hết hạn trước, `FIFO` nhập trước
+             * @enum {string}
+             */
+            lotPickRule?: "FEFO" | "FIFO";
+            /**
+             * Format: int32
+             * @description Hạn dùng tối thiểu còn lại, ngày
+             */
+            minShelfLifeDays?: number;
+            /** @description Đổi lô phải ghi lý do */
+            lotReasonRequired?: boolean;
+            /**
+             * @description Mức dùng: `SINGLE` một bước, `OPERATIONS` theo công đoạn, `FULL` đầy đủ
+             * @enum {string}
+             */
+            usageLevel?: "SINGLE" | "OPERATIONS" | "FULL";
+            /**
+             * Format: uuid
+             * @description Id người duyệt
+             */
+            approverId?: string | null;
+            /** Format: int32 */
+            deferToleranceDays?: number;
+            /** Format: int32 */
+            excessStockDays?: number;
+            /**
+             * Format: double
+             * @description Tỷ lệ chi phí chung, %
+             */
+            costOverheadPct?: number;
+            /** @description Dùng công thức mẻ */
+            useRecipes?: boolean;
+            /**
+             * @description Khi thiếu dụng cụ: `WARN` cảnh báo, `BLOCK` chặn
+             * @enum {string}
+             */
+            toolReleasePolicy?: "WARN" | "BLOCK";
+            /** @description Thay đổi phải được duyệt */
+            requireChangeApproval?: boolean;
+            /** @description Dùng dự án */
+            useProjects?: boolean;
+        };
+        LaborLogDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /**
+             * Format: uuid
+             * @description Id lệnh sản xuất
+             */
+            orderId?: string;
+            /**
+             * Format: uuid
+             * @description Id nhân viên
+             */
+            employeeId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id tổ sản xuất
+             */
+            workcenterId?: string | null;
+            /**
+             * Format: date
+             * @description Ngày làm
+             */
+            workDate?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm bắt đầu
+             */
+            startAt?: string | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm kết thúc
+             */
+            endAt?: string | null;
+            /**
+             * Format: double
+             * @description Số phút
+             */
+            minutes?: number;
+            /**
+             * Format: double
+             * @description Số phút máy chạy
+             */
+            machineMinutes?: number;
+            /**
+             * Format: double
+             * @description Số lượng
+             */
+            quantity?: number | null;
+            /** @description Ghi chú */
+            note?: string | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm tạo
+             */
+            createdAt?: string;
+            /**
+             * Format: uuid
+             * @description Id công đoạn
+             */
+            operationId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id phiếu báo sản lượng
+             */
+            outputReportId?: string | null;
+        };
+        ProductionOrderDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Mã */
+            code?: string | null;
+            /**
+             * Format: uuid
+             * @description Id sản phẩm
+             */
+            productId?: string;
+            /**
+             * Format: uuid
+             * @description Id biến thể sản phẩm
+             */
+            variantId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id định mức
+             */
+            bomId?: string;
+            /**
+             * Format: int32
+             * @description Phiên bản định mức
+             */
+            bomVersion?: number;
+            /**
+             * Format: double
+             * @description Số lượng kế hoạch
+             */
+            plannedQty?: number;
+            /** @description Đơn vị tính */
+            uom?: string | null;
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string;
+            /**
+             * Format: uuid
+             * @description Id tổ sản xuất
+             */
+            workcenterId?: string | null;
+            /** Format: uuid */
+            rmWh?: string | null;
+            /** Format: uuid */
+            wipWh?: string | null;
+            /** Format: uuid */
+            fgWh?: string | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm bắt đầu
+             */
+            startAt?: string | null;
+            /**
+             * Format: date-time
+             * @description Hạn hoàn thành
+             */
+            dueAt?: string | null;
+            /**
+             * @description Mức ưu tiên
+             * @enum {string}
+             */
+            priority?: "HIGH" | "MEDIUM" | "LOW";
+            /**
+             * @description Nguồn
+             * @enum {string}
+             */
+            source?: "MANUAL" | "SALES_ORDER" | "PLAN" | "MRP" | "KANBAN" | "LINE" | "PROJECT";
+            /** @description Mã tham chiếu của nguồn */
+            sourceRef?: string | null;
+            /**
+             * Format: uuid
+             * @description Id lệnh cha
+             */
+            parentOrderId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id lệnh gốc của phần thiếu
+             */
+            backorderOfId?: string | null;
+            /**
+             * @description Trạng thái
+             * @enum {string}
+             */
+            status?: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "TO_CLOSE" | "CLOSED" | "CANCELLED";
+            /**
+             * @description Tình trạng vật tư: `READY` đủ, `EXPECTED` sắp về, `LATE` về trễ, `SHORT` thiếu, `UNCHECKED` chưa kiểm
+             * @enum {string}
+             */
+            materialState?: "READY" | "EXPECTED" | "LATE" | "SHORT" | "UNCHECKED";
+            /**
+             * Format: double
+             * @description Số đã làm
+             */
+            producedQty?: number;
+            /**
+             * Format: double
+             * @description Số hỏng
+             */
+            scrapQty?: number;
+            /**
+             * Format: double
+             * @description Số dở dang cuối kỳ
+             */
+            wipQtyAtPeriodEnd?: number | null;
+            /**
+             * Format: double
+             * @description Mức hoàn thành phần dở dang, %
+             */
+            wipPct?: number | null;
+            /**
+             * Format: date-time
+             * @description Phát lệnh lúc
+             */
+            releasedAt?: string | null;
+            /**
+             * Format: uuid
+             * @description Id người phát lệnh
+             */
+            releasedBy?: string | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm đóng
+             */
+            closedAt?: string | null;
+            /**
+             * Format: uuid
+             * @description Id người đóng
+             */
+            closedBy?: string | null;
+            /** @description Lý do đóng */
+            closeReason?: string | null;
+            /** @description Ghi chú */
+            note?: string | null;
+            /** @description Các vật tư */
+            materials?: components["schemas"]["ProductionOrderMaterialDto"][] | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm tạo
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm cập nhật gần nhất
+             */
+            updatedAt?: string;
+            /**
+             * Format: double
+             * @description Số đạt đã báo
+             */
+            reportedGoodQty?: number;
+            /**
+             * Format: double
+             * @description Số hạ loại
+             */
+            downgradeQty?: number;
+            /**
+             * Format: date
+             * @description Ngày dự kiến đủ vật tư
+             */
+            materialExpectedDate?: string | null;
+            /**
+             * Format: date-time
+             * @description Kiểm vật tư lúc
+             */
+            materialCheckedAt?: string | null;
+            /** @description Có giữ vật tư */
+            reserveMaterials?: boolean;
+            /** @description Đang chờ giữ vật tư */
+            reservationPending?: boolean;
+            /** @description Lỗi giữ vật tư */
+            reservationError?: string | null;
+            /** @description Các cảnh báo */
+            warnings?: string[] | null;
+            /** @description Các vật tư thiếu */
+            shortages?: components["schemas"]["MaterialShortage"][] | null;
+            /**
+             * @description Loại
+             * @enum {string}
+             */
+            kind?: "NORMAL" | "REWORK" | "DISASSEMBLY" | "TRIAL" | "REPAIR";
+            /**
+             * @description Sinh ra từ: `SPLIT` tách lệnh, `REWORK` làm lại
+             * @enum {string|null}
+             */
+            originLink?: "SPLIT" | "REWORK" | null;
+            /**
+             * Format: uuid
+             * @description Id lệnh gốc
+             */
+            originOrderId?: string | null;
+            /** Format: int32 */
+            originOperationNo?: number | null;
+            /** @description Lý do tách hoặc làm lại */
+            originReason?: string | null;
+            /**
+             * Format: uuid
+             * @description Id lệnh đã gộp vào
+             */
+            mergedIntoId?: string | null;
+            /**
+             * Format: double
+             * @description Số chuyển đi làm lại
+             */
+            reworkOutQty?: number;
+            /**
+             * Format: double
+             * @description Hao hụt theo kế hoạch, %
+             */
+            planScrapPct?: number;
+            /**
+             * Format: double
+             * @description Số đạt dự kiến
+             */
+            expectedGoodQty?: number | null;
+            /**
+             * Format: uuid
+             * @description Id bên nhận gia công
+             */
+            subcontractorId?: string | null;
+            /**
+             * Format: double
+             * @description Đơn giá gia công, VND
+             */
+            serviceUnitPrice?: number | null;
+            /**
+             * Format: double
+             * @description Hao hụt cho phép, %
+             */
+            allowedLossPct?: number;
+            /** @description Phương án định mức */
+            bomAlternative?: string | null;
+            /**
+             * Format: uuid
+             * @description Id cấu hình sản phẩm
+             */
+            configurationId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id dự án
+             */
+            projectId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id hạng mục dự án
+             */
+            projectItemId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id nhãn trạng thái
+             */
+            statusTagId?: string | null;
+            /** @description Tên nhãn trạng thái */
+            statusTagName?: string | null;
+            blocked?: ("NONE" | "RELEASE" | "ISSUE" | "CONFIRM" | "RECEIVE" | "CLOSE")[] | null;
+            /** @description Đã khoá */
+            isLocked?: boolean;
+            /** @description Lý do khoá */
+            lockReason?: string | null;
+            /**
+             * Format: date-time
+             * @description Khoá lúc
+             */
+            lockedAt?: string | null;
+            /**
+             * Format: uuid
+             * @description Id người khoá
+             */
+            lockedBy?: string | null;
+            /**
+             * Format: uuid
+             * @description Id phiên bản sản xuất
+             */
+            productionVersionId?: string | null;
+            /** @description Mã phiên bản sản xuất */
+            productionVersionCode?: string | null;
+            /**
+             * Format: double
+             * @description Số còn thiếu
+             */
+            backorderLeftQty?: number | null;
+            /** @description Tên cấu hình sản phẩm */
+            configurationLabel?: string | null;
+        };
+        MaterialShortage: {
+            /**
+             * Format: uuid
+             * @description Id thành phần
+             */
+            componentId?: string;
+            /**
+             * Format: uuid
+             * @description Id biến thể sản phẩm
+             */
+            variantId?: string | null;
+            /**
+             * Format: double
+             * @description Số lượng
+             */
+            qty?: number;
+        };
+        ProductionOrderMaterialDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /**
+             * Format: uuid
+             * @description Id thành phần
+             */
+            componentId?: string;
+            /**
+             * Format: uuid
+             * @description Id biến thể thành phần
+             */
+            componentVariantId?: string | null;
+            /**
+             * Format: double
+             * @description Số theo định mức
+             */
+            bomQty?: number;
+            /**
+             * Format: double
+             * @description Số cần
+             */
+            requiredQty?: number;
+            /**
+             * Format: double
+             * @description Số đã xuất
+             */
+            issuedQty?: number;
+            /**
+             * Format: double
+             * @description Số đã trả lại
+             */
+            returnedQty?: number;
+            /**
+             * Format: double
+             * @description Số đã dùng
+             */
+            consumedQty?: number;
+            /**
+             * Format: double
+             * @description Số đã giữ
+             */
+            reservedQty?: number;
+            /**
+             * Format: double
+             * @description Số chênh lệch
+             */
+            varianceQty?: number;
+            /**
+             * Format: uuid
+             * @description Id kho
+             */
+            warehouseId?: string | null;
+            /** @enum {string|null} */
+            policyOverride?: "BLOCK" | "WARN_APPROVE" | "ALLOW" | null;
+            /**
+             * @description Cách xuất vật tư
+             * @enum {string}
+             */
+            issueMethod?: "AUTO" | "MANUAL" | "STAGE_BACKFLUSH" | "BACKFLUSH";
+            /**
+             * Format: double
+             * @description Số đã đưa ra xưởng
+             */
+            stagedQty?: number;
+            /**
+             * Format: int32
+             * @description Số công đoạn
+             */
+            operationNo?: number | null;
+            /**
+             * Format: int32
+             * @description Giai đoạn
+             */
+            phase?: number | null;
+            /** @description Công thức */
+            recipe?: components["schemas"]["MaterialRecipe"];
+            /**
+             * @description Loại
+             * @enum {string}
+             */
+            kind?: "STOCK" | "NON_STOCK" | "PURCHASE_TO_ORDER";
+        };
+        MaterialRecipe: {
+            /**
+             * @description Cách tính định mức: `FIXED` cố định, `PERCENT` theo tỷ lệ, `FILL` bù cho đủ
+             * @enum {string}
+             */
+            basis?: "FIXED" | "PERCENT" | "FILL";
+            adjustBy?: string | null;
+            /**
+             * Format: double
+             * @description Giá trị chuẩn
+             */
+            standardValue?: number | null;
+            /** Format: double */
+            volumeFactor?: number;
+            /**
+             * Format: double
+             * @description Lượng chuẩn
+             */
+            standardQty?: number;
+            /**
+             * Format: double
+             * @description Lượng định mức chuẩn
+             */
+            standardBomQty?: number;
+            /**
+             * Format: double
+             * @description Giá trị thật, VND
+             */
+            actualValue?: number | null;
+            /** @description Các lô */
+            lots?: components["schemas"]["RecipeLot"][] | null;
+        };
+        RecipeLot: {
+            /** @description Số lô */
+            lotNo?: string | null;
+            /**
+             * Format: double
+             * @description Giá trị
+             */
+            value?: number | null;
+            /**
+             * Format: double
+             * @description Số lượng
+             */
+            qty?: number;
+        };
+        ProductionOrderSummaryDtoPagedResult: {
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["ProductionOrderSummaryDto"][] | null;
+            /**
+             * Format: int32
+             * @description Tổng số bản ghi khớp bộ lọc
+             */
+            totalCount?: number;
+            /**
+             * Format: int32
+             * @description Trang cần lấy, bắt đầu từ 1
+             */
+            page?: number;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            pageSize?: number;
+            /**
+             * Format: int32
+             * @description Tổng số trang
+             */
+            readonly totalPages?: number;
+            /** @description Còn trang sau */
+            readonly hasNextPage?: boolean;
+            /** @description Có trang trước */
+            readonly hasPreviousPage?: boolean;
+        };
+        ProductionOrderSummaryDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Mã */
+            code?: string | null;
+            /**
+             * Format: uuid
+             * @description Id sản phẩm
+             */
+            productId?: string;
+            /**
+             * Format: uuid
+             * @description Id biến thể sản phẩm
+             */
+            variantId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id định mức
+             */
+            bomId?: string;
+            /**
+             * Format: int32
+             * @description Phiên bản định mức
+             */
+            bomVersion?: number;
+            /**
+             * Format: double
+             * @description Số lượng kế hoạch
+             */
+            plannedQty?: number;
+            /** @description Đơn vị tính */
+            uom?: string | null;
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string;
+            /**
+             * Format: uuid
+             * @description Id tổ sản xuất
+             */
+            workcenterId?: string | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm bắt đầu
+             */
+            startAt?: string | null;
+            /**
+             * Format: date-time
+             * @description Hạn hoàn thành
+             */
+            dueAt?: string | null;
+            /**
+             * @description Mức ưu tiên
+             * @enum {string}
+             */
+            priority?: "HIGH" | "MEDIUM" | "LOW";
+            /**
+             * @description Nguồn
+             * @enum {string}
+             */
+            source?: "MANUAL" | "SALES_ORDER" | "PLAN" | "MRP" | "KANBAN" | "LINE" | "PROJECT";
+            /**
+             * @description Trạng thái
+             * @enum {string}
+             */
+            status?: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "TO_CLOSE" | "CLOSED" | "CANCELLED";
+            /**
+             * @description Tình trạng vật tư: `READY` đủ, `EXPECTED` sắp về, `LATE` về trễ, `SHORT` thiếu, `UNCHECKED` chưa kiểm
+             * @enum {string}
+             */
+            materialState?: "READY" | "EXPECTED" | "LATE" | "SHORT" | "UNCHECKED";
+            /**
+             * Format: double
+             * @description Số đã làm
+             */
+            producedQty?: number;
+            /**
+             * Format: double
+             * @description Số hỏng
+             */
+            scrapQty?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm tạo
+             */
+            createdAt?: string;
+            /**
+             * Format: date
+             * @description Ngày dự kiến đủ vật tư
+             */
+            materialExpectedDate?: string | null;
+            /**
+             * Format: uuid
+             * @description Id lệnh gốc của phần thiếu
+             */
+            backorderOfId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id lệnh cha
+             */
+            parentOrderId?: string | null;
+            /**
+             * Format: double
+             * @description Thứ tự ưu tiên
+             */
+            sortRank?: number | null;
+            /** @description Các vật tư thiếu */
+            shortages?: components["schemas"]["MaterialShortage"][] | null;
+            /**
+             * @description Loại
+             * @enum {string}
+             */
+            kind?: "NORMAL" | "REWORK" | "DISASSEMBLY" | "TRIAL" | "REPAIR";
+            /**
+             * @description Sinh ra từ: `SPLIT` tách lệnh, `REWORK` làm lại
+             * @enum {string|null}
+             */
+            originLink?: "SPLIT" | "REWORK" | null;
+            /**
+             * Format: uuid
+             * @description Id lệnh gốc
+             */
+            originOrderId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id lệnh đã gộp vào
+             */
+            mergedIntoId?: string | null;
+            /** @description Phương án định mức */
+            bomAlternative?: string | null;
+            /**
+             * Format: uuid
+             * @description Id cấu hình sản phẩm
+             */
+            configurationId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id dự án
+             */
+            projectId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id hạng mục dự án
+             */
+            projectItemId?: string | null;
+            /**
+             * Format: uuid
+             * @description Id nhãn trạng thái
+             */
+            statusTagId?: string | null;
+            /** @description Tên nhãn trạng thái */
+            statusTagName?: string | null;
+            /** @description Đã khoá */
+            isLocked?: boolean;
+            /** @description Mã phiên bản sản xuất */
+            productionVersionCode?: string | null;
+            /** @description Tên cấu hình sản phẩm */
+            configurationLabel?: string | null;
+        };
+        BomDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Mã */
+            code?: string | null;
+            /** @description Tên */
+            name?: string | null;
+            /**
+             * Format: uuid
+             * @description Id sản phẩm
+             */
+            productId?: string;
+            /**
+             * Format: uuid
+             * @description Id biến thể sản phẩm
+             */
+            variantId?: string | null;
+            /**
+             * Format: int32
+             * @description Phiên bản
+             */
+            version?: number;
+            /**
+             * @description Trạng thái
+             * @enum {string}
+             */
+            status?: "DRAFT" | "ACTIVE" | "ARCHIVED" | "CONFIGURED";
+            /**
+             * @description Loại
+             * @enum {string}
+             */
+            type?: "MANUFACTURE" | "KIT" | "SUBCONTRACT";
+            /**
+             * Format: date
+             * @description Hiệu lực từ
+             */
+            effectiveFrom?: string;
+            /**
+             * Format: date
+             * @description Hiệu lực đến
+             */
+            effectiveTo?: string | null;
+            /**
+             * Format: double
+             * @description Số lượng gốc của định mức
+             */
+            baseQty?: number;
+            /** @description Đơn vị tính */
+            uom?: string | null;
+            /**
+             * Format: uuid
+             * @description Id quy trình công đoạn
+             */
+            routingId?: string | null;
+            /** @description Ghi chú */
+            note?: string | null;
+            /** @description Các dòng */
+            lines?: components["schemas"]["BomLineDto"][] | null;
+            /** @description Các sản phẩm phụ */
+            byproducts?: components["schemas"]["BomByproductDto"][] | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm tạo
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm cập nhật gần nhất
+             */
+            updatedAt?: string;
+            /**
+             * @description Cách chia chi phí
+             * @enum {string}
+             */
+            costSplit?: "PERCENT" | "SALES_VALUE" | "WEIGHT" | "RECOVERY_VALUE";
+            /** Format: double */
+            costSplitBasis?: number | null;
+            /** @description Là công thức mẻ */
+            isRecipe?: boolean;
+            /**
+             * Format: double
+             * @description Lượng mẻ tối thiểu
+             */
+            minBatchQty?: number | null;
+            /**
+             * Format: double
+             * @description Lượng mẻ tối đa
+             */
+            maxBatchQty?: number | null;
+            /** @description Các giai đoạn */
+            phases?: components["schemas"]["RecipePhase"][] | null;
+            /** @description Phương án */
+            alternative?: string | null;
+            /** @description Điều kiện dùng định mức */
+            usage?: components["schemas"]["BomUsageInput"];
+            /** @description Ghi chú */
+            notes?: components["schemas"]["BomNote"][] | null;
+        };
+        BomNote: {
+            /** @description Nội dung */
+            text?: string | null;
+            /**
+             * Format: int32
+             * @description Đặt sau dòng số
+             */
+            afterLine?: number;
+            /**
+             * Format: int32
+             * @description Số công đoạn
+             */
+            operationNo?: number | null;
+        };
+        BomUsageInput: {
+            /**
+             * Format: double
+             * @description Lượng lô tối thiểu
+             */
+            minLotQty?: number | null;
+            /**
+             * Format: double
+             * @description Lượng lô tối đa
+             */
+            maxLotQty?: number | null;
+            /**
+             * Format: int32
+             * @description Mức ưu tiên
+             */
+            priority?: number;
+            /** Format: uuid */
+            whenShortProductId?: string | null;
+            /** Format: uuid */
+            whenShortVariantId?: string | null;
+        };
+        RecipePhase: {
+            /**
+             * Format: int32
+             * @description Số thứ tự
+             */
+            no?: number;
+            /** @description Tên */
+            name?: string | null;
+            /**
+             * Format: int32
+             * @description Số công đoạn
+             */
+            operationNo?: number | null;
+            /** @description Điều kiện */
+            condition?: string | null;
+            /** @description Các bước */
+            steps?: components["schemas"]["RecipeStep"][] | null;
+        };
+        RecipeStep: {
+            /** @description Nội dung */
+            text?: string | null;
+            /** @description Id các thành phần */
+            componentIds?: string[] | null;
+            /** @description Các thông số */
+            parameters?: components["schemas"]["RecipeParameter"][] | null;
+            /**
+             * Format: int32
+             * @description Lặp lại sau số phút
+             */
+            repeatMinutes?: number | null;
+            /** @description Tổ trưởng phải ký */
+            leaderSigns?: boolean;
+        };
+        RecipeParameter: {
+            /** @description Tên */
+            name?: string | null;
+            /** @description Đơn vị tính */
+            unit?: string | null;
+            /**
+             * Format: double
+             * @description Nhỏ nhất
+             */
+            min?: number | null;
+            /**
+             * Format: double
+             * @description Lớn nhất
+             */
+            max?: number | null;
+        };
+        BomByproductDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /**
+             * Format: uuid
+             * @description Id sản phẩm
+             */
+            productId?: string;
+            /**
+             * Format: double
+             * @description Số lượng
+             */
+            qty?: number;
+            /** @description Đơn vị tính */
+            uom?: string | null;
+            /**
+             * Format: double
+             * @description Tỷ lệ chi phí, %
+             */
+            costSharePct?: number;
+            /** Format: double */
+            unitBasis?: number | null;
+        };
+        BomLineDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /**
+             * Format: int32
+             * @description Số thứ tự dòng
+             */
+            lineNo?: number;
+            /**
+             * Format: uuid
+             * @description Id sản phẩm thành phần
+             */
+            componentProductId?: string;
+            /**
+             * Format: uuid
+             * @description Id biến thể thành phần
+             */
+            componentVariantId?: string | null;
+            /**
+             * Format: double
+             * @description Số lượng
+             */
+            qty?: number;
+            /** @description Mã đơn vị tính */
+            uomCode?: string | null;
+            /**
+             * Format: double
+             * @description Một đơn vị này bằng bao nhiêu đơn vị cơ bản
+             */
+            conversionToBase?: number;
+            /**
+             * Format: double
+             * @description Tỷ lệ hao hụt, %
+             */
+            scrapPct?: number;
+            /** @description Là bán thành phẩm */
+            isSemiFinished?: boolean;
+            /**
+             * Format: uuid
+             * @description Id định mức con
+             */
+            childBomId?: string | null;
+            /**
+             * @description Cách bung định mức con: `PHANTOM` gộp vào lệnh, `CHILD_ORDER` tạo lệnh con
+             * @enum {string}
+             */
+            explodeMode?: "PHANTOM" | "CHILD_ORDER";
+            /**
+             * Format: uuid
+             * @description Id kho xuất
+             */
+            issueWarehouseId?: string | null;
+            /**
+             * Format: int32
+             * @description Số công đoạn
+             */
+            operationNo?: number | null;
+            /** @description Nhóm thay thế */
+            substituteGroup?: string | null;
+            /**
+             * Format: int32
+             * @description Giai đoạn
+             */
+            phase?: number | null;
+            /**
+             * @description Cách tính định mức: `FIXED` cố định, `PERCENT` theo tỷ lệ, `FILL` bù cho đủ
+             * @enum {string}
+             */
+            basis?: "FIXED" | "PERCENT" | "FILL";
+            /**
+             * Format: double
+             * @description Tỷ lệ, %
+             */
+            percent?: number | null;
+            adjustBy?: string | null;
+            /**
+             * Format: double
+             * @description Giá trị chuẩn
+             */
+            standardValue?: number | null;
+            /** Format: double */
+            volumeFactor?: number | null;
+            /**
+             * @description Loại
+             * @enum {string}
+             */
+            kind?: "STOCK" | "NON_STOCK" | "PURCHASE_TO_ORDER";
+        };
+        BomSummaryDtoPagedResult: {
+            /** @description Danh sách các dòng */
+            items?: components["schemas"]["BomSummaryDto"][] | null;
+            /**
+             * Format: int32
+             * @description Tổng số bản ghi khớp bộ lọc
+             */
+            totalCount?: number;
+            /**
+             * Format: int32
+             * @description Trang cần lấy, bắt đầu từ 1
+             */
+            page?: number;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            pageSize?: number;
+            /**
+             * Format: int32
+             * @description Tổng số trang
+             */
+            readonly totalPages?: number;
+            /** @description Còn trang sau */
+            readonly hasNextPage?: boolean;
+            /** @description Có trang trước */
+            readonly hasPreviousPage?: boolean;
+        };
+        BomSummaryDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Mã */
+            code?: string | null;
+            /** @description Tên */
+            name?: string | null;
+            /**
+             * Format: uuid
+             * @description Id sản phẩm
+             */
+            productId?: string;
+            /**
+             * Format: uuid
+             * @description Id biến thể sản phẩm
+             */
+            variantId?: string | null;
+            /**
+             * Format: int32
+             * @description Phiên bản
+             */
+            version?: number;
+            /**
+             * @description Trạng thái
+             * @enum {string}
+             */
+            status?: "DRAFT" | "ACTIVE" | "ARCHIVED" | "CONFIGURED";
+            /**
+             * @description Loại
+             * @enum {string}
+             */
+            type?: "MANUFACTURE" | "KIT" | "SUBCONTRACT";
+            /**
+             * Format: date
+             * @description Hiệu lực từ
+             */
+            effectiveFrom?: string;
+            /**
+             * Format: date
+             * @description Hiệu lực đến
+             */
+            effectiveTo?: string | null;
+            /**
+             * Format: double
+             * @description Số lượng gốc của định mức
+             */
+            baseQty?: number;
+            /** @description Đơn vị tính */
+            uom?: string | null;
+            /**
+             * Format: int32
+             * @description Số dòng
+             */
+            lineCount?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm cập nhật gần nhất
+             */
+            updatedAt?: string;
+            /** @description Là công thức mẻ */
+            isRecipe?: boolean;
+            /** @description Phương án */
+            alternative?: string | null;
+            /** @description Điều kiện dùng định mức */
+            usage?: components["schemas"]["BomUsageInput"];
+        };
         PagedSubscriptionsResult: {
             /** @description Danh sách các dòng */
             items?: components["schemas"]["PaymentSubscriptionDto"][] | null;
@@ -32526,6 +35700,26 @@ export interface components {
              */
             createdAt?: string;
         };
+        StockReasonDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string | null;
+            /** @description Mã */
+            code?: string | null;
+            /** @description Tên */
+            name?: string | null;
+            /** @description Chiều */
+            direction?: string | null;
+            applicableDocTypes?: string[] | null;
+            requiresApproval?: boolean;
+            accountingLabel?: string | null;
+            /** @description Có sẵn của hệ thống */
+            isSystem?: boolean;
+            /** @description Đang dùng */
+            isActive?: boolean;
+        };
         VoucherValidationDto: {
             /** @description Lượt hợp lệ */
             isValid?: boolean;
@@ -32825,6 +36019,173 @@ export interface components {
              * @description Ngày mua gần nhất
              */
             lastPurchaseDate?: string | null;
+        };
+        ShippingConfigDto: {
+            defaultCarrierCode?: string | null;
+            autoAssignEnabled?: boolean;
+            /** Format: double */
+            codFeePercent?: number;
+            labelFormat?: string | null;
+            notifyPickup?: boolean;
+            notifyDelivered?: boolean;
+            notifyFailed?: boolean;
+            /** Format: int32 */
+            returnPolicyDays?: number;
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string | null;
+            inheritCommon?: boolean;
+            carrierSort?: string | null;
+            /** Format: double */
+            codMaxAmount?: number | null;
+            codReconcileCycle?: string | null;
+            labelAutoPrint?: boolean;
+            labelMerge?: boolean;
+            notifyChannel?: string | null;
+            notifyStaffPickup?: boolean;
+            notifyStaffDelivered?: boolean;
+            notifyStaffFailed?: boolean;
+            hasBranchRow?: boolean;
+            partnerMode?: string | null;
+            autoCreateShipment?: boolean;
+            cancelOrderOnCarrierCancel?: boolean;
+        };
+        CarrierCapabilityDto: {
+            /** @description Mã đơn vị vận chuyển */
+            carrierCode?: string | null;
+            /** @description Những việc bạn được làm */
+            capabilities?: string[] | null;
+            /** Format: int32 */
+            activePollMinutes?: number;
+            /** Format: int32 */
+            pendingPollMinutes?: number | null;
+            /** Format: int32 */
+            activePollSeconds?: number;
+            /** Format: int32 */
+            pendingPollSeconds?: number | null;
+            /** Format: int32 */
+            pollSeconds?: number;
+            requiresCoordinates?: boolean;
+            quoteBeforeCreate?: boolean;
+            driverLocation?: boolean;
+            supportsEstimateUpdate?: boolean;
+            supportsInstant?: boolean;
+            supportsReturnInfo?: boolean;
+            supportsRedispatch?: boolean;
+            supportsVouchers?: boolean;
+            supportsAddressDirectory?: boolean;
+            supportsCancelWithReason?: boolean;
+            /** Format: int32 */
+            maxCallsPerMinutePerAccount?: number;
+            cancelReasons?: string[] | null;
+            /** Format: int32 */
+            defaultSearchTimeoutMinutes?: number;
+            /** Format: int32 */
+            searchTimeoutMinMinutes?: number;
+            /** Format: int32 */
+            searchTimeoutMaxMinutes?: number;
+            supportsShopDirectory?: boolean;
+            webhookHeaderName?: string | null;
+            editableStatuses?: string[] | null;
+            supportsDropoffPoints?: boolean;
+            supportsHoldResolution?: boolean;
+            supportsPickAddressDirectory?: boolean;
+            supportsConfirmReady?: boolean;
+        };
+        PricingPolicyDto: {
+            pricingResolveEnabled?: boolean;
+            /** Format: double */
+            maxManualDiscountPercent?: number;
+        };
+        MembershipSettingsDto: {
+            applyGroupDiscount?: boolean;
+            groupReviewBasis?: string | null;
+            /** Format: int32 */
+            groupReviewMonths?: number;
+            /** Format: int32 */
+            groupDowngradeNoticeDays?: number;
+            pointsEarnBasis?: string | null;
+            /** Format: double */
+            pointsMaxRedeemPercent?: number | null;
+            restoreCodesOnFullReturn?: boolean;
+        };
+        LoyaltySettingsDto: {
+            loyaltyEnabled?: boolean;
+            /** Format: double */
+            pointsEarnRate?: number;
+            /** Format: double */
+            pointsRedeemRate?: number;
+            /** Format: int32 */
+            minPointsToRedeem?: number;
+            /** Format: int32 */
+            pointsExpireAfterDays?: number | null;
+            pointsRoundingMode?: string | null;
+            /** Format: int32 */
+            pointsAdjustApprovalThreshold?: number | null;
+        };
+        ReturnPolicyDto: {
+            /** Format: int32 */
+            quantityDays?: number;
+            /** Format: int32 */
+            variantDays?: number;
+            /** Format: int32 */
+            serialDays?: number;
+            /** Format: int32 */
+            lotDays?: number;
+            /** Format: int32 */
+            serviceDays?: number;
+            /** Format: int32 */
+            kitDays?: number;
+            qcSerial?: boolean;
+            qcLot?: boolean;
+            qcVariant?: boolean;
+            qcQuantity?: boolean;
+            qcKit?: boolean;
+            receivingMode?: string | null;
+            /**
+             * Format: uuid
+             * @description Id chi nhánh nhận hàng trả
+             */
+            receivingBranchId?: string | null;
+            /** Format: uuid */
+            defectBranchId?: string | null;
+        };
+        SettingsDisplaySettingsDto: {
+            /** @description Mã tiền tệ */
+            currencyCode?: string | null;
+            /** @description Định dạng số */
+            numberFormat?: string | null;
+            /** @description Cách làm tròn */
+            roundingMode?: string | null;
+            /**
+             * Format: int32
+             * @description Số chữ số lẻ khi làm tròn
+             */
+            roundingDecimalPlaces?: number;
+            /**
+             * Format: int32
+             * @description Số chữ số lẻ của số lượng
+             */
+            quantityDecimalPlaces?: number;
+        };
+        BranchListDto: {
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string;
+            /** @description Tên chi nhánh */
+            branchName?: string | null;
+            /** @description Mã chi nhánh */
+            branchCode?: string | null;
+            /** @description Đang dùng */
+            isActive?: boolean;
+            costMethod?: string | null;
+            allowNegativeStock?: boolean;
+            isDefectWarehouse?: boolean;
+            enforceNonNegativeStock?: boolean;
         };
         ReportExportStatusDto: {
             /**
@@ -36827,14 +40188,6 @@ export interface components {
             /** @description Mã tỉnh, thành */
             provinceCode?: string | null;
         };
-        ProvinceDto: {
-            /** @description Mã */
-            code?: string | null;
-            /** @description Tên */
-            name?: string | null;
-            /** @description Tên tiếng Anh */
-            nameEn?: string | null;
-        };
         OpenApiBranchDto: {
             /**
              * Format: uuid
@@ -37373,6 +40726,14 @@ export interface components {
             source?: string | null;
             /** @description Mã nhân viên phụ trách, ví dụ NV0001 (không phải id) */
             assignedTo?: string | null;
+        };
+        ProvinceDto: {
+            /** @description Mã */
+            code?: string | null;
+            /** @description Tên */
+            name?: string | null;
+            /** @description Tên tiếng Anh */
+            nameEn?: string | null;
         };
         PagedResultOfLotTrackingDto: {
             /** @description Các dòng hàng */
@@ -38232,6 +41593,99 @@ export interface components {
             /** @description Tên trên hoá đơn */
             invoiceName?: string | null;
         };
+        PagedResultOfDeletedCustomerDto: {
+            /** @description Các dòng hàng */
+            items?: components["schemas"]["DeletedCustomerDto"][] | null;
+            /**
+             * Format: int32
+             * @description Tổng số bản ghi khớp bộ lọc
+             */
+            totalCount?: number;
+            /**
+             * Format: int32
+             * @description Trang cần lấy, bắt đầu từ 1
+             */
+            page?: number;
+            /**
+             * Format: int32
+             * @description Số bản ghi mỗi trang
+             */
+            pageSize?: number;
+            /**
+             * Format: int32
+             * @description Tổng số trang
+             */
+            readonly totalPages?: number;
+            /** @description Còn trang sau */
+            readonly hasNextPage?: boolean;
+            /** @description Có trang trước */
+            readonly hasPreviousPage?: boolean;
+        };
+        DeletedCustomerDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Mã khách hàng */
+            customerCode?: string | null;
+            /**
+             * Format: uuid
+             * @description Id khách hàng trong CRM
+             */
+            crmContactId?: string;
+            /** @description Họ và tên */
+            fullName?: string | null;
+            /** @description Số điện thoại */
+            phone?: string | null;
+            /** @description Địa chỉ email */
+            email?: string | null;
+            /** @description Loại khách */
+            customerType?: string | null;
+            /** @description Tên nhóm khách */
+            customerGroupName?: string | null;
+            /** @description Trạng thái */
+            status?: string | null;
+            /**
+             * Format: double
+             * @description Tổng nợ, VND
+             */
+            totalDebt?: number;
+            /**
+             * Format: double
+             * @description Hạn mức nợ, VND
+             */
+            debtLimit?: number;
+            /**
+             * Format: int32
+             * @description Tổng số đơn
+             */
+            totalOrders?: number;
+            /**
+             * Format: double
+             * @description Tổng doanh thu, VND
+             */
+            totalRevenue?: number;
+            /**
+             * Format: date-time
+             * @description Đơn gần nhất lúc
+             */
+            lastOrderAt?: string | null;
+            /**
+             * Format: date-time
+             * @description Thời điểm tạo
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm xoá
+             */
+            deletedAt?: string | null;
+            /** @description Khoá tệp ảnh đại diện đã tải lên */
+            avatarKey?: string | null;
+            /** @description Đường dẫn ảnh đại diện */
+            avatarUrl?: string | null;
+        };
         CustomerListResult: {
             /** @description Các dòng hàng */
             items?: components["schemas"]["CustomerListDto"][] | null;
@@ -38428,3212 +41882,6 @@ export interface components {
             /** @description Tên trên hoá đơn */
             invoiceName?: string | null;
         };
-        WorkCenterDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Mã */
-            code?: string | null;
-            /** @description Tên */
-            name?: string | null;
-            /**
-             * Format: uuid
-             * @description Id chi nhánh
-             */
-            branchId?: string;
-            /**
-             * Format: uuid
-             * @description Id kho nguyên liệu
-             */
-            rmWarehouseId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id kho dở dang
-             */
-            wipWarehouseId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id kho thành phẩm
-             */
-            fgWarehouseId?: string | null;
-            /**
-             * Format: double
-             * @description Công suất bình thường
-             */
-            normalCapacity?: number | null;
-            /** @description Đơn vị công suất */
-            capacityUom?: string | null;
-            /** @description Đang dùng */
-            isActive?: boolean;
-        };
-        MrpSettingsDto: {
-            /**
-             * Format: uuid
-             * @description Id tổ sản xuất
-             */
-            workcenterId?: string | null;
-            /**
-             * @description Khi dùng quá định mức: `BLOCK` chặn, `WARN_APPROVE` cảnh báo và chờ duyệt, `ALLOW` cho phép
-             * @enum {string}
-             */
-            consumptionPolicy?: "BLOCK" | "WARN_APPROVE" | "ALLOW";
-            /**
-             * Format: double
-             * @description Mức cho xuất vượt, %
-             */
-            overissueTolerancePct?: number;
-            /** @description Dùng kho sản phẩm dở dang */
-            useWipWarehouse?: boolean;
-            /**
-             * @description Tự tạo lệnh cho phần còn thiếu: `ASK` hỏi, `ALWAYS` luôn tạo, `NEVER` không tạo
-             * @enum {string}
-             */
-            autoBackorder?: "ASK" | "ALWAYS" | "NEVER";
-            /** @description Cách đánh số */
-            numbering?: string | null;
-            /** @description Phải xuất vật tư theo lệnh */
-            requireIssueByOrder?: boolean;
-            /** @description Đã chỉnh khác mặc định */
-            isCustomized?: boolean;
-            /**
-             * Format: double
-             * @description Mức tự duyệt yêu cầu mua, VND
-             */
-            prAutoApproveLimit?: number | null;
-            /** @description Giữ vật tư khi phát lệnh */
-            reserveOnRelease?: boolean;
-            /**
-             * @description Khi phát lệnh mà thiếu vật tư
-             * @enum {string}
-             */
-            releaseShortagePolicy?: "ALLOW" | "WARN" | "BLOCK" | "APPROVE";
-            /** @description Tự tạo lệnh con */
-            autoChildOrders?: boolean;
-            /**
-             * @description Cách chọn lô: `FEFO` hết hạn trước, `FIFO` nhập trước
-             * @enum {string}
-             */
-            lotPickRule?: "FEFO" | "FIFO";
-            /**
-             * Format: int32
-             * @description Hạn dùng tối thiểu còn lại, ngày
-             */
-            minShelfLifeDays?: number;
-            /** @description Đổi lô phải ghi lý do */
-            lotReasonRequired?: boolean;
-            /**
-             * @description Mức dùng: `SINGLE` một bước, `OPERATIONS` theo công đoạn, `FULL` đầy đủ
-             * @enum {string}
-             */
-            usageLevel?: "SINGLE" | "OPERATIONS" | "FULL";
-            /**
-             * Format: uuid
-             * @description Id người duyệt
-             */
-            approverId?: string | null;
-            /** Format: int32 */
-            deferToleranceDays?: number;
-            /** Format: int32 */
-            excessStockDays?: number;
-            /**
-             * Format: double
-             * @description Tỷ lệ chi phí chung, %
-             */
-            costOverheadPct?: number;
-            /** @description Dùng công thức mẻ */
-            useRecipes?: boolean;
-            /**
-             * @description Khi thiếu dụng cụ: `WARN` cảnh báo, `BLOCK` chặn
-             * @enum {string}
-             */
-            toolReleasePolicy?: "WARN" | "BLOCK";
-            /** @description Thay đổi phải được duyệt */
-            requireChangeApproval?: boolean;
-            /** @description Dùng dự án */
-            useProjects?: boolean;
-        };
-        LaborLogDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /**
-             * Format: uuid
-             * @description Id lệnh sản xuất
-             */
-            orderId?: string;
-            /**
-             * Format: uuid
-             * @description Id nhân viên
-             */
-            employeeId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id tổ sản xuất
-             */
-            workcenterId?: string | null;
-            /**
-             * Format: date
-             * @description Ngày làm
-             */
-            workDate?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm bắt đầu
-             */
-            startAt?: string | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm kết thúc
-             */
-            endAt?: string | null;
-            /**
-             * Format: double
-             * @description Số phút
-             */
-            minutes?: number;
-            /**
-             * Format: double
-             * @description Số phút máy chạy
-             */
-            machineMinutes?: number;
-            /**
-             * Format: double
-             * @description Số lượng
-             */
-            quantity?: number | null;
-            /** @description Ghi chú */
-            note?: string | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm tạo
-             */
-            createdAt?: string;
-            /**
-             * Format: uuid
-             * @description Id công đoạn
-             */
-            operationId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id phiếu báo sản lượng
-             */
-            outputReportId?: string | null;
-        };
-        ProductionOrderDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Mã */
-            code?: string | null;
-            /**
-             * Format: uuid
-             * @description Id sản phẩm
-             */
-            productId?: string;
-            /**
-             * Format: uuid
-             * @description Id biến thể sản phẩm
-             */
-            variantId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id định mức
-             */
-            bomId?: string;
-            /**
-             * Format: int32
-             * @description Phiên bản định mức
-             */
-            bomVersion?: number;
-            /**
-             * Format: double
-             * @description Số lượng kế hoạch
-             */
-            plannedQty?: number;
-            /** @description Đơn vị tính */
-            uom?: string | null;
-            /**
-             * Format: uuid
-             * @description Id chi nhánh
-             */
-            branchId?: string;
-            /**
-             * Format: uuid
-             * @description Id tổ sản xuất
-             */
-            workcenterId?: string | null;
-            /** Format: uuid */
-            rmWh?: string | null;
-            /** Format: uuid */
-            wipWh?: string | null;
-            /** Format: uuid */
-            fgWh?: string | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm bắt đầu
-             */
-            startAt?: string | null;
-            /**
-             * Format: date-time
-             * @description Hạn hoàn thành
-             */
-            dueAt?: string | null;
-            /**
-             * @description Mức ưu tiên
-             * @enum {string}
-             */
-            priority?: "HIGH" | "MEDIUM" | "LOW";
-            /**
-             * @description Nguồn
-             * @enum {string}
-             */
-            source?: "MANUAL" | "SALES_ORDER" | "PLAN" | "MRP" | "KANBAN" | "LINE" | "PROJECT";
-            /** @description Mã tham chiếu của nguồn */
-            sourceRef?: string | null;
-            /**
-             * Format: uuid
-             * @description Id lệnh cha
-             */
-            parentOrderId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id lệnh gốc của phần thiếu
-             */
-            backorderOfId?: string | null;
-            /**
-             * @description Trạng thái
-             * @enum {string}
-             */
-            status?: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "TO_CLOSE" | "CLOSED" | "CANCELLED";
-            /**
-             * @description Tình trạng vật tư: `READY` đủ, `EXPECTED` sắp về, `LATE` về trễ, `SHORT` thiếu, `UNCHECKED` chưa kiểm
-             * @enum {string}
-             */
-            materialState?: "READY" | "EXPECTED" | "LATE" | "SHORT" | "UNCHECKED";
-            /**
-             * Format: double
-             * @description Số đã làm
-             */
-            producedQty?: number;
-            /**
-             * Format: double
-             * @description Số hỏng
-             */
-            scrapQty?: number;
-            /**
-             * Format: double
-             * @description Số dở dang cuối kỳ
-             */
-            wipQtyAtPeriodEnd?: number | null;
-            /**
-             * Format: double
-             * @description Mức hoàn thành phần dở dang, %
-             */
-            wipPct?: number | null;
-            /**
-             * Format: date-time
-             * @description Phát lệnh lúc
-             */
-            releasedAt?: string | null;
-            /**
-             * Format: uuid
-             * @description Id người phát lệnh
-             */
-            releasedBy?: string | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm đóng
-             */
-            closedAt?: string | null;
-            /**
-             * Format: uuid
-             * @description Id người đóng
-             */
-            closedBy?: string | null;
-            /** @description Lý do đóng */
-            closeReason?: string | null;
-            /** @description Ghi chú */
-            note?: string | null;
-            /** @description Các vật tư */
-            materials?: components["schemas"]["ProductionOrderMaterialDto"][] | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm tạo
-             */
-            createdAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm cập nhật gần nhất
-             */
-            updatedAt?: string;
-            /**
-             * Format: double
-             * @description Số đạt đã báo
-             */
-            reportedGoodQty?: number;
-            /**
-             * Format: double
-             * @description Số hạ loại
-             */
-            downgradeQty?: number;
-            /**
-             * Format: date
-             * @description Ngày dự kiến đủ vật tư
-             */
-            materialExpectedDate?: string | null;
-            /**
-             * Format: date-time
-             * @description Kiểm vật tư lúc
-             */
-            materialCheckedAt?: string | null;
-            /** @description Có giữ vật tư */
-            reserveMaterials?: boolean;
-            /** @description Đang chờ giữ vật tư */
-            reservationPending?: boolean;
-            /** @description Lỗi giữ vật tư */
-            reservationError?: string | null;
-            /** @description Các cảnh báo */
-            warnings?: string[] | null;
-            /** @description Các vật tư thiếu */
-            shortages?: components["schemas"]["MaterialShortage"][] | null;
-            /**
-             * @description Loại
-             * @enum {string}
-             */
-            kind?: "NORMAL" | "REWORK" | "DISASSEMBLY" | "TRIAL" | "REPAIR";
-            /**
-             * @description Sinh ra từ: `SPLIT` tách lệnh, `REWORK` làm lại
-             * @enum {string|null}
-             */
-            originLink?: "SPLIT" | "REWORK" | null;
-            /**
-             * Format: uuid
-             * @description Id lệnh gốc
-             */
-            originOrderId?: string | null;
-            /** Format: int32 */
-            originOperationNo?: number | null;
-            /** @description Lý do tách hoặc làm lại */
-            originReason?: string | null;
-            /**
-             * Format: uuid
-             * @description Id lệnh đã gộp vào
-             */
-            mergedIntoId?: string | null;
-            /**
-             * Format: double
-             * @description Số chuyển đi làm lại
-             */
-            reworkOutQty?: number;
-            /**
-             * Format: double
-             * @description Hao hụt theo kế hoạch, %
-             */
-            planScrapPct?: number;
-            /**
-             * Format: double
-             * @description Số đạt dự kiến
-             */
-            expectedGoodQty?: number | null;
-            /**
-             * Format: uuid
-             * @description Id bên nhận gia công
-             */
-            subcontractorId?: string | null;
-            /**
-             * Format: double
-             * @description Đơn giá gia công, VND
-             */
-            serviceUnitPrice?: number | null;
-            /**
-             * Format: double
-             * @description Hao hụt cho phép, %
-             */
-            allowedLossPct?: number;
-            /** @description Phương án định mức */
-            bomAlternative?: string | null;
-            /**
-             * Format: uuid
-             * @description Id cấu hình sản phẩm
-             */
-            configurationId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id dự án
-             */
-            projectId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id hạng mục dự án
-             */
-            projectItemId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id nhãn trạng thái
-             */
-            statusTagId?: string | null;
-            /** @description Tên nhãn trạng thái */
-            statusTagName?: string | null;
-            blocked?: ("NONE" | "RELEASE" | "ISSUE" | "CONFIRM" | "RECEIVE" | "CLOSE")[] | null;
-            /** @description Đã khoá */
-            isLocked?: boolean;
-            /** @description Lý do khoá */
-            lockReason?: string | null;
-            /**
-             * Format: date-time
-             * @description Khoá lúc
-             */
-            lockedAt?: string | null;
-            /**
-             * Format: uuid
-             * @description Id người khoá
-             */
-            lockedBy?: string | null;
-            /**
-             * Format: uuid
-             * @description Id phiên bản sản xuất
-             */
-            productionVersionId?: string | null;
-            /** @description Mã phiên bản sản xuất */
-            productionVersionCode?: string | null;
-            /**
-             * Format: double
-             * @description Số còn thiếu
-             */
-            backorderLeftQty?: number | null;
-            /** @description Tên cấu hình sản phẩm */
-            configurationLabel?: string | null;
-        };
-        MaterialShortage: {
-            /**
-             * Format: uuid
-             * @description Id thành phần
-             */
-            componentId?: string;
-            /**
-             * Format: uuid
-             * @description Id biến thể sản phẩm
-             */
-            variantId?: string | null;
-            /**
-             * Format: double
-             * @description Số lượng
-             */
-            qty?: number;
-        };
-        ProductionOrderMaterialDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /**
-             * Format: uuid
-             * @description Id thành phần
-             */
-            componentId?: string;
-            /**
-             * Format: uuid
-             * @description Id biến thể thành phần
-             */
-            componentVariantId?: string | null;
-            /**
-             * Format: double
-             * @description Số theo định mức
-             */
-            bomQty?: number;
-            /**
-             * Format: double
-             * @description Số cần
-             */
-            requiredQty?: number;
-            /**
-             * Format: double
-             * @description Số đã xuất
-             */
-            issuedQty?: number;
-            /**
-             * Format: double
-             * @description Số đã trả lại
-             */
-            returnedQty?: number;
-            /**
-             * Format: double
-             * @description Số đã dùng
-             */
-            consumedQty?: number;
-            /**
-             * Format: double
-             * @description Số đã giữ
-             */
-            reservedQty?: number;
-            /**
-             * Format: double
-             * @description Số chênh lệch
-             */
-            varianceQty?: number;
-            /**
-             * Format: uuid
-             * @description Id kho
-             */
-            warehouseId?: string | null;
-            /** @enum {string|null} */
-            policyOverride?: "BLOCK" | "WARN_APPROVE" | "ALLOW" | null;
-            /**
-             * @description Cách xuất vật tư
-             * @enum {string}
-             */
-            issueMethod?: "AUTO" | "MANUAL" | "STAGE_BACKFLUSH" | "BACKFLUSH";
-            /**
-             * Format: double
-             * @description Số đã đưa ra xưởng
-             */
-            stagedQty?: number;
-            /**
-             * Format: int32
-             * @description Số công đoạn
-             */
-            operationNo?: number | null;
-            /**
-             * Format: int32
-             * @description Giai đoạn
-             */
-            phase?: number | null;
-            /** @description Công thức */
-            recipe?: components["schemas"]["MaterialRecipe"];
-            /**
-             * @description Loại
-             * @enum {string}
-             */
-            kind?: "STOCK" | "NON_STOCK" | "PURCHASE_TO_ORDER";
-        };
-        MaterialRecipe: {
-            /**
-             * @description Cách tính định mức: `FIXED` cố định, `PERCENT` theo tỷ lệ, `FILL` bù cho đủ
-             * @enum {string}
-             */
-            basis?: "FIXED" | "PERCENT" | "FILL";
-            adjustBy?: string | null;
-            /**
-             * Format: double
-             * @description Giá trị chuẩn
-             */
-            standardValue?: number | null;
-            /** Format: double */
-            volumeFactor?: number;
-            /**
-             * Format: double
-             * @description Lượng chuẩn
-             */
-            standardQty?: number;
-            /**
-             * Format: double
-             * @description Lượng định mức chuẩn
-             */
-            standardBomQty?: number;
-            /**
-             * Format: double
-             * @description Giá trị thật, VND
-             */
-            actualValue?: number | null;
-            /** @description Các lô */
-            lots?: components["schemas"]["RecipeLot"][] | null;
-        };
-        RecipeLot: {
-            /** @description Số lô */
-            lotNo?: string | null;
-            /**
-             * Format: double
-             * @description Giá trị
-             */
-            value?: number | null;
-            /**
-             * Format: double
-             * @description Số lượng
-             */
-            qty?: number;
-        };
-        ProductionOrderSummaryDtoPagedResult: {
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["ProductionOrderSummaryDto"][] | null;
-            /**
-             * Format: int32
-             * @description Tổng số bản ghi khớp bộ lọc
-             */
-            totalCount?: number;
-            /**
-             * Format: int32
-             * @description Trang cần lấy, bắt đầu từ 1
-             */
-            page?: number;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            pageSize?: number;
-            /**
-             * Format: int32
-             * @description Tổng số trang
-             */
-            readonly totalPages?: number;
-            /** @description Còn trang sau */
-            readonly hasNextPage?: boolean;
-            /** @description Có trang trước */
-            readonly hasPreviousPage?: boolean;
-        };
-        ProductionOrderSummaryDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Mã */
-            code?: string | null;
-            /**
-             * Format: uuid
-             * @description Id sản phẩm
-             */
-            productId?: string;
-            /**
-             * Format: uuid
-             * @description Id biến thể sản phẩm
-             */
-            variantId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id định mức
-             */
-            bomId?: string;
-            /**
-             * Format: int32
-             * @description Phiên bản định mức
-             */
-            bomVersion?: number;
-            /**
-             * Format: double
-             * @description Số lượng kế hoạch
-             */
-            plannedQty?: number;
-            /** @description Đơn vị tính */
-            uom?: string | null;
-            /**
-             * Format: uuid
-             * @description Id chi nhánh
-             */
-            branchId?: string;
-            /**
-             * Format: uuid
-             * @description Id tổ sản xuất
-             */
-            workcenterId?: string | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm bắt đầu
-             */
-            startAt?: string | null;
-            /**
-             * Format: date-time
-             * @description Hạn hoàn thành
-             */
-            dueAt?: string | null;
-            /**
-             * @description Mức ưu tiên
-             * @enum {string}
-             */
-            priority?: "HIGH" | "MEDIUM" | "LOW";
-            /**
-             * @description Nguồn
-             * @enum {string}
-             */
-            source?: "MANUAL" | "SALES_ORDER" | "PLAN" | "MRP" | "KANBAN" | "LINE" | "PROJECT";
-            /**
-             * @description Trạng thái
-             * @enum {string}
-             */
-            status?: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "TO_CLOSE" | "CLOSED" | "CANCELLED";
-            /**
-             * @description Tình trạng vật tư: `READY` đủ, `EXPECTED` sắp về, `LATE` về trễ, `SHORT` thiếu, `UNCHECKED` chưa kiểm
-             * @enum {string}
-             */
-            materialState?: "READY" | "EXPECTED" | "LATE" | "SHORT" | "UNCHECKED";
-            /**
-             * Format: double
-             * @description Số đã làm
-             */
-            producedQty?: number;
-            /**
-             * Format: double
-             * @description Số hỏng
-             */
-            scrapQty?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm tạo
-             */
-            createdAt?: string;
-            /**
-             * Format: date
-             * @description Ngày dự kiến đủ vật tư
-             */
-            materialExpectedDate?: string | null;
-            /**
-             * Format: uuid
-             * @description Id lệnh gốc của phần thiếu
-             */
-            backorderOfId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id lệnh cha
-             */
-            parentOrderId?: string | null;
-            /**
-             * Format: double
-             * @description Thứ tự ưu tiên
-             */
-            sortRank?: number | null;
-            /** @description Các vật tư thiếu */
-            shortages?: components["schemas"]["MaterialShortage"][] | null;
-            /**
-             * @description Loại
-             * @enum {string}
-             */
-            kind?: "NORMAL" | "REWORK" | "DISASSEMBLY" | "TRIAL" | "REPAIR";
-            /**
-             * @description Sinh ra từ: `SPLIT` tách lệnh, `REWORK` làm lại
-             * @enum {string|null}
-             */
-            originLink?: "SPLIT" | "REWORK" | null;
-            /**
-             * Format: uuid
-             * @description Id lệnh gốc
-             */
-            originOrderId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id lệnh đã gộp vào
-             */
-            mergedIntoId?: string | null;
-            /** @description Phương án định mức */
-            bomAlternative?: string | null;
-            /**
-             * Format: uuid
-             * @description Id cấu hình sản phẩm
-             */
-            configurationId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id dự án
-             */
-            projectId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id hạng mục dự án
-             */
-            projectItemId?: string | null;
-            /**
-             * Format: uuid
-             * @description Id nhãn trạng thái
-             */
-            statusTagId?: string | null;
-            /** @description Tên nhãn trạng thái */
-            statusTagName?: string | null;
-            /** @description Đã khoá */
-            isLocked?: boolean;
-            /** @description Mã phiên bản sản xuất */
-            productionVersionCode?: string | null;
-            /** @description Tên cấu hình sản phẩm */
-            configurationLabel?: string | null;
-        };
-        BomDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Mã */
-            code?: string | null;
-            /** @description Tên */
-            name?: string | null;
-            /**
-             * Format: uuid
-             * @description Id sản phẩm
-             */
-            productId?: string;
-            /**
-             * Format: uuid
-             * @description Id biến thể sản phẩm
-             */
-            variantId?: string | null;
-            /**
-             * Format: int32
-             * @description Phiên bản
-             */
-            version?: number;
-            /**
-             * @description Trạng thái
-             * @enum {string}
-             */
-            status?: "DRAFT" | "ACTIVE" | "ARCHIVED" | "CONFIGURED";
-            /**
-             * @description Loại
-             * @enum {string}
-             */
-            type?: "MANUFACTURE" | "KIT" | "SUBCONTRACT";
-            /**
-             * Format: date
-             * @description Hiệu lực từ
-             */
-            effectiveFrom?: string;
-            /**
-             * Format: date
-             * @description Hiệu lực đến
-             */
-            effectiveTo?: string | null;
-            /**
-             * Format: double
-             * @description Số lượng gốc của định mức
-             */
-            baseQty?: number;
-            /** @description Đơn vị tính */
-            uom?: string | null;
-            /**
-             * Format: uuid
-             * @description Id quy trình công đoạn
-             */
-            routingId?: string | null;
-            /** @description Ghi chú */
-            note?: string | null;
-            /** @description Các dòng */
-            lines?: components["schemas"]["BomLineDto"][] | null;
-            /** @description Các sản phẩm phụ */
-            byproducts?: components["schemas"]["BomByproductDto"][] | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm tạo
-             */
-            createdAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm cập nhật gần nhất
-             */
-            updatedAt?: string;
-            /**
-             * @description Cách chia chi phí
-             * @enum {string}
-             */
-            costSplit?: "PERCENT" | "SALES_VALUE" | "WEIGHT" | "RECOVERY_VALUE";
-            /** Format: double */
-            costSplitBasis?: number | null;
-            /** @description Là công thức mẻ */
-            isRecipe?: boolean;
-            /**
-             * Format: double
-             * @description Lượng mẻ tối thiểu
-             */
-            minBatchQty?: number | null;
-            /**
-             * Format: double
-             * @description Lượng mẻ tối đa
-             */
-            maxBatchQty?: number | null;
-            /** @description Các giai đoạn */
-            phases?: components["schemas"]["RecipePhase"][] | null;
-            /** @description Phương án */
-            alternative?: string | null;
-            /** @description Điều kiện dùng định mức */
-            usage?: components["schemas"]["BomUsageInput"];
-            /** @description Ghi chú */
-            notes?: components["schemas"]["BomNote"][] | null;
-        };
-        BomNote: {
-            /** @description Nội dung */
-            text?: string | null;
-            /**
-             * Format: int32
-             * @description Đặt sau dòng số
-             */
-            afterLine?: number;
-            /**
-             * Format: int32
-             * @description Số công đoạn
-             */
-            operationNo?: number | null;
-        };
-        BomUsageInput: {
-            /**
-             * Format: double
-             * @description Lượng lô tối thiểu
-             */
-            minLotQty?: number | null;
-            /**
-             * Format: double
-             * @description Lượng lô tối đa
-             */
-            maxLotQty?: number | null;
-            /**
-             * Format: int32
-             * @description Mức ưu tiên
-             */
-            priority?: number;
-            /** Format: uuid */
-            whenShortProductId?: string | null;
-            /** Format: uuid */
-            whenShortVariantId?: string | null;
-        };
-        RecipePhase: {
-            /**
-             * Format: int32
-             * @description Số thứ tự
-             */
-            no?: number;
-            /** @description Tên */
-            name?: string | null;
-            /**
-             * Format: int32
-             * @description Số công đoạn
-             */
-            operationNo?: number | null;
-            /** @description Điều kiện */
-            condition?: string | null;
-            /** @description Các bước */
-            steps?: components["schemas"]["RecipeStep"][] | null;
-        };
-        RecipeStep: {
-            /** @description Nội dung */
-            text?: string | null;
-            /** @description Id các thành phần */
-            componentIds?: string[] | null;
-            /** @description Các thông số */
-            parameters?: components["schemas"]["RecipeParameter"][] | null;
-            /**
-             * Format: int32
-             * @description Lặp lại sau số phút
-             */
-            repeatMinutes?: number | null;
-            /** @description Tổ trưởng phải ký */
-            leaderSigns?: boolean;
-        };
-        RecipeParameter: {
-            /** @description Tên */
-            name?: string | null;
-            /** @description Đơn vị tính */
-            unit?: string | null;
-            /**
-             * Format: double
-             * @description Nhỏ nhất
-             */
-            min?: number | null;
-            /**
-             * Format: double
-             * @description Lớn nhất
-             */
-            max?: number | null;
-        };
-        BomByproductDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /**
-             * Format: uuid
-             * @description Id sản phẩm
-             */
-            productId?: string;
-            /**
-             * Format: double
-             * @description Số lượng
-             */
-            qty?: number;
-            /** @description Đơn vị tính */
-            uom?: string | null;
-            /**
-             * Format: double
-             * @description Tỷ lệ chi phí, %
-             */
-            costSharePct?: number;
-            /** Format: double */
-            unitBasis?: number | null;
-        };
-        BomLineDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /**
-             * Format: int32
-             * @description Số thứ tự dòng
-             */
-            lineNo?: number;
-            /**
-             * Format: uuid
-             * @description Id sản phẩm thành phần
-             */
-            componentProductId?: string;
-            /**
-             * Format: uuid
-             * @description Id biến thể thành phần
-             */
-            componentVariantId?: string | null;
-            /**
-             * Format: double
-             * @description Số lượng
-             */
-            qty?: number;
-            /** @description Mã đơn vị tính */
-            uomCode?: string | null;
-            /**
-             * Format: double
-             * @description Một đơn vị này bằng bao nhiêu đơn vị cơ bản
-             */
-            conversionToBase?: number;
-            /**
-             * Format: double
-             * @description Tỷ lệ hao hụt, %
-             */
-            scrapPct?: number;
-            /** @description Là bán thành phẩm */
-            isSemiFinished?: boolean;
-            /**
-             * Format: uuid
-             * @description Id định mức con
-             */
-            childBomId?: string | null;
-            /**
-             * @description Cách bung định mức con: `PHANTOM` gộp vào lệnh, `CHILD_ORDER` tạo lệnh con
-             * @enum {string}
-             */
-            explodeMode?: "PHANTOM" | "CHILD_ORDER";
-            /**
-             * Format: uuid
-             * @description Id kho xuất
-             */
-            issueWarehouseId?: string | null;
-            /**
-             * Format: int32
-             * @description Số công đoạn
-             */
-            operationNo?: number | null;
-            /** @description Nhóm thay thế */
-            substituteGroup?: string | null;
-            /**
-             * Format: int32
-             * @description Giai đoạn
-             */
-            phase?: number | null;
-            /**
-             * @description Cách tính định mức: `FIXED` cố định, `PERCENT` theo tỷ lệ, `FILL` bù cho đủ
-             * @enum {string}
-             */
-            basis?: "FIXED" | "PERCENT" | "FILL";
-            /**
-             * Format: double
-             * @description Tỷ lệ, %
-             */
-            percent?: number | null;
-            adjustBy?: string | null;
-            /**
-             * Format: double
-             * @description Giá trị chuẩn
-             */
-            standardValue?: number | null;
-            /** Format: double */
-            volumeFactor?: number | null;
-            /**
-             * @description Loại
-             * @enum {string}
-             */
-            kind?: "STOCK" | "NON_STOCK" | "PURCHASE_TO_ORDER";
-        };
-        BomSummaryDtoPagedResult: {
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["BomSummaryDto"][] | null;
-            /**
-             * Format: int32
-             * @description Tổng số bản ghi khớp bộ lọc
-             */
-            totalCount?: number;
-            /**
-             * Format: int32
-             * @description Trang cần lấy, bắt đầu từ 1
-             */
-            page?: number;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            pageSize?: number;
-            /**
-             * Format: int32
-             * @description Tổng số trang
-             */
-            readonly totalPages?: number;
-            /** @description Còn trang sau */
-            readonly hasNextPage?: boolean;
-            /** @description Có trang trước */
-            readonly hasPreviousPage?: boolean;
-        };
-        BomSummaryDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Mã */
-            code?: string | null;
-            /** @description Tên */
-            name?: string | null;
-            /**
-             * Format: uuid
-             * @description Id sản phẩm
-             */
-            productId?: string;
-            /**
-             * Format: uuid
-             * @description Id biến thể sản phẩm
-             */
-            variantId?: string | null;
-            /**
-             * Format: int32
-             * @description Phiên bản
-             */
-            version?: number;
-            /**
-             * @description Trạng thái
-             * @enum {string}
-             */
-            status?: "DRAFT" | "ACTIVE" | "ARCHIVED" | "CONFIGURED";
-            /**
-             * @description Loại
-             * @enum {string}
-             */
-            type?: "MANUFACTURE" | "KIT" | "SUBCONTRACT";
-            /**
-             * Format: date
-             * @description Hiệu lực từ
-             */
-            effectiveFrom?: string;
-            /**
-             * Format: date
-             * @description Hiệu lực đến
-             */
-            effectiveTo?: string | null;
-            /**
-             * Format: double
-             * @description Số lượng gốc của định mức
-             */
-            baseQty?: number;
-            /** @description Đơn vị tính */
-            uom?: string | null;
-            /**
-             * Format: int32
-             * @description Số dòng
-             */
-            lineCount?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm cập nhật gần nhất
-             */
-            updatedAt?: string;
-            /** @description Là công thức mẻ */
-            isRecipe?: boolean;
-            /** @description Phương án */
-            alternative?: string | null;
-            /** @description Điều kiện dùng định mức */
-            usage?: components["schemas"]["BomUsageInput"];
-        };
-        TtsVoicesResult: {
-            voices?: string[] | null;
-        };
-        AppointmentSettingsDto: {
-            customerOffsetsMinutes?: number[] | null;
-            /** Format: int32 */
-            staffReminderMinutes?: number;
-            /** Format: int32 */
-            defaultDurationMinutes?: number;
-            defaultMeetingProvider?: string | null;
-            zaloNativeReminder?: boolean;
-            sendConfirmation?: boolean;
-            respectQuietHours?: boolean;
-            confirmationTemplate?: string | null;
-            reminderTemplate?: string | null;
-            rescheduledTemplate?: string | null;
-            cancelledTemplate?: string | null;
-            builtIn?: components["schemas"]["AppointmentTemplateDefaultsDto"];
-            syncZaloAppReminders?: boolean;
-        };
-        AppointmentTemplateDefaultsDto: {
-            confirmation?: string | null;
-            reminder?: string | null;
-            rescheduled?: string | null;
-            /** @description Số đã huỷ */
-            cancelled?: string | null;
-        };
-        ChannelsReportDto: {
-            channels?: components["schemas"]["ChannelReportDto"][] | null;
-        };
-        ChannelReportDto: {
-            /** @description Loại kênh */
-            channelType?: string | null;
-            /** Format: int32 */
-            accountCount?: number;
-            accounts?: components["schemas"]["ChannelAccountReportDto"][] | null;
-            /**
-             * Format: int32
-             * @description Các hội thoại
-             */
-            conversations?: number;
-            /** Format: int32 */
-            messages?: number;
-            /** Format: double */
-            avgFirstResponseSeconds?: number | null;
-            /** Format: double */
-            resolvedPct?: number;
-            /**
-             * Format: int32
-             * @description Đã quá hạn phản hồi
-             */
-            slaBreached?: number | null;
-            /** Format: double */
-            revenueWon?: number;
-            sparkline?: number[] | null;
-        };
-        ChannelAccountReportDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Tên hiển thị */
-            displayName?: string | null;
-            /** @description Trạng thái */
-            status?: string | null;
-            /**
-             * Format: int32
-             * @description Các hội thoại
-             */
-            conversations?: number;
-            /** Format: int32 */
-            messages?: number;
-            /** Format: int32 */
-            returning?: number;
-            /** Format: int32 */
-            newPhones?: number;
-        };
-        AgentsKpisDto: {
-            /** Format: int32 */
-            onlineCount?: number;
-            /** Format: int32 */
-            totalAgents?: number;
-            /** Format: double */
-            avgOpenPerOnlineAgent?: number;
-            /** Format: double */
-            avgCsat?: number | null;
-            /** Format: int64 */
-            totalOnlineSeconds?: number;
-        };
-        BroadcastSettingsDto: {
-            hotline?: string | null;
-            quietHourStart?: string | null;
-            quietHourEnd?: string | null;
-            /** Format: int32 */
-            frequencyCapCount?: number;
-            /** Format: int32 */
-            frequencyCapDays?: number;
-            /** Format: int32 */
-            dailyCapPerAccount?: number;
-            /** Format: int32 */
-            autoPauseErrorPct?: number;
-        };
-        GeneralSettingsDto: {
-            autoAssign?: boolean;
-            /** Format: int32 */
-            maxChatsPerAgent?: number;
-            workingHoursStart?: string | null;
-            workingHoursEnd?: string | null;
-            /** Format: int32 */
-            historyRetentionDays?: number;
-            autoReassignEnabled?: boolean;
-            /** Format: int32 */
-            reassignIdleMinutes?: number;
-            /** Format: int32 */
-            reassignMaxAttempts?: number;
-            dormantReassignEnabled?: boolean;
-            /** Format: int32 */
-            dormantReassignHours?: number;
-            timezoneId?: string | null;
-            clearTagsOnReopen?: boolean;
-            autoAssignComments?: boolean;
-            adWelcomeEnabled?: boolean;
-            adWelcomeMessage?: string | null;
-            slaEnabled?: boolean;
-            /** Format: int32 */
-            slaWarningMinutes?: number;
-            /** @description Tự bổ sung thông tin khách */
-            autoEnrichContactEnabled?: boolean;
-            autoLeadCondition?: string | null;
-            businessHoursSlaEnabled?: boolean;
-            workingDays?: string | null;
-            resolutionSlaEnabled?: boolean;
-            /** Format: int32 */
-            resolutionSlaMinutes?: number;
-            autoTranslateOutboundEnabled?: boolean;
-            autoLeadChannelRules?: {
-                [key: string]: string;
-            } | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm cập nhật gần nhất
-             */
-            updatedAt?: string | null;
-            /** Format: uuid */
-            updatedBy?: string | null;
-        };
-        ChatVisibilitySettings: {
-            followCrmOwner?: boolean;
-            queueManagersOnly?: boolean;
-        };
-        ZaloPersonalSettingsDto: {
-            isEnabled?: boolean;
-            autoReplyWhenOffline?: boolean;
-            offlineReplyMessage?: string | null;
-            greetingEnabled?: boolean;
-            greetingMessage?: string | null;
-            greetingBySchedule?: boolean;
-            greetingMessageOnline?: string | null;
-            greetingMessageOffline?: string | null;
-            quickRepliesEnabled?: boolean;
-            quickReplies?: components["schemas"]["QuickReplyItemDto"][] | null;
-            greetingSkipWhenBot?: boolean;
-            friendRequestEnabled?: boolean;
-            friendAutoAccept?: boolean;
-            friendWelcomeMessage?: string | null;
-            greetingImages?: components["schemas"]["GreetingImageDto"][] | null;
-            greetingImagesOnline?: components["schemas"]["GreetingImageDto"][] | null;
-            greetingImagesOffline?: components["schemas"]["GreetingImageDto"][] | null;
-            friendWelcomeImages?: components["schemas"]["GreetingImageDto"][] | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm cập nhật gần nhất
-             */
-            updatedAt?: string | null;
-            /** Format: uuid */
-            updatedBy?: string | null;
-        };
-        QuickReplyItemDto: {
-            /** @description Nhãn hiển thị */
-            label: string | null;
-            botAnswer?: string | null;
-            escalate?: boolean;
-        };
-        GreetingImageDto: {
-            /** @description Khoá tệp đã tải lên */
-            storageKey?: string | null;
-            /** @description Đường dẫn */
-            url?: string | null;
-        };
-        SlaPolicyListDto: {
-            policies?: components["schemas"]["SlaPolicyDto"][] | null;
-            effective?: components["schemas"]["EffectiveSlaPreviewDto"][] | null;
-        };
-        SlaPolicyDto: {
-            /**
-             * @description Loại kênh
-             * @enum {string|null}
-             */
-            channelType?: "Facebook" | "ZaloOa" | "ZaloPersonal" | "Widget" | "Shopee" | "Lazada" | "TiktokShop" | "SupportWidget" | "WhatsApp" | "Instagram" | "TiktokPersonal" | "TiktokLive" | "TiktokBusiness" | "Threads" | "Telegram" | "TelegramPersonal" | "KakaoTalk" | "YouTube" | "Shopify" | "Tiki" | "GoogleShopping" | "Email" | null;
-            /**
-             * Format: uuid
-             * @description Id tài khoản kênh: trang Facebook, Zalo OA, gian hàng
-             */
-            channelAccountId?: string | null;
-            /**
-             * @description Loại
-             * @enum {string|null}
-             */
-            kind?: "Message" | "Comment" | null;
-            slaEnabled?: boolean | null;
-            /** Format: int32 */
-            firstResponseMinutes?: number | null;
-            resolutionSlaEnabled?: boolean | null;
-            /** Format: int32 */
-            resolutionMinutes?: number | null;
-            /** @description Ghi chú */
-            note?: string | null;
-        };
-        EffectiveSlaPreviewDto: {
-            /**
-             * @description Loại kênh
-             * @enum {string}
-             */
-            channelType?: "Facebook" | "ZaloOa" | "ZaloPersonal" | "Widget" | "Shopee" | "Lazada" | "TiktokShop" | "SupportWidget" | "WhatsApp" | "Instagram" | "TiktokPersonal" | "TiktokLive" | "TiktokBusiness" | "Threads" | "Telegram" | "TelegramPersonal" | "KakaoTalk" | "YouTube" | "Shopify" | "Tiki" | "GoogleShopping" | "Email";
-            /**
-             * @description Loại
-             * @enum {string}
-             */
-            kind?: "Message" | "Comment";
-            slaEnabled?: boolean;
-            /** Format: int32 */
-            firstResponseMinutes?: number;
-            resolutionSlaEnabled?: boolean;
-            /** Format: int32 */
-            resolutionMinutes?: number;
-        };
-        AutoResolveDto: {
-            /** Format: int32 */
-            hours?: number;
-            /** @description Là mặc định */
-            isDefault?: boolean;
-        };
-        TaggableConversationPageDto: {
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["TaggableConversationDto"][] | null;
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total?: number;
-            /**
-             * Format: int32
-             * @description Trang cần lấy, bắt đầu từ 1
-             */
-            page?: number;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            pageSize?: number;
-            /** @description Còn dữ liệu phía sau */
-            hasMore?: boolean;
-        };
-        TaggableConversationDto: {
-            /**
-             * Format: uuid
-             * @description Id hội thoại
-             */
-            conversationId?: string;
-            /**
-             * Format: uuid
-             * @description Id khách trên kênh
-             */
-            channelContactId?: string;
-            /** @description Tên khách */
-            contactName?: string | null;
-            /** @description Loại kênh */
-            channelType?: string | null;
-            /**
-             * Format: date-time
-             * @description Tin nhắn gần nhất lúc
-             */
-            lastMessageAt?: string | null;
-            /** @description Các nhãn */
-            tags?: components["schemas"]["TagBriefDto"][] | null;
-        };
-        TagBriefDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Tên */
-            name?: string | null;
-            /** @description Màu hiển thị */
-            color?: string | null;
-        };
-        LeadAssignmentSettingsDto: {
-            enabled?: boolean;
-            assignOnCreate?: boolean;
-            assignOnImport?: boolean;
-            accountMatch?: boolean;
-            presenceAware?: boolean;
-            slaReassign?: boolean;
-            notifyOnAssign?: boolean;
-            teamRoutingMode?: string | null;
-            /** Format: uuid */
-            defaultTeamId?: string | null;
-            /** Format: int32 */
-            defaultMaxLeadsPerUser?: number | null;
-            slaDefaultEnabled?: boolean;
-            /** Format: int32 */
-            slaDefaultRemindMinutes?: number | null;
-            /** Format: int32 */
-            slaDefaultWarnMinutes?: number | null;
-            /** Format: int32 */
-            slaDefaultRecallMinutes?: number | null;
-            slaDefaultEscalationUserIds?: string[] | null;
-            slaDefaultInteractionTypes?: string | null;
-            slaDefaultBusinessHoursOnly?: boolean;
-            slaDefaultWorkStart?: string | null;
-            slaDefaultWorkEnd?: string | null;
-            /** Format: int32 */
-            slaDefaultWorkDays?: number | null;
-            notifyOnNewLead?: boolean;
-            newLeadNotifyUserIds?: string[] | null;
-            /** Format: date-time */
-            slaDefaultEnabledAt?: string | null;
-            routingByDoor?: boolean;
-            chatViaDistribution?: boolean;
-            ownerFromReplyClaim?: boolean;
-            slaWarnManagers?: boolean;
-            slaQueueWhenExhausted?: boolean;
-            defaultChatOwnerMode?: string | null;
-            defaultTargetUserIds?: string[] | null;
-            defaultTargetUserWeights?: number[] | null;
-            /** Format: int32 */
-            holdMaxDays?: number | null;
-            /** Format: int32 */
-            holdRemindDays?: number | null;
-            slaKeepOwnerWhenNoOne?: boolean;
-            slaSkipRecalledOwners?: boolean;
-            manualCreateSelfAssign?: boolean;
-            slaBreakStart?: string | null;
-            slaBreakEnd?: string | null;
-            slaSaturdayEnd?: string | null;
-            /** Format: int32 */
-            maxWaitingFirstContact?: number | null;
-            blockManualWhenFull?: boolean;
-            requireReassignReason?: boolean;
-            slaHandoverToTeams?: boolean;
-            /** Format: int32 */
-            slaLeaderRemindMinutes?: number | null;
-            /** Format: int32 */
-            slaLeaderRecallMinutes?: number | null;
-            /** Format: int32 */
-            careWarnWorkingDays?: number | null;
-            /** Format: int32 */
-            careRecallWorkingDays?: number | null;
-            /** Format: int32 */
-            pauseMaxDays?: number | null;
-            /** Format: int32 */
-            pauseLeaderTimes?: number;
-            /** Format: int32 */
-            demoDueWorkingDays?: number | null;
-            /** Format: int32 */
-            demoExtendMaxDays?: number;
-            branchManagers?: components["schemas"]["BranchManager"][] | null;
-            /** Format: int32 */
-            managerRemindMinutes?: number | null;
-            /** Format: int32 */
-            managerAutoAssignMinutes?: number | null;
-            slaRequireResult?: boolean;
-            ownerFromChatTransfer?: boolean;
-            lateBranchAction?: string | null;
-            ownerFromGymContract?: boolean;
-            slaIncludeNoPhone?: boolean;
-        };
-        BranchManager: {
-            /**
-             * Format: uuid
-             * @description Id chi nhánh
-             */
-            branchId?: string;
-            /**
-             * Format: uuid
-             * @description Id tài khoản
-             */
-            userId?: string;
-        };
-        CareReminderSettings: {
-            birthdayEnabled?: boolean;
-            /** Format: int32 */
-            daysBefore?: number;
-            fallbackToLeader?: boolean;
-            contractAnniversaryEnabled?: boolean;
-        };
-        ContactListStatsDto: {
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total?: number;
-            /** Format: int32 */
-            withCustomerProfile?: number;
-            byTier?: {
-                [key: string]: number;
-            } | null;
-            byLifecycleStage?: {
-                [key: string]: number;
-            } | null;
-            byContactStatus?: {
-                [key: string]: number;
-            } | null;
-        };
-        LeadScoringSettingsDto: {
-            /** Format: int32 */
-            hotThreshold?: number;
-            /** Format: int32 */
-            warmThreshold?: number;
-        };
-        RevenuePointDto: {
-            /**
-             * Format: date
-             * @description Kỳ
-             */
-            period?: string;
-            /** @description Ký hiệu */
-            series?: string | null;
-            /**
-             * Format: double
-             * @description Số tiền, VND
-             */
-            amount?: number;
-            /** Format: int32 */
-            docs?: number;
-        };
-        RevenueBreakdownRowDto: {
-            /** @description Mã */
-            key?: string | null;
-            /** @description Nhãn hiển thị */
-            label?: string | null;
-            /**
-             * Format: double
-             * @description Số tiền, VND
-             */
-            amount?: number;
-            /** Format: int32 */
-            docs?: number;
-            /** Format: int32 */
-            customers?: number;
-            /** Format: double */
-            previousAmount?: number | null;
-            /**
-             * Format: double
-             * @description Tỷ trọng, %
-             */
-            share?: number;
-        };
-        CustomerBaseDto: {
-            /**
-             * Format: date
-             * @description Số liệu tính đến thời điểm
-             */
-            asOf?: string;
-            /** @description Phần tổng hợp */
-            summary?: components["schemas"]["CustomerBaseSummaryDto"];
-            growth?: components["schemas"]["CustomerGrowthPointDto"][] | null;
-            /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
-            by?: string | null;
-            /** @description Các dòng */
-            rows?: components["schemas"]["CustomerBaseRowDto"][] | null;
-            /** @description Số liệu chỉ gồm phần bạn được xem */
-            scopeRestricted?: boolean;
-            /** @description Phiên bản cách tính */
-            metricVersion?: string | null;
-        };
-        CustomerBaseSummaryDto: {
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total?: number;
-            /** Format: int32 */
-            new?: number;
-            /** Format: int32 */
-            newPrevious?: number | null;
-            /**
-             * Format: int32
-             * @description Số đang hoạt động
-             */
-            active?: number;
-            /** Format: int32 */
-            cold?: number;
-            /** Format: int32 */
-            withOwner?: number;
-            /** Format: double */
-            withOwnerShare?: number;
-            /** Format: int32 */
-            withSource?: number;
-            /** Format: double */
-            withSourceShare?: number;
-        };
-        CustomerGrowthPointDto: {
-            /**
-             * Format: date
-             * @description Tháng, 1 đến 12
-             */
-            month?: string;
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total?: number;
-            /** Format: int32 */
-            new?: number;
-        };
-        CustomerBaseRowDto: {
-            /** @description Mã */
-            key?: string | null;
-            /** @description Nhãn hiển thị */
-            label?: string | null;
-            /**
-             * Format: int32
-             * @description Các khách hàng
-             */
-            contacts?: number;
-            /**
-             * Format: double
-             * @description Tỷ trọng, %
-             */
-            share?: number;
-            /**
-             * Format: int32
-             * @description Số đang hoạt động
-             */
-            active?: number;
-            /** Format: double */
-            cashIn?: number;
-            /** Format: double */
-            avgCashPerContact?: number;
-        };
-        CareReportDto: {
-            /** @description Phần tổng hợp */
-            summary?: components["schemas"]["CareSummaryDto"];
-            weeks?: components["schemas"]["CareWeekDto"][] | null;
-            byStaff?: components["schemas"]["CareStaffRowDto"][] | null;
-            /** @description Số liệu chỉ gồm phần bạn được xem */
-            scopeRestricted?: boolean;
-            /** @description Phiên bản cách tính */
-            metricVersion?: string | null;
-        };
-        CareSummaryDto: {
-            /** Format: int32 */
-            tasksDue?: number;
-            /** Format: int32 */
-            onTime?: number;
-            /** Format: int32 */
-            late?: number;
-            /** Format: int32 */
-            openNotDue?: number;
-            /** Format: double */
-            onTimeRate?: number;
-            /** Format: int32 */
-            appointments?: number;
-            /** Format: int32 */
-            appointmentsCompleted?: number;
-            /** Format: int32 */
-            noShow?: number;
-            /**
-             * Format: int32
-             * @description Số đã huỷ
-             */
-            cancelled?: number;
-            /** Format: double */
-            attendRate?: number;
-        };
-        CareWeekDto: {
-            /** Format: date */
-            weekStart?: string;
-            /**
-             * Format: int32
-             * @description Bạn được đổi hạn
-             */
-            due?: number;
-            /** Format: int32 */
-            onTime?: number;
-            /** Format: int32 */
-            late?: number;
-        };
-        CareStaffRowDto: {
-            /**
-             * Format: uuid
-             * @description Id nhân viên
-             */
-            staffId?: string | null;
-            /**
-             * Format: int32
-             * @description Bạn được đổi hạn
-             */
-            due?: number;
-            /** Format: int32 */
-            onTime?: number;
-            /** Format: int32 */
-            late?: number;
-            /** Format: int32 */
-            appointments?: number;
-            /** Format: int32 */
-            noShow?: number;
-        };
-        TeamActivityDto: {
-            /** @description Phần tổng hợp */
-            summary?: components["schemas"]["TeamActivitySummaryDto"];
-            /** @description Các dòng */
-            rows?: components["schemas"]["TeamActivityRowDto"][] | null;
-            heatmap?: components["schemas"]["HeatCellDto"][] | null;
-            /** @description Số liệu chỉ gồm phần bạn được xem */
-            scopeRestricted?: boolean;
-            /** @description Phiên bản cách tính */
-            metricVersion?: string | null;
-        };
-        TeamActivitySummaryDto: {
-            /** Format: int32 */
-            contactsTouched?: number;
-            /** Format: int32 */
-            messages?: number;
-            /** Format: int32 */
-            calls?: number;
-            /**
-             * Format: int32
-             * @description Ghi chú
-             */
-            notes?: number;
-            /** Format: int32 */
-            tasksDone?: number;
-            /** Format: int32 */
-            appointments?: number;
-        };
-        TeamActivityRowDto: {
-            /**
-             * Format: uuid
-             * @description Id nhân viên
-             */
-            staffId?: string;
-            /** Format: int32 */
-            contactsTouched?: number;
-            /** Format: int32 */
-            messages?: number;
-            /** Format: int32 */
-            calls?: number;
-            /**
-             * Format: int32
-             * @description Ghi chú
-             */
-            notes?: number;
-            /** Format: int32 */
-            tasksDone?: number;
-            /** Format: int32 */
-            appointments?: number;
-            /** Format: int32 */
-            payingCustomers?: number;
-        };
-        HeatCellDto: {
-            /** Format: int32 */
-            dow?: number;
-            /**
-             * Format: int32
-             * @description Giờ trong ngày, 0 đến 23
-             */
-            hour?: number;
-            /**
-             * Format: int32
-             * @description Số lượng
-             */
-            count?: number;
-        };
-        LeadSpeedDto: {
-            /** @description Phần tổng hợp */
-            summary?: components["schemas"]["LeadSpeedSummaryDto"];
-            /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
-            by?: string | null;
-            /** @description Các dòng */
-            rows?: components["schemas"]["LeadSpeedRowDto"][] | null;
-            buckets?: components["schemas"]["LeadSpeedBucketDto"][] | null;
-            arrivals?: components["schemas"]["HeatCellDto"][] | null;
-            /** @description Số liệu chỉ gồm phần bạn được xem */
-            scopeRestricted?: boolean;
-            /** @description Phiên bản cách tính */
-            metricVersion?: string | null;
-        };
-        LeadSpeedSummaryDto: {
-            /**
-             * Format: int32
-             * @description Số lead
-             */
-            leads?: number;
-            /** Format: int32 */
-            untouched?: number;
-            /** Format: double */
-            medianMinutesToFirstTouch?: number | null;
-            /** Format: double */
-            touchedWithinHourRate?: number;
-            /**
-             * Format: int32
-             * @description `true` chỉ lấy mục quá hạn
-             */
-            overdue?: number;
-            /** Format: int32 */
-            paying?: number;
-        };
-        LeadSpeedRowDto: {
-            /** @description Mã */
-            key?: string | null;
-            /**
-             * Format: int32
-             * @description Số lead
-             */
-            leads?: number;
-            /** Format: int32 */
-            untouched?: number;
-            /** Format: double */
-            medianMinutesToFirstTouch?: number | null;
-            /**
-             * Format: int32
-             * @description `true` chỉ lấy mục quá hạn
-             */
-            overdue?: number;
-            /** Format: int32 */
-            paying?: number;
-        };
-        LeadSpeedBucketDto: {
-            /** @description Mức đạt: `GOOD` tốt, `AVERAGE` trung bình, `NONE` chưa có */
-            bucket?: string | null;
-            /**
-             * Format: int32
-             * @description Số lượng
-             */
-            count?: number;
-        };
-        LeadInteractionsDto: {
-            /** @description Phần tổng hợp */
-            summary?: components["schemas"]["LeadInteractionSummaryDto"];
-            /** @description Nhân viên */
-            staff?: components["schemas"]["LeadInteractionStaffDto"][] | null;
-            /** @description Các bước */
-            stages?: components["schemas"]["LeadInteractionStageDto"][] | null;
-            /** @description Các trạng thái */
-            statuses?: components["schemas"]["LeadInteractionStatusDto"][] | null;
-            /** @description Cách trình bày danh sách: timeline theo thời gian, contact theo khách */
-            view?: string | null;
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["LeadInteractionItemDto"][] | null;
-            /** @description Các khách hàng */
-            contacts?: components["schemas"]["LeadInteractionContactDto"][] | null;
-            /**
-             * Format: int32
-             * @description Tổng số bản ghi khớp bộ lọc
-             */
-            totalCount?: number;
-            /**
-             * Format: int32
-             * @description Trang cần lấy, bắt đầu từ 1
-             */
-            page?: number;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            pageSize?: number;
-            projects?: components["schemas"]["LeadInteractionProjectDto"][] | null;
-        };
-        LeadInteractionSummaryDto: {
-            /**
-             * Format: int32
-             * @description Các khách hàng
-             */
-            contacts?: number;
-            /**
-             * Format: int32
-             * @description Các lần đổi bước
-             */
-            stageChanges?: number;
-            /**
-             * Format: int32
-             * @description Ghi chú
-             */
-            notes?: number;
-            /**
-             * Format: int32
-             * @description Số bình luận
-             */
-            comments?: number;
-            /** Format: int32 */
-            automated?: number;
-            /** Format: int32 */
-            projects?: number;
-        };
-        LeadInteractionStaffDto: {
-            /**
-             * Format: uuid
-             * @description Id người thực hiện
-             */
-            actorId?: string | null;
-            /**
-             * Format: int32
-             * @description Các khách hàng
-             */
-            contacts?: number;
-            /**
-             * Format: int32
-             * @description Các lần đổi bước
-             */
-            stageChanges?: number;
-            /**
-             * Format: int32
-             * @description Ghi chú
-             */
-            notes?: number;
-            /**
-             * Format: int32
-             * @description Số bình luận
-             */
-            comments?: number;
-            /**
-             * Format: date-time
-             * @description Lần gần nhất
-             */
-            lastAt?: string;
-        };
-        LeadInteractionStageDto: {
-            /**
-             * Format: uuid
-             * @description Id trạng thái
-             */
-            statusId?: string | null;
-            unknown?: boolean;
-            /**
-             * Format: int32
-             * @description Các khách hàng
-             */
-            contacts?: number;
-            /**
-             * Format: int32
-             * @description Các lần đổi bước
-             */
-            stageChanges?: number;
-            /**
-             * Format: int32
-             * @description Ghi chú
-             */
-            notes?: number;
-            /**
-             * Format: int32
-             * @description Số bình luận
-             */
-            comments?: number;
-        };
-        LeadInteractionStatusDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Tên */
-            name?: string | null;
-            /** @description Màu hiển thị */
-            color?: string | null;
-        };
-        LeadInteractionItemDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Loại */
-            kind?: string | null;
-            /**
-             * Format: uuid
-             * @description Id khách hàng trong CRM
-             */
-            contactId?: string;
-            /** @description Mã khách */
-            contactCode?: string | null;
-            /** @description Tên khách */
-            contactName?: string | null;
-            /**
-             * Format: uuid
-             * @description Id người thực hiện
-             */
-            actorId?: string | null;
-            automated?: boolean;
-            /**
-             * Format: date-time
-             * @description Thời điểm
-             */
-            at?: string;
-            /**
-             * Format: uuid
-             * @description Id bước
-             */
-            stageId?: string | null;
-            stageKnown?: boolean;
-            /** Format: uuid */
-            fromStatusId?: string | null;
-            /** Format: uuid */
-            toStatusId?: string | null;
-            /** @description Tiêu đề */
-            title?: string | null;
-            /** @description Nội dung */
-            body?: string | null;
-        };
-        LeadInteractionContactDto: {
-            /**
-             * Format: uuid
-             * @description Id khách hàng trong CRM
-             */
-            contactId?: string;
-            /** @description Mã khách */
-            contactCode?: string | null;
-            /** @description Tên khách */
-            contactName?: string | null;
-            /** Format: uuid */
-            currentStatusId?: string | null;
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total?: number;
-            /**
-             * Format: date-time
-             * @description Lần gần nhất
-             */
-            lastAt?: string;
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["LeadInteractionItemDto"][] | null;
-        };
-        LeadInteractionProjectDto: {
-            /**
-             * Format: uuid
-             * @description Id khách hàng trong CRM
-             */
-            contactId?: string;
-            /**
-             * Format: int32
-             * @description Số lượng
-             */
-            count?: number;
-            latestStatus?: string | null;
-        };
-        RetentionDto: {
-            /** @description Phần tổng hợp */
-            summary?: components["schemas"]["RetentionSummaryDto"];
-            cohorts?: components["schemas"]["RetentionCohortDto"][] | null;
-            coldBuckets?: components["schemas"]["ColdBucketDto"][] | null;
-            coldCustomers?: components["schemas"]["ColdCustomerDto"][] | null;
-            /** @description Số liệu chỉ gồm phần bạn được xem */
-            scopeRestricted?: boolean;
-            /** @description Phiên bản cách tính */
-            metricVersion?: string | null;
-        };
-        RetentionSummaryDto: {
-            /** Format: int32 */
-            payingCustomers?: number;
-            /** Format: int32 */
-            repeat?: number;
-            /** Format: double */
-            repeatRate?: number;
-            /** Format: double */
-            medianDaysBetweenPurchases?: number | null;
-            /** Format: int32 */
-            newCold?: number;
-            /** Format: double */
-            avgLifetimeValue?: number;
-        };
-        RetentionCohortDto: {
-            /**
-             * Format: date
-             * @description Tháng, 1 đến 12
-             */
-            month?: string;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            size?: number;
-            retained?: number[] | null;
-        };
-        ColdBucketDto: {
-            /** @description Mức đạt: `GOOD` tốt, `AVERAGE` trung bình, `NONE` chưa có */
-            bucket?: string | null;
-            /**
-             * Format: int32
-             * @description Số lượng
-             */
-            count?: number;
-        };
-        ColdCustomerDto: {
-            /**
-             * Format: uuid
-             * @description Id khách hàng trong CRM
-             */
-            contactId?: string;
-            /** @description Tên */
-            name?: string | null;
-            /** @description Mã */
-            code?: string | null;
-            /** Format: date */
-            lastPaidOn?: string;
-            /** Format: int32 */
-            daysSince?: number;
-            /** Format: double */
-            spent?: number;
-            /**
-             * Format: uuid
-             * @description Id người phụ trách
-             */
-            ownerId?: string | null;
-            /** Format: date-time */
-            lastTouchAt?: string | null;
-        };
-        ConversationRevenueDto: {
-            report?: string | null;
-            /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
-            by?: string | null;
-            /** @description Loại */
-            kind?: string | null;
-            /**
-             * Format: int32
-             * @description Số ngày sau tương tác mà khoản thu vẫn được tính
-             */
-            windowDays?: number;
-            /**
-             * Format: date
-             * @description Từ ngày
-             */
-            from?: string;
-            /**
-             * Format: date
-             * @description Đến ngày
-             */
-            to?: string;
-            /** @description Trạng thái */
-            status?: string | null;
-            /** @description Nội dung */
-            message?: string | null;
-            /**
-             * Format: int32
-             * @description Các hội thoại
-             */
-            conversations?: number;
-            /**
-             * Format: int32
-             * @description Các khách hàng
-             */
-            contacts?: number;
-            /** Format: int32 */
-            payingContacts?: number;
-            /** Format: int32 */
-            newPayingContacts?: number;
-            /**
-             * Format: double
-             * @description Số tiền, VND
-             */
-            amount?: number;
-            /** @description Các dòng */
-            rows?: components["schemas"]["ConversationRevenueRowDto"][] | null;
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["ConversationRevenueContactDto"][] | null;
-            /** @description Danh sách đã bị cắt bớt */
-            truncated?: boolean;
-            /** @description Số liệu chỉ gồm phần bạn được xem */
-            scopeRestricted?: boolean;
-            /** @description Phiên bản cách tính */
-            metricVersion?: string | null;
-        };
-        ConversationRevenueRowDto: {
-            /** @description Mã */
-            key?: string | null;
-            /** @description Nhãn hiển thị */
-            label?: string | null;
-            /**
-             * Format: int32
-             * @description Các hội thoại
-             */
-            conversations?: number;
-            /**
-             * Format: int32
-             * @description Các khách hàng
-             */
-            contacts?: number;
-            /** Format: int32 */
-            payingContacts?: number;
-            /** Format: int32 */
-            newPayingContacts?: number;
-            /**
-             * Format: double
-             * @description Số tiền, VND
-             */
-            amount?: number;
-            /**
-             * Format: double
-             * @description Tỷ lệ chuyển đổi, %
-             */
-            conversionRate?: number;
-            /**
-             * Format: double
-             * @description Tỷ trọng, %
-             */
-            share?: number;
-        };
-        ConversationRevenueContactDto: {
-            /**
-             * Format: uuid
-             * @description Id khách hàng trong CRM
-             */
-            contactId?: string;
-            /** @description Tên khách */
-            contactName?: string | null;
-            /** @description Mã khách */
-            contactCode?: string | null;
-            /** Format: uuid */
-            firstConversationId?: string;
-            /** Format: date-time */
-            firstConversationAt?: string;
-            /** @description Mã */
-            key?: string | null;
-            /**
-             * Format: double
-             * @description Số tiền, VND
-             */
-            amount?: number;
-            /** Format: date */
-            firstPaidOn?: string | null;
-            newCustomer?: boolean;
-        };
-        TagUsageDto: {
-            /**
-             * Format: uuid
-             * @description Id nhãn
-             */
-            tagId?: string;
-            /** Format: int32 */
-            contactCount?: number;
-        };
-        PaidNotInvoicedPageDto: {
-            /**
-             * Format: int32
-             * @description Tổng số bản ghi khớp bộ lọc
-             */
-            totalCount?: number;
-            /**
-             * Format: double
-             * @description Tổng tiền, VND
-             */
-            totalAmount?: number;
-            /**
-             * Format: int32
-             * @description Trang cần lấy, bắt đầu từ 1
-             */
-            pageNumber?: number;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            pageSize?: number;
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["PaidNotInvoicedItemDto"][] | null;
-        };
-        PaidNotInvoicedItemDto: {
-            /** Format: uuid */
-            invoiceId?: string;
-            /** @description Loại chứng từ liên quan */
-            referenceType?: string | null;
-            /**
-             * Format: uuid
-             * @description Id chứng từ liên quan
-             */
-            referenceId?: string;
-            /** @description Mã chứng từ liên quan */
-            referenceCode?: string | null;
-            /** @description Tên người mua */
-            buyerName?: string | null;
-            /**
-             * Format: double
-             * @description Tổng cộng
-             */
-            total?: number;
-            /**
-             * @description Trạng thái
-             * @enum {string}
-             */
-            status?: "DRAFT" | "PENDING" | "ISSUED" | "ADJUSTED" | "CANCELLED" | "ERROR" | "DELETED_AT_PROVIDER" | "REPLACED_AT_PROVIDER" | "ADJUSTED_AT_PROVIDER" | "MERGED";
-            /**
-             * Format: uuid
-             * @description Id chi nhánh
-             */
-            branchId?: string | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm tạo
-             */
-            createdAt?: string;
-            /** @description Nội dung lỗi */
-            errorMessage?: string | null;
-            stuckReason?: string | null;
-        };
-        DailyPointDto: {
-            /**
-             * Format: date
-             * @description Ngày
-             */
-            date?: string;
-            /**
-             * Format: int32
-             * @description Số lượng
-             */
-            count?: number;
-            /** Format: int32 */
-            issuedCount?: number;
-            /**
-             * Format: double
-             * @description Số tiền, VND
-             */
-            amount?: number;
-            /**
-             * Format: double
-             * @description Tiền thuế, VND
-             */
-            taxAmount?: number;
-        };
-        TopBuyerDto: {
-            /** @description Tên người mua */
-            buyerName?: string | null;
-            /**
-             * Format: int32
-             * @description Số lượng
-             */
-            count?: number;
-            /**
-             * Format: double
-             * @description Số tiền, VND
-             */
-            amount?: number;
-        };
-        ContractRemainingValueDto: {
-            /** @description Mã hợp đồng */
-            contractCode: string | null;
-            /** @description Tên gói */
-            packageName: string | null;
-            /** Format: double */
-            paidCash: number;
-            /** Format: double */
-            creditReceived: number;
-            /** Format: double */
-            paidBase: number;
-            /** Format: double */
-            contractValue: number;
-            /**
-             * Format: double
-             * @description Giá trị đã dùng, VND
-             */
-            usedValue: number;
-            /**
-             * Format: double
-             * @description Giá trị còn lại, VND
-             */
-            remainingValue: number;
-            /** Format: double */
-            oldDebt: number;
-            /**
-             * Format: double
-             * @description Nợ chuyển từ hợp đồng cũ, VND
-             */
-            carriedDebt: number;
-            /** @description Cách tính định mức: `FIXED` cố định, `PERCENT` theo tỷ lệ, `FILL` bù cho đủ */
-            basis: string | null;
-            /**
-             * Format: int32
-             * @description Số ngày còn lại
-             */
-            remainingDays: number;
-            /**
-             * Format: int32
-             * @description Tổng số ngày
-             */
-            totalDays: number;
-            /**
-             * Format: int32
-             * @description Số buổi còn lại
-             */
-            remainingSessions: number;
-            /**
-             * Format: int32
-             * @description Tổng số buổi
-             */
-            totalSessions: number;
-        };
-        ContractCancelWalletPreviewDto: {
-            /** @description Mã hợp đồng */
-            contractCode: string | null;
-            /** Format: double */
-            contractValue: number;
-            /**
-             * Format: double
-             * @description Giá trị đã dùng, VND
-             */
-            usedValue: number;
-            /** @description Cách tính định mức: `FIXED` cố định, `PERCENT` theo tỷ lệ, `FILL` bù cho đủ */
-            basis: string | null;
-            /**
-             * Format: int32
-             * @description Số buổi đã dùng
-             */
-            usedSessions: number;
-            /**
-             * Format: int32
-             * @description Tổng số buổi
-             */
-            totalSessions: number;
-            /** Format: int32 */
-            usedDays: number;
-            /**
-             * Format: int32
-             * @description Tổng số ngày
-             */
-            totalDays: number;
-            /**
-             * Format: double
-             * @description Đã trả, VND
-             */
-            paid: number;
-            /** Format: double */
-            walletCredit: number;
-            /** Format: double */
-            walletBalance: number;
-            /** Format: double */
-            walletBalanceAfter: number;
-            walletEnabled: boolean;
-        };
-        PagedResultOfExerciseSummaryDto: {
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["ExerciseSummaryDto"][] | null;
-            /**
-             * Format: int32
-             * @description Tổng số bản ghi khớp bộ lọc
-             */
-            totalCount?: number;
-            /**
-             * Format: int32
-             * @description Trang cần lấy, bắt đầu từ 1
-             */
-            page?: number;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            pageSize?: number;
-            /**
-             * Format: int32
-             * @description Tổng số trang
-             */
-            readonly totalPages?: number;
-            /** @description Còn trang sau */
-            readonly hasNextPage?: boolean;
-            /** @description Có trang trước */
-            readonly hasPreviousPage?: boolean;
-        };
-        ExerciseSummaryDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id: string;
-            /** @description Tên */
-            name: string | null;
-            /** @description Tên gợi nhớ */
-            alias?: string | null;
-            /**
-             * Format: uuid
-             * @description Id danh mục
-             */
-            categoryId?: string | null;
-            /** @description Tên danh mục */
-            categoryName?: string | null;
-            /** @description Lọc theo dụng cụ */
-            equipment?: string | null;
-            /** @description Cấp */
-            level?: string | null;
-            /** @description Có sẵn của hệ thống */
-            isSystem: boolean;
-            /** @description Ảnh thu nhỏ */
-            thumbnailUrl?: string | null;
-            hasVideo: boolean;
-            muscleGroups?: string[] | null;
-            isLibrary: boolean;
-            isAdHoc: boolean;
-        };
-        PagedResultOfFoodSummaryDto: {
-            /** @description Danh sách các dòng */
-            items?: components["schemas"]["FoodSummaryDto"][] | null;
-            /**
-             * Format: int32
-             * @description Tổng số bản ghi khớp bộ lọc
-             */
-            totalCount?: number;
-            /**
-             * Format: int32
-             * @description Trang cần lấy, bắt đầu từ 1
-             */
-            page?: number;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            pageSize?: number;
-            /**
-             * Format: int32
-             * @description Tổng số trang
-             */
-            readonly totalPages?: number;
-            /** @description Còn trang sau */
-            readonly hasNextPage?: boolean;
-            /** @description Có trang trước */
-            readonly hasPreviousPage?: boolean;
-        };
-        FoodSummaryDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id: string;
-            /** @description Tên */
-            name: string | null;
-            /** @description Tên gợi nhớ */
-            alias?: string | null;
-            /** @description Nhóm phân loại */
-            category?: string | null;
-            /** Format: double */
-            caloriesPer100g?: number | null;
-            /** @description Đơn vị tính */
-            unit?: string | null;
-            /** @description Có sẵn của hệ thống */
-            isSystem: boolean;
-            servingUnit?: string | null;
-            /** Format: double */
-            servingGrams?: number | null;
-            /** Format: double */
-            servingStep?: number | null;
-            isLibrary: boolean;
-            /** @description Đường dẫn ảnh */
-            imageUrl?: string | null;
-        };
-        MemberStatsDto: {
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total: number;
-            /** Format: int32 */
-            joinedToday: number;
-            /**
-             * Format: int32
-             * @description Số đang hoạt động
-             */
-            active: number;
-            /** Format: int32 */
-            expiringSoon: number;
-            /** Format: int32 */
-            noContract: number;
-        };
-        SubscriptionTimeSlotsDto: {
-            restricted: boolean;
-            allowedNow: boolean;
-            /** @description Các thứ trong tuần */
-            daysOfWeek: string[] | null;
-            slots: components["schemas"]["SubscriptionTimeSlotDto"][] | null;
-        };
-        SubscriptionTimeSlotDto: {
-            /** @description Nhãn hiển thị */
-            label?: string | null;
-            /** @description Giờ bắt đầu */
-            startTime?: string | null;
-            /** @description Giờ kết thúc */
-            endTime?: string | null;
-            /** @description Các thứ trong tuần */
-            daysOfWeek: string[] | null;
-            isNow: boolean;
-        };
-        ProgramDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id: string;
-            /** @description Tên */
-            name: string | null;
-            /** @description Mô tả */
-            description?: string | null;
-            /**
-             * Format: int32
-             * @description Thời hạn, ngày
-             */
-            durationDays: number;
-            dayZeroMode: string | null;
-            alertsEnabled: boolean;
-            /** Format: int32 */
-            autoCloseGraceDays: number;
-            /** @description Đang dùng */
-            isActive: boolean;
-            /**
-             * Format: int32
-             * @description Số bước
-             */
-            stepCount: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm tạo
-             */
-            createdAt: string;
-            /** Format: int32 */
-            anchorStepCount: number;
-        };
-        ProgramDetailDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id: string;
-            /** @description Tên */
-            name: string | null;
-            /** @description Mô tả */
-            description?: string | null;
-            /**
-             * Format: int32
-             * @description Thời hạn, ngày
-             */
-            durationDays: number;
-            dayZeroMode: string | null;
-            alertsEnabled: boolean;
-            /** Format: int32 */
-            autoCloseGraceDays: number;
-            /** @description Đang dùng */
-            isActive: boolean;
-            /** @description Các bước */
-            steps: components["schemas"]["ProgramStepDto"][] | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm tạo
-             */
-            createdAt: string;
-        };
-        ProgramStepDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id: string;
-            /**
-             * Format: int32
-             * @description Thứ tự hiển thị
-             */
-            sortOrder: number;
-            /** @description Tên */
-            name: string | null;
-            stepType: string | null;
-            isAnchor: boolean;
-            /** @description Bắt buộc */
-            isRequired: boolean;
-            /** @description Người thực hiện */
-            actor: string | null;
-            /** Format: int32 */
-            dueDayFrom?: number | null;
-            /** Format: int32 */
-            dueDayTo?: number | null;
-            guidance?: string | null;
-            paramsJson: string | null;
-        };
-        RegistrationsByPeriodDto: {
-            /**
-             * @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service
-             * @enum {string}
-             */
-            groupBy: "MONTH" | "QUARTER" | "YEAR";
-            /**
-             * Format: date
-             * @description Từ ngày
-             */
-            from: string;
-            /**
-             * Format: date
-             * @description Đến ngày
-             */
-            to: string;
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total: number;
-            /** @description Ký hiệu */
-            series: components["schemas"]["RegistrationPeriodPointDto"][] | null;
-        };
-        RegistrationPeriodPointDto: {
-            /** @description Kỳ */
-            period: string | null;
-            /**
-             * Format: date
-             * @description Giờ bắt đầu
-             */
-            start: string;
-            /**
-             * Format: date
-             * @description Giờ kết thúc
-             */
-            end: string;
-            /**
-             * Format: int32
-             * @description Hội viên mới
-             */
-            newMembers: number;
-        };
-        CheckinsByPeriodDto: {
-            /**
-             * @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service
-             * @enum {string}
-             */
-            groupBy: "MONTH" | "QUARTER" | "YEAR";
-            /**
-             * Format: date
-             * @description Từ ngày
-             */
-            from: string;
-            /**
-             * Format: date
-             * @description Đến ngày
-             */
-            to: string;
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total: number;
-            /** Format: int32 */
-            valid: number;
-            /** Format: int32 */
-            invalid: number;
-            /** @description Ký hiệu */
-            series: components["schemas"]["CheckinPeriodPointDto"][] | null;
-        };
-        CheckinPeriodPointDto: {
-            /** @description Kỳ */
-            period: string | null;
-            /**
-             * Format: date
-             * @description Giờ bắt đầu
-             */
-            start: string;
-            /**
-             * Format: date
-             * @description Giờ kết thúc
-             */
-            end: string;
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total: number;
-            /** Format: int32 */
-            valid: number;
-            /** Format: int32 */
-            invalid: number;
-        };
-        ServiceFrequencyReportDto: {
-            /** @description Danh sách các dòng */
-            items: components["schemas"]["ServiceFrequencyItemDto"][] | null;
-            /** Format: int32 */
-            totalCheckins: number;
-            /**
-             * Format: double
-             * @description Tổng doanh thu, VND
-             */
-            totalRevenue: number;
-        };
-        ServiceFrequencyItemDto: {
-            /** @description Mã dịch vụ */
-            serviceCode: string | null;
-            serviceDisplayName?: string | null;
-            serviceGroup: string | null;
-            /**
-             * Format: int32
-             * @description Số lượt vào
-             */
-            checkinCount: number;
-            /** Format: double */
-            revenueAmount: number;
-            /** Format: double */
-            percentageOfTotal: number;
-            trend?: components["schemas"]["ServiceFrequencyTrendDto"][] | null;
-        };
-        ServiceFrequencyTrendDto: {
-            /**
-             * Format: date
-             * @description Kỳ
-             */
-            period: string;
-            /**
-             * Format: int32
-             * @description Số lượt vào
-             */
-            checkinCount: number;
-            /**
-             * Format: double
-             * @description Doanh thu, VND
-             */
-            revenue: number;
-        };
-        RevenueByServiceReportDto: {
-            byService: components["schemas"]["RevenueByServiceFullItemDto"][] | null;
-            /** @description Dòng thời gian */
-            timeline?: components["schemas"]["RevenueByServiceTimeDto"][] | null;
-            /**
-             * Format: double
-             * @description Tổng doanh thu, VND
-             */
-            totalRevenue: number;
-            /** Format: int32 */
-            totalCheckins: number;
-            /** Format: double */
-            unattributedRevenue: number;
-            /** Format: int32 */
-            unattributedCount: number;
-            /** Format: double */
-            unlinkedRevenue: number;
-            /** Format: int32 */
-            unlinkedCount: number;
-        };
-        RevenueByServiceFullItemDto: {
-            /** @description Mã dịch vụ */
-            serviceCode: string | null;
-            serviceDisplayName?: string | null;
-            serviceGroup: string | null;
-            /**
-             * Format: double
-             * @description Doanh thu, VND
-             */
-            revenue: number;
-            /**
-             * Format: int32
-             * @description Số lượt vào
-             */
-            checkinCount: number;
-            /** Format: double */
-            percentageOfTotal: number;
-        };
-        RevenueByServiceTimeDto: {
-            /**
-             * Format: date
-             * @description Kỳ
-             */
-            period: string;
-            /** @description Các dịch vụ */
-            services: components["schemas"]["RevenueByServiceFullItemDto"][] | null;
-        };
-        StaffWeeklyOffDto: {
-            weekOffDows: number[] | null;
-            /** @description Nguồn */
-            source: string | null;
-            /**
-             * Format: int32
-             * @description Năm
-             */
-            year: number;
-            managedByHr: boolean;
-            managedReason?: string | null;
-        };
-        ExpiringWarningDaysDto: {
-            /** Format: int32 */
-            expiringWarningDays: number;
-        };
-        TeamScopeModeDto: {
-            /** @description Chế độ */
-            mode: string | null;
-        };
-        GoalTrackingConfigDto: {
-            /** Format: int32 */
-            goodThresholdPct: number;
-            /** Format: int32 */
-            averageThresholdPct: number;
-            /** Format: int32 */
-            behindTolerancePct: number;
-            /** Format: int32 */
-            criticalLagPct: number;
-            /** Format: int32 */
-            staleMeasurementDays: number;
-        };
-        ContractApprovalQueueSettingsDto: {
-            approvalQueueEnabled: boolean;
-            approvalQueueTypes: string[] | null;
-            /** Format: int32 */
-            approvalExpiryDays: number;
-            approvalOnlyWithDiscount: boolean;
-        };
-        ActionDiscountBaseSettingsDto: {
-            actionDiscountBase: string | null;
-        };
-        OverflowCancelSettingsDto: {
-            requestCancelAllowed: boolean;
-            bookingCancelBlock: string | null;
-        };
-        StaffStatusCountsDto: {
-            /** Format: int32 */
-            working: number;
-            /** Format: int32 */
-            suspended: number;
-            /** Format: int32 */
-            terminated: number;
-            /**
-             * Format: int32
-             * @description Tổng cộng
-             */
-            total: number;
-        };
-        AttendanceSymbolLegendItemDto: {
-            /** @description Mã */
-            code?: string | null;
-            nameVi?: string | null;
-            /** @description Tên tiếng Anh */
-            nameEn?: string | null;
-        };
-        ContractCodeConfigDto: {
-            template?: string | null;
-            prefix?: string | null;
-            /** Format: int32 */
-            padding?: number;
-            /** Format: int32 */
-            counter?: number;
-            nextPreview?: string | null;
-        };
-        EmployeeCodeConfigDto: {
-            prefix?: string | null;
-            /** Format: int32 */
-            padding?: number;
-            /** Format: int32 */
-            currentCounter?: number;
-            nextPreview?: string | null;
-        };
-        PipelineStageDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Mã */
-            code?: string | null;
-            labelVi?: string | null;
-            labelEn?: string | null;
-            /** @description Màu hiển thị */
-            color?: string | null;
-            /** Format: int32 */
-            order?: number;
-            isTerminal?: boolean;
-            terminalKind?: string | null;
-            /** @description Đang dùng */
-            isActive?: boolean;
-        };
-        ComplianceSettingsDto: {
-            requireUnsubscribeLink?: boolean;
-            doubleOptinEnabled?: boolean;
-            /** Format: int32 */
-            contactEventRetentionDays?: number;
-        };
-        AutomationSettingsDto: {
-            /** Format: int32 */
-            maxEmailsPerContactPerDay?: number;
-            /** Format: int32 */
-            globalFrequencyCapHours?: number;
-            /** @description Múi giờ mặc định */
-            defaultTimezone?: string | null;
-        };
-        BrandingSettingsDto: {
-            logoUrl?: string | null;
-            primaryColor?: string | null;
-            secondaryColor?: string | null;
-            defaultFooter?: string | null;
-            emailSignature?: string | null;
-        };
-        DocStorageUsageDto: {
-            /** Format: int64 */
-            usedBytes?: number | null;
-            /** Format: int64 */
-            quotaBytes?: number | null;
-            /** Format: int32 */
-            usedPercent?: number | null;
-            isMeasured?: boolean;
-            isEnforced?: boolean;
-        };
-        OrgChartDto: {
-            /** @description Các đơn vị tính */
-            units?: components["schemas"]["OrgUnitNodeDto"][] | null;
-            unassignedMembers?: components["schemas"]["OrgMemberDto"][] | null;
-        };
-        OrgUnitNodeDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Tên */
-            name?: string | null;
-            /**
-             * Format: uuid
-             * @description Id mục cha
-             */
-            parentId?: string | null;
-            /**
-             * Format: int32
-             * @description Thứ tự hiển thị
-             */
-            displayOrder?: number;
-            heads?: components["schemas"]["OrgMemberDto"][] | null;
-            headsDerived?: boolean;
-            /** @description Danh sách thành viên */
-            members?: components["schemas"]["OrgMemberDto"][] | null;
-            /** @description Các mục con */
-            children?: components["schemas"]["OrgUnitNodeDto"][] | null;
-        };
-        OrgMemberDto: {
-            /**
-             * Format: uuid
-             * @description Id tài khoản
-             */
-            userId?: string;
-            /** @description Họ và tên */
-            fullName?: string | null;
-            /** @description Địa chỉ email */
-            email?: string | null;
-            /** @description Số điện thoại */
-            phone?: string | null;
-            /** @description Đường dẫn ảnh đại diện */
-            avatarUrl?: string | null;
-            /** @description Chức danh */
-            jobTitle?: string | null;
-            /** Format: uuid */
-            managerUserId?: string | null;
-            /** @description Mã nhân viên */
-            employeeCode?: string | null;
-            /**
-             * Format: uuid
-             * @description Id chi nhánh
-             */
-            branchId?: string | null;
-            /** @description Tên chi nhánh */
-            branchName?: string | null;
-            /**
-             * Format: date-time
-             * @description Ngày gia nhập
-             */
-            joinedAt?: string | null;
-            isAiEmployee?: boolean;
-        };
-        CareMilestoneSettings: {
-            enabled?: boolean;
-            /** Format: int32 */
-            defaultDaysPerUnit?: number | null;
-            /**
-             * Format: int32
-             * @description Thu trước hạn bao nhiêu ngày
-             */
-            leadDays?: number;
-            /** Format: int32 */
-            overdueAfterDays?: number;
-            /** Format: int32 */
-            backfillDays?: number;
-            productDays?: {
-                [key: string]: number;
-            } | null;
-            categoryDays?: {
-                [key: string]: number;
-            } | null;
-        };
-        CashierVarianceSettingsDto: {
-            enabled?: boolean;
-            /** Format: double */
-            threshold?: number | null;
-        };
         CustomerStatsDto: {
             /** Format: int32 */
             totalCustomers?: number;
@@ -41656,285 +41904,30 @@ export interface components {
              */
             totalRevenue?: number;
         };
-        PagedResultOfDeletedCustomerDto: {
-            /** @description Các dòng hàng */
-            items?: components["schemas"]["DeletedCustomerDto"][] | null;
-            /**
-             * Format: int32
-             * @description Tổng số bản ghi khớp bộ lọc
-             */
-            totalCount?: number;
-            /**
-             * Format: int32
-             * @description Trang cần lấy, bắt đầu từ 1
-             */
-            page?: number;
-            /**
-             * Format: int32
-             * @description Số bản ghi mỗi trang
-             */
-            pageSize?: number;
-            /**
-             * Format: int32
-             * @description Tổng số trang
-             */
-            readonly totalPages?: number;
-            /** @description Còn trang sau */
-            readonly hasNextPage?: boolean;
-            /** @description Có trang trước */
-            readonly hasPreviousPage?: boolean;
-        };
-        DeletedCustomerDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Mã khách hàng */
-            customerCode?: string | null;
-            /**
-             * Format: uuid
-             * @description Id khách hàng trong CRM
-             */
-            crmContactId?: string;
-            /** @description Họ và tên */
-            fullName?: string | null;
-            /** @description Số điện thoại */
-            phone?: string | null;
-            /** @description Địa chỉ email */
-            email?: string | null;
-            /** @description Loại khách */
-            customerType?: string | null;
-            /** @description Tên nhóm khách */
-            customerGroupName?: string | null;
-            /** @description Trạng thái */
-            status?: string | null;
-            /**
-             * Format: double
-             * @description Tổng nợ, VND
-             */
-            totalDebt?: number;
-            /**
-             * Format: double
-             * @description Hạn mức nợ, VND
-             */
-            debtLimit?: number;
-            /**
-             * Format: int32
-             * @description Tổng số đơn
-             */
-            totalOrders?: number;
-            /**
-             * Format: double
-             * @description Tổng doanh thu, VND
-             */
-            totalRevenue?: number;
-            /**
-             * Format: date-time
-             * @description Đơn gần nhất lúc
-             */
-            lastOrderAt?: string | null;
-            /**
-             * Format: date-time
-             * @description Thời điểm tạo
-             */
-            createdAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm xoá
-             */
-            deletedAt?: string | null;
-            /** @description Khoá tệp ảnh đại diện đã tải lên */
-            avatarKey?: string | null;
-            /** @description Đường dẫn ảnh đại diện */
-            avatarUrl?: string | null;
-        };
-        BranchListDto: {
-            /**
-             * Format: uuid
-             * @description Id chi nhánh
-             */
-            branchId?: string;
-            /** @description Tên chi nhánh */
-            branchName?: string | null;
-            /** @description Mã chi nhánh */
-            branchCode?: string | null;
-            /** @description Đang dùng */
-            isActive?: boolean;
-            costMethod?: string | null;
-            allowNegativeStock?: boolean;
-            isDefectWarehouse?: boolean;
-            enforceNonNegativeStock?: boolean;
-        };
-        SettingsDisplaySettingsDto: {
-            /** @description Mã tiền tệ */
-            currencyCode?: string | null;
-            /** @description Định dạng số */
-            numberFormat?: string | null;
-            /** @description Cách làm tròn */
-            roundingMode?: string | null;
-            /**
-             * Format: int32
-             * @description Số chữ số lẻ khi làm tròn
-             */
-            roundingDecimalPlaces?: number;
-            /**
-             * Format: int32
-             * @description Số chữ số lẻ của số lượng
-             */
-            quantityDecimalPlaces?: number;
-        };
-        ReturnPolicyDto: {
-            /** Format: int32 */
-            quantityDays?: number;
-            /** Format: int32 */
-            variantDays?: number;
-            /** Format: int32 */
-            serialDays?: number;
-            /** Format: int32 */
-            lotDays?: number;
-            /** Format: int32 */
-            serviceDays?: number;
-            /** Format: int32 */
-            kitDays?: number;
-            qcSerial?: boolean;
-            qcLot?: boolean;
-            qcVariant?: boolean;
-            qcQuantity?: boolean;
-            qcKit?: boolean;
-            receivingMode?: string | null;
-            /**
-             * Format: uuid
-             * @description Id chi nhánh nhận hàng trả
-             */
-            receivingBranchId?: string | null;
-            /** Format: uuid */
-            defectBranchId?: string | null;
-        };
-        LoyaltySettingsDto: {
-            loyaltyEnabled?: boolean;
+        CashierVarianceSettingsDto: {
+            enabled?: boolean;
             /** Format: double */
-            pointsEarnRate?: number;
-            /** Format: double */
-            pointsRedeemRate?: number;
-            /** Format: int32 */
-            minPointsToRedeem?: number;
-            /** Format: int32 */
-            pointsExpireAfterDays?: number | null;
-            pointsRoundingMode?: string | null;
-            /** Format: int32 */
-            pointsAdjustApprovalThreshold?: number | null;
+            threshold?: number | null;
         };
-        MembershipSettingsDto: {
-            applyGroupDiscount?: boolean;
-            groupReviewBasis?: string | null;
+        CareMilestoneSettings: {
+            enabled?: boolean;
             /** Format: int32 */
-            groupReviewMonths?: number;
-            /** Format: int32 */
-            groupDowngradeNoticeDays?: number;
-            pointsEarnBasis?: string | null;
-            /** Format: double */
-            pointsMaxRedeemPercent?: number | null;
-            restoreCodesOnFullReturn?: boolean;
-        };
-        PricingPolicyDto: {
-            pricingResolveEnabled?: boolean;
-            /** Format: double */
-            maxManualDiscountPercent?: number;
-        };
-        CarrierCapabilityDto: {
-            /** @description Mã đơn vị vận chuyển */
-            carrierCode?: string | null;
-            /** @description Những việc bạn được làm */
-            capabilities?: string[] | null;
-            /** Format: int32 */
-            activePollMinutes?: number;
-            /** Format: int32 */
-            pendingPollMinutes?: number | null;
-            /** Format: int32 */
-            activePollSeconds?: number;
-            /** Format: int32 */
-            pendingPollSeconds?: number | null;
-            /** Format: int32 */
-            pollSeconds?: number;
-            requiresCoordinates?: boolean;
-            quoteBeforeCreate?: boolean;
-            driverLocation?: boolean;
-            supportsEstimateUpdate?: boolean;
-            supportsInstant?: boolean;
-            supportsReturnInfo?: boolean;
-            supportsRedispatch?: boolean;
-            supportsVouchers?: boolean;
-            supportsAddressDirectory?: boolean;
-            supportsCancelWithReason?: boolean;
-            /** Format: int32 */
-            maxCallsPerMinutePerAccount?: number;
-            cancelReasons?: string[] | null;
-            /** Format: int32 */
-            defaultSearchTimeoutMinutes?: number;
-            /** Format: int32 */
-            searchTimeoutMinMinutes?: number;
-            /** Format: int32 */
-            searchTimeoutMaxMinutes?: number;
-            supportsShopDirectory?: boolean;
-            webhookHeaderName?: string | null;
-            editableStatuses?: string[] | null;
-            supportsDropoffPoints?: boolean;
-            supportsHoldResolution?: boolean;
-            supportsPickAddressDirectory?: boolean;
-            supportsConfirmReady?: boolean;
-        };
-        ShippingConfigDto: {
-            defaultCarrierCode?: string | null;
-            autoAssignEnabled?: boolean;
-            /** Format: double */
-            codFeePercent?: number;
-            labelFormat?: string | null;
-            notifyPickup?: boolean;
-            notifyDelivered?: boolean;
-            notifyFailed?: boolean;
-            /** Format: int32 */
-            returnPolicyDays?: number;
+            defaultDaysPerUnit?: number | null;
             /**
-             * Format: uuid
-             * @description Id chi nhánh
+             * Format: int32
+             * @description Thu trước hạn bao nhiêu ngày
              */
-            branchId?: string | null;
-            inheritCommon?: boolean;
-            carrierSort?: string | null;
-            /** Format: double */
-            codMaxAmount?: number | null;
-            codReconcileCycle?: string | null;
-            labelAutoPrint?: boolean;
-            labelMerge?: boolean;
-            notifyChannel?: string | null;
-            notifyStaffPickup?: boolean;
-            notifyStaffDelivered?: boolean;
-            notifyStaffFailed?: boolean;
-            hasBranchRow?: boolean;
-            partnerMode?: string | null;
-            autoCreateShipment?: boolean;
-            cancelOrderOnCarrierCancel?: boolean;
-        };
-        StockReasonDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string | null;
-            /** @description Mã */
-            code?: string | null;
-            /** @description Tên */
-            name?: string | null;
-            /** @description Chiều */
-            direction?: string | null;
-            applicableDocTypes?: string[] | null;
-            requiresApproval?: boolean;
-            accountingLabel?: string | null;
-            /** @description Có sẵn của hệ thống */
-            isSystem?: boolean;
-            /** @description Đang dùng */
-            isActive?: boolean;
+            leadDays?: number;
+            /** Format: int32 */
+            overdueAfterDays?: number;
+            /** Format: int32 */
+            backfillDays?: number;
+            productDays?: {
+                [key: string]: number;
+            } | null;
+            categoryDays?: {
+                [key: string]: number;
+            } | null;
         };
         BookingPolicyDto: {
             /** Format: int32 */
@@ -41943,90 +41936,6 @@ export interface components {
             /** Format: int32 */
             bookingReminderMinutesBefore?: number;
             bookingReminderChannels?: string[] | null;
-        };
-        DiningSettingDto: {
-            /**
-             * Format: uuid
-             * @description Id chi nhánh
-             */
-            branchId?: string;
-            serviceMode?: string | null;
-            /** Format: double */
-            serviceChargePct?: number;
-            qrMode?: string | null;
-            qrNeedsApproval?: boolean;
-            voidNeedsApproval?: boolean;
-            /** Format: int32 */
-            reservationLockMinutes?: number;
-            receiptFooter?: string | null;
-            /** Format: uuid */
-            serviceProductId?: string | null;
-            priceSource?: string | null;
-            shiftSource?: string | null;
-            sellWhenOut?: boolean;
-            extras?: components["schemas"]["DiningExtras"];
-            printing?: components["schemas"]["DiningPrinting"];
-        };
-        DiningExtras: {
-            requireShift?: boolean;
-            allowBillTime?: boolean;
-            /** Format: int32 */
-            dayStartMinutes?: number;
-            /** Format: int32 */
-            receiptCopies?: number;
-            /** Format: int32 */
-            reservationRemindMinutes?: number;
-            allowOpenDish?: boolean;
-            /** Format: uuid */
-            openProductId?: string | null;
-            /** Format: uuid */
-            deliveryProductId?: string | null;
-        };
-        DiningPrinting: {
-            kitchen?: boolean;
-            void?: boolean;
-            /** Format: uuid */
-            labelStationId?: string | null;
-            labelSize?: string | null;
-        };
-        VenueRulesDto: {
-            /** Format: uuid */
-            customPackageProductId?: string | null;
-            customPackageSku?: string | null;
-            /** Format: int32 */
-            lowSessions?: number;
-            /** Format: int32 */
-            sessionEditHours?: number;
-            requireShift?: boolean;
-            /** Format: int32 */
-            warrantyLimit?: number;
-            /** Format: int32 */
-            lateCancelHours?: number;
-            /**
-             * Format: int64
-             * @description Tiền đặt cọc, VND
-             */
-            depositAmount?: number;
-            /** Format: int32 */
-            maxDiscountPercent?: number;
-            requireSignature?: boolean;
-            photoMode?: string | null;
-            sellsThroughSales?: boolean;
-        };
-        CriterionDto: {
-            /**
-             * Format: uuid
-             * @description Id bản ghi
-             */
-            id?: string;
-            /** @description Tên */
-            name?: string | null;
-            /** @description Phạm vi áp dụng */
-            scope?: string | null;
-            /** @description Bắt buộc */
-            required?: boolean;
-            /** @description Đang dùng */
-            isActive?: boolean;
         };
         StaySettingDto: {
             checkInTime?: string | null;
@@ -42057,6 +41966,11 @@ export interface components {
             desk?: components["schemas"]["StayDeskDto"];
             accounting?: components["schemas"]["StayAccountingDto"];
         };
+        StayAccountingDto: {
+            invoiceWhenOwing?: boolean;
+            /** Format: uuid */
+            cancelFeeProductId?: string | null;
+        };
         StayDeskDto: {
             requireShift?: boolean;
             /** Format: int32 */
@@ -42067,10 +41981,89 @@ export interface components {
             cancelReasons?: string[] | null;
             onlineBell?: boolean | null;
         };
-        StayAccountingDto: {
-            invoiceWhenOwing?: boolean;
+        CriterionDto: {
+            /**
+             * Format: uuid
+             * @description Id bản ghi
+             */
+            id?: string;
+            /** @description Tên */
+            name?: string | null;
+            /** @description Phạm vi áp dụng */
+            scope?: string | null;
+            /** @description Bắt buộc */
+            required?: boolean;
+            /** @description Đang dùng */
+            isActive?: boolean;
+        };
+        VenueRulesDto: {
             /** Format: uuid */
-            cancelFeeProductId?: string | null;
+            customPackageProductId?: string | null;
+            customPackageSku?: string | null;
+            /** Format: int32 */
+            lowSessions?: number;
+            /** Format: int32 */
+            sessionEditHours?: number;
+            requireShift?: boolean;
+            /** Format: int32 */
+            warrantyLimit?: number;
+            /** Format: int32 */
+            lateCancelHours?: number;
+            /**
+             * Format: int64
+             * @description Tiền đặt cọc, VND
+             */
+            depositAmount?: number;
+            /** Format: int32 */
+            maxDiscountPercent?: number;
+            requireSignature?: boolean;
+            photoMode?: string | null;
+            sellsThroughSales?: boolean;
+        };
+        DiningSettingDto: {
+            /**
+             * Format: uuid
+             * @description Id chi nhánh
+             */
+            branchId?: string;
+            serviceMode?: string | null;
+            /** Format: double */
+            serviceChargePct?: number;
+            qrMode?: string | null;
+            qrNeedsApproval?: boolean;
+            voidNeedsApproval?: boolean;
+            /** Format: int32 */
+            reservationLockMinutes?: number;
+            receiptFooter?: string | null;
+            /** Format: uuid */
+            serviceProductId?: string | null;
+            priceSource?: string | null;
+            shiftSource?: string | null;
+            sellWhenOut?: boolean;
+            extras?: components["schemas"]["DiningExtras"];
+            printing?: components["schemas"]["DiningPrinting"];
+        };
+        DiningPrinting: {
+            kitchen?: boolean;
+            void?: boolean;
+            /** Format: uuid */
+            labelStationId?: string | null;
+            labelSize?: string | null;
+        };
+        DiningExtras: {
+            requireShift?: boolean;
+            allowBillTime?: boolean;
+            /** Format: int32 */
+            dayStartMinutes?: number;
+            /** Format: int32 */
+            receiptCopies?: number;
+            /** Format: int32 */
+            reservationRemindMinutes?: number;
+            allowOpenDish?: boolean;
+            /** Format: uuid */
+            openProductId?: string | null;
+            /** Format: uuid */
+            deliveryProductId?: string | null;
         };
     };
     responses: never;
@@ -42081,6 +42074,26 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    settings_appointments_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppointmentSettingsDto"];
+                };
+            };
+        };
+    };
     channels_list: {
         parameters: {
             query?: never;
@@ -42145,7 +42158,7 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["ConversationAppFieldsControllerSetAppFieldsRequest"];
+                "application/json": components["schemas"]["SetAppFieldsRequest"];
             };
         };
         responses: {
@@ -43003,6 +43016,225 @@ export interface operations {
             };
         };
     };
+    reports_channels_list: {
+        parameters: {
+            query?: {
+                /** @description Từ ngày */
+                from?: string;
+                /** @description Đến ngày */
+                to?: string;
+                /** @description Loại */
+                kind?: "Message" | "Comment";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelsReportDto"];
+                };
+            };
+        };
+    };
+    reports_agents_kpis_list: {
+        parameters: {
+            query?: {
+                /** @description Từ ngày */
+                from?: string;
+                /** @description Đến ngày */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentsKpisDto"];
+                };
+            };
+        };
+    };
+    settings_broadcast_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BroadcastSettingsDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    settings_general_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeneralSettingsDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    settings_chat_visibility_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatVisibilitySettings"];
+                };
+            };
+        };
+    };
+    settings_zalo_personal_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ZaloPersonalSettingsDto"];
+                };
+            };
+        };
+    };
+    settings_sla_policies_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlaPolicyListDto"];
+                };
+            };
+        };
+    };
+    settings_auto_resolve_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutoResolveDto"];
+                };
+            };
+        };
+    };
+    tags_conversations_list: {
+        parameters: {
+            query?: {
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                page?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+                /** @description Id nhãn */
+                tagId?: string;
+                /** @description Từ khoá tìm kiếm */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaggableConversationPageDto"];
+                };
+            };
+        };
+    };
     types_list: {
         parameters: {
             query?: {
@@ -43417,9 +43649,9 @@ export interface operations {
     };
     directives_list: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Hộp văn bản: `sent` đã gửi, `inbox` nhận, `related` liên quan */
-                box?: string;
+                box: string;
                 /** @description Trang cần lấy, bắt đầu từ 1 */
                 page?: number;
                 /** @description Số bản ghi mỗi trang */
@@ -43521,6 +43753,26 @@ export interface operations {
             };
         };
     };
+    docs_storage_usage_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocStorageUsageDto"];
+                };
+            };
+        };
+    };
     docs_search_get: {
         parameters: {
             query: {
@@ -43582,11 +43834,11 @@ export interface operations {
     };
     events_list: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Từ ngày */
-                from?: string;
+                from: string;
                 /** @description Đến ngày */
-                to?: string;
+                to: string;
                 /** @description Loại lịch */
                 eventType?: string;
                 /** @description `true` chỉ lấy của tôi */
@@ -43795,6 +44047,35 @@ export interface operations {
                     "application/json": {
                         [key: string]: components["schemas"]["BusySlotDto"][];
                     };
+                };
+            };
+        };
+    };
+    orgchart_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgChartDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -44427,6 +44708,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    audio_files_tts_voices_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TtsVoicesResult"];
                 };
             };
         };
@@ -45632,11 +45933,11 @@ export interface operations {
     };
     reports_missed_followup_get: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Từ ngày */
-                dateFrom?: string;
+                dateFrom: string;
                 /** @description Đến ngày */
-                dateTo?: string;
+                dateTo: string;
                 /** @description Số phút tối đa phải phản hồi */
                 slaMinutes?: number;
                 /** @description Trạng thái */
@@ -45665,11 +45966,11 @@ export interface operations {
     };
     reports_queues_list: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Từ ngày */
-                dateFrom?: string;
+                dateFrom: string;
                 /** @description Đến ngày */
-                dateTo?: string;
+                dateTo: string;
                 /** @description Id nhóm trực tổng đài */
                 queueId?: string;
             };
@@ -46860,6 +47161,46 @@ export interface operations {
             };
         };
     };
+    assignment_settings_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeadAssignmentSettingsDto"];
+                };
+            };
+        };
+    };
+    care_reminders_settings_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CareReminderSettings"];
+                };
+            };
+        };
+    };
     contacts_list: {
         parameters: {
             query?: {
@@ -47123,6 +47464,26 @@ export interface operations {
             };
         };
     };
+    contacts_stats_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactListStatsDto"];
+                };
+            };
+        };
+    };
     contacts_get: {
         parameters: {
             query?: never;
@@ -47379,7 +47740,7 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["ContactsControllerSetAppFieldsRequest"];
+                "application/json": components["schemas"]["SetAppFieldsRequest"];
             };
         };
         responses: {
@@ -48057,6 +48418,26 @@ export interface operations {
             };
         };
     };
+    lead_scoring_settings_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeadScoringSettingsDto"];
+                };
+            };
+        };
+    };
     opportunities_changes_list: {
         parameters: {
             query?: {
@@ -48730,13 +49111,227 @@ export interface operations {
             };
         };
     };
+    reports_v2_revenue_series_list: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+                /** @description Loại */
+                kind?: string;
+                /** @description Độ dài mỗi mốc thời gian: day, week hoặc month */
+                granularity?: string;
+                /** @description Tách số liệu theo phân hệ phát sinh doanh thu */
+                splitBySource?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RevenuePointDto"][];
+                };
+            };
+        };
+    };
+    reports_v2_revenue_breakdown_get: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+                /** @description Loại */
+                kind?: string;
+                /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
+                by?: string;
+                /** @description Số dòng tối đa trả về */
+                top?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RevenueBreakdownRowDto"][];
+                };
+            };
+        };
+    };
+    reports_v2_customers_list: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+                /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
+                by?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerBaseDto"];
+                };
+            };
+        };
+    };
+    reports_v2_care_get: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CareReportDto"];
+                };
+            };
+        };
+    };
+    reports_v2_team_activity_get: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamActivityDto"];
+                };
+            };
+        };
+    };
+    reports_v2_leads_speed_get: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+                /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
+                by?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeadSpeedDto"];
+                };
+            };
+        };
+    };
     reports_v2_leads_stages_list: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Từ ngày */
-                from?: string;
+                from: string;
                 /** @description Đến ngày */
-                to?: string;
+                to: string;
                 /** @description Kỳ so sánh */
                 compare?: string;
                 /** @description Id các chi nhánh */
@@ -48767,11 +49362,11 @@ export interface operations {
     };
     reports_v2_leads_stages_contacts_list: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Từ ngày */
-                from?: string;
+                from: string;
                 /** @description Đến ngày */
-                to?: string;
+                to: string;
                 /** @description Kỳ so sánh */
                 compare?: string;
                 /** @description Id các chi nhánh */
@@ -48812,11 +49407,11 @@ export interface operations {
     };
     reports_v2_leads_notes_list: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Từ ngày */
-                from?: string;
+                from: string;
                 /** @description Đến ngày */
-                to?: string;
+                to: string;
                 /** @description Kỳ so sánh */
                 compare?: string;
                 /** @description Id các chi nhánh */
@@ -48847,6 +49442,127 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LeadNoteItemsDto"];
+                };
+            };
+        };
+    };
+    reports_v2_leads_interactions_list: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+                /** @description Loại */
+                kind?: string;
+                /** @description Người thực hiện */
+                actor?: string;
+                /** @description Bước */
+                stage?: string;
+                /** @description Tính cả các thay đổi do hệ thống tự làm */
+                includeAutomated?: boolean;
+                /** @description Cách trình bày danh sách: timeline theo thời gian, contact theo khách */
+                view?: string;
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                page?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeadInteractionsDto"];
+                };
+            };
+        };
+    };
+    reports_v2_retention_get: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionDto"];
+                };
+            };
+        };
+    };
+    reports_v2_conversations_revenue_get: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
+                /** @description Kỳ so sánh */
+                compare?: string;
+                /** @description Id các chi nhánh */
+                branchIds?: string[];
+                /** @description Id các nhân viên */
+                staffIds?: string[];
+                /** @description Các nguồn */
+                sources?: string[];
+                /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
+                by?: string;
+                /** @description Loại */
+                kind?: string;
+                /** @description Số ngày sau tương tác mà khoản thu vẫn được tính */
+                windowDays?: number;
+                /** @description Mã */
+                key?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationRevenueDto"];
                 };
             };
         };
@@ -48900,6 +49616,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    tags_usage_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TagUsageDto"][];
                 };
             };
         };
@@ -50629,6 +51365,35 @@ export interface operations {
             };
         };
     };
+    invoices_paid_not_invoiced_get: {
+        parameters: {
+            query?: {
+                /** @description Chỉ lấy khoản đã thu quá số giờ này */
+                olderThanHours?: number;
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                pageNumber?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaidNotInvoicedPageDto"];
+                };
+            };
+        };
+    };
     invoices_get: {
         parameters: {
             query?: never;
@@ -50684,6 +51449,62 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InvoiceSummaryDto"];
+                };
+            };
+        };
+    };
+    reports_timeseries_list: {
+        parameters: {
+            query?: {
+                /** @description Từ ngày */
+                fromDate?: string;
+                /** @description Đến ngày */
+                toDate?: string;
+                /** @description Id chi nhánh */
+                branchId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyPointDto"][];
+                };
+            };
+        };
+    };
+    reports_top_buyers_list: {
+        parameters: {
+            query?: {
+                /** @description Từ ngày */
+                fromDate?: string;
+                /** @description Đến ngày */
+                toDate?: string;
+                /** @description Số bản ghi tối đa trả về */
+                limit?: number;
+                /** @description Id chi nhánh */
+                branchId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopBuyerDto"][];
                 };
             };
         };
@@ -52133,6 +52954,73 @@ export interface operations {
             };
         };
     };
+    contracts_remaining_value_get: {
+        parameters: {
+            query?: {
+                /** @description Số liệu tính đến thời điểm */
+                asOf?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Id bản ghi */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractRemainingValueDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    contracts_cancel_wallet_preview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id bản ghi */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractCancelWalletPreviewDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     contracts_payments_list: {
         parameters: {
             query?: {
@@ -52193,6 +53081,130 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    workout_exercises_list: {
+        parameters: {
+            query?: {
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                pageNumber?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+                /** @description Từ khoá tìm kiếm */
+                search?: string;
+                /** @description Id danh mục */
+                categoryId?: string;
+                /** @description Cấp */
+                level?: string;
+                /** @description Lọc theo nhóm cơ */
+                muscleGroup?: string;
+                /** @description Có sẵn của hệ thống */
+                isSystem?: boolean;
+                /** @description Lọc theo dụng cụ */
+                equipment?: string;
+                /** @description Nguồn */
+                source?: string;
+                /** @description true để chỉ lấy bài tập do nhân viên tự đặt tên khi soạn giáo án */
+                adHoc?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfExerciseSummaryDto"];
+                };
+            };
+        };
+    };
+    workout_exercises_muscle_groups_list: {
+        parameters: {
+            query?: {
+                /** @description Có sẵn của hệ thống */
+                isSystem?: boolean;
+                /** @description Nguồn */
+                source?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+        };
+    };
+    workout_exercises_equipments_list: {
+        parameters: {
+            query?: {
+                /** @description Có sẵn của hệ thống */
+                isSystem?: boolean;
+                /** @description Nguồn */
+                source?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+        };
+    };
+    nutrition_foods_list: {
+        parameters: {
+            query?: {
+                /** @description Từ khoá tìm kiếm */
+                search?: string;
+                /** @description Nhóm phân loại */
+                category?: string;
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                pageNumber?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+                /** @description Có sẵn của hệ thống */
+                isSystem?: boolean;
+                /** @description Nguồn */
+                source?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfFoodSummaryDto"];
                 };
             };
         };
@@ -52605,6 +53617,35 @@ export interface operations {
             };
         };
     };
+    members_stats_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberStatsDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     members_get: {
         parameters: {
             query?: never;
@@ -52747,6 +53788,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagedResultOfSubscriptionSummaryDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    members_subscriptions_time_slots_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id bản ghi */
+                id: string;
+                /** @description Id gói đã đăng ký */
+                subscriptionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionTimeSlotsDto"];
                 };
             };
             /** @description Not Found */
@@ -53646,6 +54721,58 @@ export interface operations {
             };
         };
     };
+    programs_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramDto"][];
+                };
+            };
+        };
+    };
+    programs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id bản ghi */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramDetailDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     pt_sessions_list: {
         parameters: {
             query?: {
@@ -53817,13 +54944,368 @@ export interface operations {
             };
         };
     };
-    attendance_shifts_range_get: {
+    reports_registrations_list: {
+        parameters: {
+            query?: {
+                /** @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service */
+                groupBy?: string;
+                /** @description Từ ngày */
+                dateFrom?: string;
+                /** @description Đến ngày */
+                dateTo?: string;
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
+                allBranches?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegistrationsByPeriodDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    reports_checkin_by_period_get: {
+        parameters: {
+            query?: {
+                /** @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service */
+                groupBy?: string;
+                /** @description Từ ngày */
+                dateFrom?: string;
+                /** @description Đến ngày */
+                dateTo?: string;
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
+                allBranches?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckinsByPeriodDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    reports_service_frequency_get: {
         parameters: {
             query?: {
                 /** @description Từ ngày */
-                from?: string;
+                dateFrom?: string;
                 /** @description Đến ngày */
-                to?: string;
+                dateTo?: string;
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description Mã dịch vụ */
+                serviceCode?: string;
+                /** @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service */
+                groupBy?: string;
+                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
+                allBranches?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServiceFrequencyReportDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    reports_revenue_by_service_get: {
+        parameters: {
+            query?: {
+                /** @description Từ ngày */
+                dateFrom?: string;
+                /** @description Đến ngày */
+                dateTo?: string;
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service */
+                groupBy?: string;
+                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
+                allBranches?: boolean;
+                /** @description Mã dịch vụ */
+                serviceCode?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RevenueByServiceReportDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    settings_staff_attendance_weekly_off_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffWeeklyOffDto"];
+                };
+            };
+        };
+    };
+    settings_contract_expiring_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpiringWarningDaysDto"];
+                };
+            };
+        };
+    };
+    settings_team_scope_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamScopeModeDto"];
+                };
+            };
+        };
+    };
+    settings_goal_tracking_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoalTrackingConfigDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    settings_contract_approval_queue_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractApprovalQueueSettingsDto"];
+                };
+            };
+        };
+    };
+    settings_action_discount_base_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActionDiscountBaseSettingsDto"];
+                };
+            };
+        };
+    };
+    settings_overflow_cancel_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverflowCancelSettingsDto"];
+                };
+            };
+        };
+    };
+    staff_status_counts_list: {
+        parameters: {
+            query?: {
+                /** @description Vai trò */
+                role?: string;
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description Id chức vụ */
+                positionId?: string;
+                /** @description Từ khoá tìm kiếm */
+                search?: string;
+                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
+                allBranches?: boolean;
+                /** @description Id phòng ban */
+                departmentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffStatusCountsDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    attendance_shifts_range_get: {
+        parameters: {
+            query: {
+                /** @description Từ ngày */
+                from: string;
+                /** @description Đến ngày */
+                to: string;
                 /** @description Id phòng ban */
                 orgUnitId?: string;
                 /** @description Id nhân viên */
@@ -53852,9 +55334,9 @@ export interface operations {
     };
     attendance_raw_get: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Ngày */
-                date?: string;
+                date: string;
                 /** @description Id nhân viên */
                 employeeId?: string;
                 /** @description Id phòng ban */
@@ -54114,11 +55596,11 @@ export interface operations {
     };
     attendance_leaves_monthly_balance_get: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Năm */
-                year?: number;
+                year: number;
                 /** @description Tháng, 1 đến 12 */
-                month?: number;
+                month: number;
                 /** @description Id nhân viên */
                 employeeId?: string;
             };
@@ -54224,6 +55706,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AttendanceSummaryMonthDto"];
+                };
+            };
+        };
+    };
+    attendance_symbol_legend_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendanceSymbolLegendItemDto"][];
                 };
             };
         };
@@ -54370,11 +55872,11 @@ export interface operations {
     };
     attendance_clock_history_daily_get: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Từ ngày */
-                from?: string;
+                from: string;
                 /** @description Đến ngày */
-                to?: string;
+                to: string;
                 /** @description Id nhân viên */
                 employeeId?: string;
                 /** @description Id phòng ban */
@@ -54407,11 +55909,11 @@ export interface operations {
     };
     attendance_clock_history_timeline_get: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Từ ngày */
-                from?: string;
+                from: string;
                 /** @description Đến ngày */
-                to?: string;
+                to: string;
             };
             header?: never;
             path: {
@@ -54433,6 +55935,26 @@ export interface operations {
             };
         };
     };
+    contract_code_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractCodeConfigDto"];
+                };
+            };
+        };
+    };
     hrm_contracts_list: {
         parameters: {
             query?: {
@@ -54444,6 +55966,7 @@ export interface operations {
                 status?: "DRAFT" | "ACTIVE" | "EXPIRED" | "TERMINATED";
                 /** @description Từ khoá tìm kiếm */
                 search?: string;
+                /** @description Cách trình bày danh sách: timeline theo thời gian, contact theo khách */
                 view?: string;
                 /** @description Trang cần lấy, bắt đầu từ 1 */
                 page?: number;
@@ -54576,6 +56099,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    employee_code_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeCodeConfigDto"];
                 };
             };
         };
@@ -54877,6 +56420,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagedResultOfOvertimeRequestDto"];
+                };
+            };
+        };
+    };
+    recruitment_pipeline_stages_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PipelineStageDto"][];
                 };
             };
         };
@@ -55331,7 +56894,7 @@ export interface operations {
             };
         };
     };
-    reports_channels_list: {
+    marketing_reports_channels_list: {
         parameters: {
             query?: {
                 /** @description Từ ngày */
@@ -55406,6 +56969,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SenderProfileDto"][];
+                };
+            };
+        };
+    };
+    settings_compliance_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComplianceSettingsDto"];
+                };
+            };
+        };
+    };
+    settings_automation_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationSettingsDto"];
+                };
+            };
+        };
+    };
+    settings_branding_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrandingSettingsDto"];
                 };
             };
         };
@@ -55794,6 +57417,221 @@ export interface operations {
             };
         };
     };
+    boms_list: {
+        parameters: {
+            query?: {
+                /** @description Id sản phẩm */
+                productId?: string;
+                /** @description Trạng thái */
+                status?: "DRAFT" | "ACTIVE" | "ARCHIVED" | "CONFIGURED";
+                /** @description Từ khoá tìm kiếm */
+                search?: string;
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                page?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+                /** @description Là công thức mẻ */
+                isRecipe?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BomSummaryDtoPagedResult"];
+                };
+            };
+        };
+    };
+    boms_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id bản ghi */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BomDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    production_orders_list: {
+        parameters: {
+            query?: {
+                /** @description Trạng thái */
+                status?: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "TO_CLOSE" | "CLOSED" | "CANCELLED";
+                /** @description Id sản phẩm */
+                productId?: string;
+                /** @description Id tổ sản xuất */
+                workcenterId?: string;
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description Từ khoá tìm kiếm */
+                search?: string;
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                page?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+                /** @description `true` chỉ lấy lệnh chưa xong, xếp theo thứ tự ưu tiên */
+                byPriority?: boolean;
+                /** @description Loại */
+                kind?: "NORMAL" | "REWORK" | "DISASSEMBLY" | "TRIAL" | "REPAIR";
+                /** @description `true` chỉ lấy lệnh gốc, không lấy lệnh con */
+                treeRoots?: boolean;
+                /** @description Id dự án */
+                projectId?: string;
+                /** @description Id nhãn trạng thái */
+                statusTagId?: string;
+                /** @description Đã khoá */
+                isLocked?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductionOrderSummaryDtoPagedResult"];
+                };
+            };
+        };
+    };
+    production_orders_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id bản ghi */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductionOrderDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    production_orders_labor_logs_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id bản ghi */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LaborLogDto"][];
+                };
+            };
+        };
+    };
+    mrp_settings_list: {
+        parameters: {
+            query?: {
+                /** @description Id tổ sản xuất */
+                workcenterId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MrpSettingsDto"];
+                };
+            };
+        };
+    };
+    workshops_list: {
+        parameters: {
+            query?: {
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description `true` lấy cả mục đã ngừng dùng */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkCenterDto"][];
+                };
+            };
+        };
+    };
     intents_get: {
         parameters: {
             query?: {
@@ -55989,6 +57827,26 @@ export interface operations {
             };
         };
     };
+    care_milestones_settings_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CareMilestoneSettings"];
+                };
+            };
+        };
+    };
     cashbook_transactions_list: {
         parameters: {
             query?: {
@@ -56020,6 +57878,49 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    cashier_shifts_variance_settings_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashierVarianceSettingsDto"];
+                };
+            };
+        };
+    };
+    customers_stats_get: {
+        parameters: {
+            query?: {
+                /** @description Id chi nhánh */
+                branchId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerStatsDto"];
                 };
             };
         };
@@ -56088,6 +57989,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CustomerListResult"];
+                };
+            };
+        };
+    };
+    customers_deleted_get: {
+        parameters: {
+            query?: {
+                /** @description Từ khoá tìm kiếm */
+                search?: string;
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                pageNumber?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfDeletedCustomerDto"];
                 };
             };
         };
@@ -56442,6 +58370,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagedResultOfLotTrackingDto"];
+                };
+            };
+        };
+    };
+    locations_provinces_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProvinceDto"][];
                 };
             };
         };
@@ -58327,2083 +60275,6 @@ export interface operations {
             };
         };
     };
-    suppliers_list: {
-        parameters: {
-            query?: {
-                /** @description Từ khoá tìm kiếm */
-                search?: string;
-                /** @description Trạng thái */
-                status?: string;
-                /** @description Id danh mục */
-                categoryId?: string;
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                pageNumber?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-                /** @description Bộ lọc dựng sẵn, ví dụ khách đang nợ */
-                smartView?: string;
-                /** @description Loại đối tác */
-                partnerType?: string;
-                /** @description Tổng tiền mua từ, VND */
-                totalPurchaseFrom?: number;
-                /** @description Tổng tiền mua đến, VND */
-                totalPurchaseTo?: number;
-                /** @description Nợ từ, VND */
-                debtFrom?: number;
-                /** @description Nợ đến, VND */
-                debtTo?: number;
-                /** @description Cột dùng để sắp xếp */
-                sortBy?: string;
-                /** @description Chiều sắp xếp: `asc` tăng, `desc` giảm */
-                sortDir?: string;
-                /** @description Id khách hàng trong CRM */
-                crmContactId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SupplierListResult"];
-                };
-            };
-        };
-    };
-    suppliers_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id bản ghi */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SupplierDetailDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    vouchers_validate_get: {
-        parameters: {
-            query: {
-                /** @description Mã */
-                code: string;
-                /** @description Tiền hàng trước giảm giá, VND */
-                orderSubtotal?: number;
-                /** @description Phí giao hàng, VND */
-                shippingFee?: number;
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description Id khách hàng trong Bán hàng */
-                customerId?: string;
-                /** @description Id nhóm khách */
-                customerGroupId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VoucherValidationDto"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    boms_list: {
-        parameters: {
-            query?: {
-                /** @description Id sản phẩm */
-                productId?: string;
-                /** @description Trạng thái */
-                status?: "DRAFT" | "ACTIVE" | "ARCHIVED" | "CONFIGURED";
-                /** @description Từ khoá tìm kiếm */
-                search?: string;
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                page?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-                /** @description Là công thức mẻ */
-                isRecipe?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BomSummaryDtoPagedResult"];
-                };
-            };
-        };
-    };
-    boms_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id bản ghi */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BomDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    production_orders_list: {
-        parameters: {
-            query?: {
-                /** @description Trạng thái */
-                status?: "DRAFT" | "RELEASED" | "IN_PROGRESS" | "TO_CLOSE" | "CLOSED" | "CANCELLED";
-                /** @description Id sản phẩm */
-                productId?: string;
-                /** @description Id tổ sản xuất */
-                workcenterId?: string;
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description Từ khoá tìm kiếm */
-                search?: string;
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                page?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-                /** @description `true` chỉ lấy lệnh chưa xong, xếp theo thứ tự ưu tiên */
-                byPriority?: boolean;
-                /** @description Loại */
-                kind?: "NORMAL" | "REWORK" | "DISASSEMBLY" | "TRIAL" | "REPAIR";
-                /** @description `true` chỉ lấy lệnh gốc, không lấy lệnh con */
-                treeRoots?: boolean;
-                /** @description Id dự án */
-                projectId?: string;
-                /** @description Id nhãn trạng thái */
-                statusTagId?: string;
-                /** @description Đã khoá */
-                isLocked?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProductionOrderSummaryDtoPagedResult"];
-                };
-            };
-        };
-    };
-    production_orders_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id bản ghi */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProductionOrderDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    production_orders_labor_logs_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id bản ghi */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LaborLogDto"][];
-                };
-            };
-        };
-    };
-    mrp_settings_list: {
-        parameters: {
-            query?: {
-                /** @description Id tổ sản xuất */
-                workcenterId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MrpSettingsDto"];
-                };
-            };
-        };
-    };
-    workshops_list: {
-        parameters: {
-            query?: {
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description `true` lấy cả mục đã ngừng dùng */
-                includeInactive?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WorkCenterDto"][];
-                };
-            };
-        };
-    };
-    audio_files_tts_voices_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TtsVoicesResult"];
-                };
-            };
-        };
-    };
-    settings_appointments_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppointmentSettingsDto"];
-                };
-            };
-        };
-    };
-    comm_reports_channels_list: {
-        parameters: {
-            query?: {
-                /** @description Từ ngày */
-                from?: string;
-                /** @description Đến ngày */
-                to?: string;
-                /** @description Loại */
-                kind?: "Message" | "Comment";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ChannelsReportDto"];
-                };
-            };
-        };
-    };
-    reports_agents_kpis_list: {
-        parameters: {
-            query?: {
-                /** @description Từ ngày */
-                from?: string;
-                /** @description Đến ngày */
-                to?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AgentsKpisDto"];
-                };
-            };
-        };
-    };
-    settings_broadcast_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BroadcastSettingsDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    settings_general_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GeneralSettingsDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    settings_chat_visibility_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ChatVisibilitySettings"];
-                };
-            };
-        };
-    };
-    settings_zalo_personal_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ZaloPersonalSettingsDto"];
-                };
-            };
-        };
-    };
-    settings_sla_policies_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SlaPolicyListDto"];
-                };
-            };
-        };
-    };
-    settings_auto_resolve_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AutoResolveDto"];
-                };
-            };
-        };
-    };
-    tags_conversations_list: {
-        parameters: {
-            query?: {
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                page?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-                /** @description Id nhãn */
-                tagId?: string;
-                /** @description Từ khoá tìm kiếm */
-                search?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaggableConversationPageDto"];
-                };
-            };
-        };
-    };
-    assignment_settings_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LeadAssignmentSettingsDto"];
-                };
-            };
-        };
-    };
-    care_reminders_settings_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CareReminderSettings"];
-                };
-            };
-        };
-    };
-    contacts_stats_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactListStatsDto"];
-                };
-            };
-        };
-    };
-    lead_scoring_settings_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LeadScoringSettingsDto"];
-                };
-            };
-        };
-    };
-    reports_v2_revenue_series_list: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-                /** @description Loại */
-                kind?: string;
-                /** @description Độ dài mỗi mốc thời gian: day, week hoặc month */
-                granularity?: string;
-                /** @description Tách số liệu theo phân hệ phát sinh doanh thu */
-                splitBySource?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevenuePointDto"][];
-                };
-            };
-        };
-    };
-    reports_v2_revenue_breakdown_get: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-                /** @description Loại */
-                kind?: string;
-                /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
-                by?: string;
-                /** @description Số dòng tối đa trả về */
-                top?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevenueBreakdownRowDto"][];
-                };
-            };
-        };
-    };
-    reports_v2_customers_list: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-                /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
-                by?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomerBaseDto"];
-                };
-            };
-        };
-    };
-    reports_v2_care_get: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CareReportDto"];
-                };
-            };
-        };
-    };
-    reports_v2_team_activity_get: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeamActivityDto"];
-                };
-            };
-        };
-    };
-    reports_v2_leads_speed_get: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-                /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
-                by?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LeadSpeedDto"];
-                };
-            };
-        };
-    };
-    reports_v2_leads_interactions_list: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-                /** @description Loại */
-                kind?: string;
-                /** @description Người thực hiện */
-                actor?: string;
-                /** @description Bước */
-                stage?: string;
-                /** @description Tính cả các thay đổi do hệ thống tự làm */
-                includeAutomated?: boolean;
-                /** @description Cách trình bày danh sách: timeline theo thời gian, contact theo khách */
-                view?: string;
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                page?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LeadInteractionsDto"];
-                };
-            };
-        };
-    };
-    reports_v2_retention_get: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RetentionDto"];
-                };
-            };
-        };
-    };
-    reports_v2_conversations_revenue_get: {
-        parameters: {
-            query: {
-                /** @description Từ ngày */
-                from: string;
-                /** @description Đến ngày */
-                to: string;
-                /** @description Kỳ so sánh */
-                compare?: string;
-                /** @description Id các chi nhánh */
-                branchIds?: string[];
-                /** @description Id các nhân viên */
-                staffIds?: string[];
-                /** @description Các nguồn */
-                sources?: string[];
-                /** @description Chiều phân nhóm, tuỳ báo cáo: staff, branch, source hoặc lifecycle */
-                by?: string;
-                /** @description Loại */
-                kind?: string;
-                /** @description Số ngày sau tương tác mà khoản thu vẫn được tính */
-                windowDays?: number;
-                /** @description Mã */
-                key?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ConversationRevenueDto"];
-                };
-            };
-        };
-    };
-    tags_usage_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TagUsageDto"][];
-                };
-            };
-        };
-    };
-    invoices_paid_not_invoiced_get: {
-        parameters: {
-            query?: {
-                /** @description Chỉ lấy khoản đã thu quá số giờ này */
-                olderThanHours?: number;
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                pageNumber?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaidNotInvoicedPageDto"];
-                };
-            };
-        };
-    };
-    reports_timeseries_list: {
-        parameters: {
-            query?: {
-                /** @description Từ ngày */
-                fromDate?: string;
-                /** @description Đến ngày */
-                toDate?: string;
-                /** @description Id chi nhánh */
-                branchId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DailyPointDto"][];
-                };
-            };
-        };
-    };
-    reports_top_buyers_list: {
-        parameters: {
-            query?: {
-                /** @description Từ ngày */
-                fromDate?: string;
-                /** @description Đến ngày */
-                toDate?: string;
-                /** @description Số bản ghi tối đa trả về */
-                limit?: number;
-                /** @description Id chi nhánh */
-                branchId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TopBuyerDto"][];
-                };
-            };
-        };
-    };
-    contracts_remaining_value_get: {
-        parameters: {
-            query?: {
-                /** @description Số liệu tính đến thời điểm */
-                asOf?: string;
-            };
-            header?: never;
-            path: {
-                /** @description Id bản ghi */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContractRemainingValueDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    contracts_cancel_wallet_preview_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id bản ghi */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContractCancelWalletPreviewDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    workout_exercises_list: {
-        parameters: {
-            query?: {
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                pageNumber?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-                /** @description Từ khoá tìm kiếm */
-                search?: string;
-                /** @description Id danh mục */
-                categoryId?: string;
-                /** @description Cấp */
-                level?: string;
-                /** @description Lọc theo nhóm cơ */
-                muscleGroup?: string;
-                /** @description Có sẵn của hệ thống */
-                isSystem?: boolean;
-                /** @description Lọc theo dụng cụ */
-                equipment?: string;
-                /** @description Nguồn */
-                source?: string;
-                /** @description true để chỉ lấy bài tập do nhân viên tự đặt tên khi soạn giáo án */
-                adHoc?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PagedResultOfExerciseSummaryDto"];
-                };
-            };
-        };
-    };
-    workout_exercises_muscle_groups_list: {
-        parameters: {
-            query?: {
-                /** @description Có sẵn của hệ thống */
-                isSystem?: boolean;
-                /** @description Nguồn */
-                source?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": string[];
-                };
-            };
-        };
-    };
-    workout_exercises_equipments_list: {
-        parameters: {
-            query?: {
-                /** @description Có sẵn của hệ thống */
-                isSystem?: boolean;
-                /** @description Nguồn */
-                source?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": string[];
-                };
-            };
-        };
-    };
-    nutrition_foods_list: {
-        parameters: {
-            query?: {
-                /** @description Từ khoá tìm kiếm */
-                search?: string;
-                /** @description Nhóm phân loại */
-                category?: string;
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                pageNumber?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-                /** @description Có sẵn của hệ thống */
-                isSystem?: boolean;
-                /** @description Nguồn */
-                source?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PagedResultOfFoodSummaryDto"];
-                };
-            };
-        };
-    };
-    members_stats_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MemberStatsDto"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    members_subscriptions_time_slots_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id bản ghi */
-                id: string;
-                /** @description Id gói đã đăng ký */
-                subscriptionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SubscriptionTimeSlotsDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    programs_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProgramDto"][];
-                };
-            };
-        };
-    };
-    programs_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id bản ghi */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProgramDetailDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    reports_registrations_list: {
-        parameters: {
-            query?: {
-                /** @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service */
-                groupBy?: string;
-                /** @description Từ ngày */
-                dateFrom?: string;
-                /** @description Đến ngày */
-                dateTo?: string;
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
-                allBranches?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationsByPeriodDto"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    reports_checkin_by_period_get: {
-        parameters: {
-            query?: {
-                /** @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service */
-                groupBy?: string;
-                /** @description Từ ngày */
-                dateFrom?: string;
-                /** @description Đến ngày */
-                dateTo?: string;
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
-                allBranches?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CheckinsByPeriodDto"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    reports_service_frequency_get: {
-        parameters: {
-            query?: {
-                /** @description Từ ngày */
-                dateFrom?: string;
-                /** @description Đến ngày */
-                dateTo?: string;
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description Mã dịch vụ */
-                serviceCode?: string;
-                /** @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service */
-                groupBy?: string;
-                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
-                allBranches?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ServiceFrequencyReportDto"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    reports_revenue_by_service_get: {
-        parameters: {
-            query?: {
-                /** @description Từ ngày */
-                dateFrom?: string;
-                /** @description Đến ngày */
-                dateTo?: string;
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description Cách gộp số liệu, tuỳ báo cáo: month, quarter, year hoặc service */
-                groupBy?: string;
-                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
-                allBranches?: boolean;
-                /** @description Mã dịch vụ */
-                serviceCode?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevenueByServiceReportDto"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    settings_staff_attendance_weekly_off_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StaffWeeklyOffDto"];
-                };
-            };
-        };
-    };
-    settings_contract_expiring_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExpiringWarningDaysDto"];
-                };
-            };
-        };
-    };
-    settings_team_scope_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeamScopeModeDto"];
-                };
-            };
-        };
-    };
-    settings_goal_tracking_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GoalTrackingConfigDto"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    settings_contract_approval_queue_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContractApprovalQueueSettingsDto"];
-                };
-            };
-        };
-    };
-    settings_action_discount_base_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ActionDiscountBaseSettingsDto"];
-                };
-            };
-        };
-    };
-    settings_overflow_cancel_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OverflowCancelSettingsDto"];
-                };
-            };
-        };
-    };
-    staff_status_counts_list: {
-        parameters: {
-            query?: {
-                /** @description Vai trò */
-                role?: string;
-                /** @description Id chi nhánh */
-                branchId?: string;
-                /** @description Id chức vụ */
-                positionId?: string;
-                /** @description Từ khoá tìm kiếm */
-                search?: string;
-                /** @description `true` lấy mọi chi nhánh trong phạm vi quyền */
-                allBranches?: boolean;
-                /** @description Id phòng ban */
-                departmentId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StaffStatusCountsDto"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    attendance_symbol_legend_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AttendanceSymbolLegendItemDto"][];
-                };
-            };
-        };
-    };
-    contract_code_config_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContractCodeConfigDto"];
-                };
-            };
-        };
-    };
-    employee_code_config_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployeeCodeConfigDto"];
-                };
-            };
-        };
-    };
-    recruitment_pipeline_stages_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PipelineStageDto"][];
-                };
-            };
-        };
-    };
-    settings_compliance_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ComplianceSettingsDto"];
-                };
-            };
-        };
-    };
-    settings_automation_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AutomationSettingsDto"];
-                };
-            };
-        };
-    };
-    settings_branding_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BrandingSettingsDto"];
-                };
-            };
-        };
-    };
-    docs_storage_usage_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DocStorageUsageDto"];
-                };
-            };
-        };
-    };
-    orgchart_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrgChartDto"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    care_milestones_settings_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CareMilestoneSettings"];
-                };
-            };
-        };
-    };
-    cashier_shifts_variance_settings_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CashierVarianceSettingsDto"];
-                };
-            };
-        };
-    };
-    customers_stats_get: {
-        parameters: {
-            query?: {
-                /** @description Id chi nhánh */
-                branchId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomerStatsDto"];
-                };
-            };
-        };
-    };
-    customers_deleted_get: {
-        parameters: {
-            query?: {
-                /** @description Từ khoá tìm kiếm */
-                search?: string;
-                /** @description Trang cần lấy, bắt đầu từ 1 */
-                pageNumber?: number;
-                /** @description Số bản ghi mỗi trang */
-                pageSize?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PagedResultOfDeletedCustomerDto"];
-                };
-            };
-        };
-    };
-    locations_provinces_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProvinceDto"][];
-                };
-            };
-        };
-    };
     settings_branches_list: {
         parameters: {
             query?: never;
@@ -60563,6 +60434,129 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ShippingConfigDto"];
+                };
+            };
+        };
+    };
+    suppliers_list: {
+        parameters: {
+            query?: {
+                /** @description Từ khoá tìm kiếm */
+                search?: string;
+                /** @description Trạng thái */
+                status?: string;
+                /** @description Id danh mục */
+                categoryId?: string;
+                /** @description Trang cần lấy, bắt đầu từ 1 */
+                pageNumber?: number;
+                /** @description Số bản ghi mỗi trang */
+                pageSize?: number;
+                /** @description Bộ lọc dựng sẵn, ví dụ khách đang nợ */
+                smartView?: string;
+                /** @description Loại đối tác */
+                partnerType?: string;
+                /** @description Tổng tiền mua từ, VND */
+                totalPurchaseFrom?: number;
+                /** @description Tổng tiền mua đến, VND */
+                totalPurchaseTo?: number;
+                /** @description Nợ từ, VND */
+                debtFrom?: number;
+                /** @description Nợ đến, VND */
+                debtTo?: number;
+                /** @description Cột dùng để sắp xếp */
+                sortBy?: string;
+                /** @description Chiều sắp xếp: `asc` tăng, `desc` giảm */
+                sortDir?: string;
+                /** @description Id khách hàng trong CRM */
+                crmContactId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierListResult"];
+                };
+            };
+        };
+    };
+    suppliers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id bản ghi */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierDetailDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    vouchers_validate_get: {
+        parameters: {
+            query: {
+                /** @description Mã */
+                code: string;
+                /** @description Tiền hàng trước giảm giá, VND */
+                orderSubtotal?: number;
+                /** @description Phí giao hàng, VND */
+                shippingFee?: number;
+                /** @description Id chi nhánh */
+                branchId?: string;
+                /** @description Id khách hàng trong Bán hàng */
+                customerId?: string;
+                /** @description Id nhóm khách */
+                customerGroupId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoucherValidationDto"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
