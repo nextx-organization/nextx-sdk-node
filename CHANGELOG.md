@@ -2,6 +2,214 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.5.5 (2026-12-30)
+
+### Thêm mới
+
+- `GET /api/v1/mrp/quality/certificates`: Danh sách chứng nhận chất lượng đã cấp theo lô.
+- `GET /api/v1/mrp/quality/certificates/{id}`: Một chứng nhận chất lượng kèm kết quả từng tiêu chí.
+- `GET /api/v1/mrp/lean/kanban`: Các vòng thẻ Kanban của trạm và tình trạng từng thẻ.
+- `GET /api/v1/mrp/planning/mrp-runs`: Lịch sử các lượt tính nhu cầu vật tư (MRP).
+- `GET /api/v1/mrp/planning/warehouse-plans`: Mức tồn an toàn, điểm đặt lại và lượng chuyển của từng mặt hàng theo kho.
+- `GET /api/v1/mrp/projects`: Danh sách dự án sản xuất kèm tiến độ.
+- `GET /api/v1/mrp/projects/{id}`: Chi tiết một dự án: hạng mục, lệnh sản xuất và hàng mua riêng.
+- `GET /api/v1/mrp/quality/inspections`: Danh sách phiếu kiểm chất lượng.
+- `GET /api/v1/mrp/quality/inspections/{id}`: Một phiếu kiểm kèm số đo từng tiêu chí.
+- `GET /api/v1/mrp/quality/stock`: Hàng đang chờ kiểm hoặc bị khoá.
+- `GET /api/v1/mrp/quality/issues`: Danh sách sự cố chất lượng.
+- `GET /api/v1/mrp/quality/issues/{id}`: Một sự cố chất lượng: nguyên nhân, hành động và hàng bị khoá.
+- `GET /api/v1/mrp/planning/sop/groups`: Danh sách nhóm mặt hàng dùng để lập kế hoạch.
+- `GET /api/v1/mrp/subcontract/subcontractors`: Danh sách bên gia công ngoài.
+- `GET /api/v1/office/docs/{id}/share`: Ai được xem, sửa một thư mục hoặc tài liệu.
+- `GET /api/v1/office/folders`: Cây thư mục tài liệu.
+- `GET /api/v1/office/objectives/task-goals`: Mục tiêu mà mỗi công việc đang gắn vào.
+- `GET /api/v1/office/objectives/{id}`: Một mục tiêu kèm các kết quả then chốt.
+- `GET /api/v1/office/objectives/key-results/{keyResultId}/check-ins`: Lịch sử cập nhật của một kết quả then chốt.
+- `GET /api/v1/office/objectives/{id}/links`: Công việc và danh sách việc gắn với một mục tiêu.
+- `GET /api/v1/office/process-runs/report`: Số lần bỏ qua cổng kiểm và số sự cố của quy trình trong kỳ.
+- `GET /api/v1/office/reviews/cycles`: Danh sách kỳ đánh giá.
+- `GET /api/v1/office/reviews/cycles/{id}`: Một kỳ đánh giá kèm các tiêu chí.
+- `GET /api/v1/office/tasks/lists/{listId}/statuses`: Các trạng thái công việc tự đặt của một danh sách.
+- `GET /api/v1/office/wiki/pages`: Danh sách trang wiki, không kèm toàn văn.
+- `GET /api/v1/office/wiki/pages/{id}`: Một trang wiki kèm nội dung mới nhất.
+- `GET /api/v1/sport/classes`: Danh sách lớp học thể thao.
+- `GET /api/v1/sport/classes/{id}`: Chi tiết một lớp học.
+- `GET /api/v1/sport/classes/{id}/sessions`: Các buổi học của một lớp.
+- `GET /api/v1/sport/classes/sessions`: Lịch các buổi học của mọi lớp.
+- `GET /api/v1/sport/classes/sessions/{sessionId}/attendance`: Điểm danh của một buổi học.
+- `GET /api/v1/sport/classes/{id}/enrollments`: Học viên đã đăng ký một lớp.
+- `GET /api/v1/sport/classes/enrollments/by-profile/{profileId}`: Các lớp một người chơi đã đăng ký.
+- `GET /api/v1/sport/coaches/{id}/schedule`: Lịch dạy của một huấn luyện viên.
+- `GET /api/v1/sport/customer-groups`: Danh sách nhóm khách hàng.
+- `GET /api/v1/sport/loyalty/members`: Số dư điểm của người chơi.
+- `GET /api/v1/sport/loyalty/members/{profileId}`: Số dư điểm của một người chơi kèm 20 giao dịch gần nhất.
+- `GET /api/v1/sport/loyalty/members/{profileId}/transactions`: Lịch sử cộng, trừ điểm của một người chơi.
+- `GET /api/v1/sport/membership-tiers`: Danh sách hạng thành viên.
+- `GET /api/v1/sport/profiles`: Danh sách người chơi.
+- `GET /api/v1/sport/promotions`: Danh sách khuyến mãi.
+- `GET /api/v1/sport/promotions/{id}`: Chi tiết một khuyến mãi.
+- `GET /api/v1/sport/promotions/redemptions`: Các lần khuyến mãi được áp dụng.
+- `GET /api/v1/sport/special-dates`: Danh sách ngày lễ, ngày có giá riêng.
+- `GET /api/v1/venue/automotive/clients/care`: Khách nên gọi lại: lâu chưa đến, gói sắp hết hạn hoặc sắp hết buổi.
+- `GET /api/v1/venue/spa/clients/care`: Khách nên gọi lại: lâu chưa đến, gói sắp hết hạn hoặc sắp hết buổi.
+- `GET /api/v1/venue/automotive/contacts/{contactId}/sessions`: Các buổi dịch vụ của một khách.
+- `GET /api/v1/venue/spa/contacts/{contactId}/sessions`: Các buổi dịch vụ của một khách.
+- `GET /api/v1/venue/automotive/booking-setup/visit-types`: Các loại lịch hẹn của gara.
+- `GET /api/v1/venue/clinic/booking-setup/visit-types`: Các loại lịch hẹn của phòng khám.
+- `GET /api/v1/venue/spa/booking-setup/visit-types`: Các loại lịch hẹn của spa.
+- `GET /api/v1/venue/clinic/clinic/reports/visits`: Sổ tiếp nhận của phòng khám: số lượt, khách mới, lượt huỷ và thời gian chờ.
+- `GET /api/v1/venue/fnb/dining/stations`: Danh sách trạm bếp, bar của nhà hàng.
+- `GET /api/v1/venue/fnb/dining/groups`: Danh sách nhóm món.
+- `GET /api/v1/venue/fnb/dining/option-groups`: Các nhóm tuỳ chọn của món, ví dụ cỡ hay topping.
+- `GET /api/v1/venue/fnb/dining/ingredients/usage`: Mỗi nguyên liệu đang dùng trong những món nào.
+- `GET /api/v1/venue/fnb/dining/menus`: Thực đơn theo khung giờ.
+- `GET /api/v1/venue/automotive/entitlements/tracking`: Theo dõi các gói khách đã mua: số buổi còn lại, hạn dùng, công nợ.
+- `GET /api/v1/venue/spa/entitlements/tracking`: Theo dõi các gói khách đã mua: số buổi còn lại, hạn dùng, công nợ.
+- `GET /api/v1/venue/automotive/entitlements/{id}/members`: Những người được dùng chung một gói.
+- `GET /api/v1/venue/spa/entitlements/{id}/members`: Những người được dùng chung một gói.
+- `GET /api/v1/venue/automotive/processes`: Danh sách quy trình phục vụ của gara.
+- `GET /api/v1/venue/clinic/processes`: Danh sách quy trình phục vụ của phòng khám.
+- `GET /api/v1/venue/spa/processes`: Danh sách quy trình phục vụ của spa.
+- `GET /api/v1/venue/automotive/machines`: Danh sách máy móc của gara và lịch bảo trì.
+- `GET /api/v1/venue/clinic/machines`: Danh sách máy móc của phòng khám và lịch bảo trì.
+- `GET /api/v1/venue/hotel/machines`: Danh sách máy móc của khách sạn và lịch bảo trì.
+- `GET /api/v1/venue/spa/machines`: Danh sách máy móc của spa và lịch bảo trì.
+- `GET /api/v1/venue/automotive/entitlements/{id}/schedule`: Các đợt thu tiền của một gói.
+- `GET /api/v1/venue/spa/entitlements/{id}/schedule`: Các đợt thu tiền của một gói.
+- `GET /api/v1/venue/hotel/stay/room-types`: Các loại phòng kèm giá gốc.
+- `GET /api/v1/venue/hotel/stay/invoices`: Hoá đơn điện tử của các lượt ở đã trả phòng.
+- `GET /api/v1/venue/hotel/stay/groups`: Danh sách đoàn khách.
+- `GET /api/v1/venue/hotel/stay/report`: Báo cáo quản lý khách sạn: công suất, giá phòng bình quân, doanh thu.
+- `GET /api/v1/venue/hotel/stay/reports/occupancy`: Công suất phòng theo loại phòng, theo ngày hoặc theo thứ.
+- `GET /api/v1/venue/hotel/stay/reports/housekeeping`: Số phòng từng nhân viên buồng phòng đã dọn và thời gian dọn.
+- `GET /api/v1/venue/hotel/stay/rate-plans`: Các bảng giá phòng theo giai đoạn.
+- `GET /api/v1/venue/automotive/vehicles`: Danh sách xe của khách.
+- `GET /api/v1/venue/automotive/reports/recognition`: Doanh thu của từng gói đã ghi nhận theo buổi đã làm.
+- `GET /api/v1/venue/spa/reports/recognition`: Doanh thu của từng gói đã ghi nhận theo buổi đã làm.
+- `GET /api/v1/venue/automotive/workshop/fleets`: Danh sách khách là công ty có nhiều xe.
+- `GET /api/v1/venue/automotive/workshop/reviews`: Đánh giá của khách sau khi sửa xe.
+- `#/CertificateSummaryDtoPagedResult`: Thêm kiểu
+- `#/CertificateSummaryDto`: Thêm kiểu
+- `#/CertificateDto`: Thêm kiểu
+- `#/CertificateLineDto`: Thêm kiểu
+- `#/KanbanLoopDto`: Thêm kiểu
+- `#/KanbanCardDto`: Thêm kiểu
+- `#/MrpRunDtoPagedResult`: Thêm kiểu
+- `#/MrpRunDto`: Thêm kiểu
+- `#/WarehousePlanDto`: Thêm kiểu
+- `#/ProjectSummaryDtoPagedResult`: Thêm kiểu
+- `#/ProjectSummaryDto`: Thêm kiểu
+- `#/ProjectDto`: Thêm kiểu
+- `#/ProjectItemDto`: Thêm kiểu
+- `#/ProjectBomDto`: Thêm kiểu
+- `#/ProjectOrderDto`: Thêm kiểu
+- `#/ProjectPurchaseDto`: Thêm kiểu
+- `#/ProjectStockDto`: Thêm kiểu
+- `#/ProjectCostDto`: Thêm kiểu
+- `#/InspectionSummaryDtoPagedResult`: Thêm kiểu
+- `#/InspectionSummaryDto`: Thêm kiểu
+- `#/InspectionDto`: Thêm kiểu
+- `#/InspectionLineDto`: Thêm kiểu
+- `#/InspectionReading`: Thêm kiểu
+- `#/SupplierDeclaration`: Thêm kiểu
+- `#/HeldStockDtoPagedResult`: Thêm kiểu
+- `#/HeldStockDto`: Thêm kiểu
+- `#/QualityIssueSummaryDtoPagedResult`: Thêm kiểu
+- `#/QualityIssueSummaryDto`: Thêm kiểu
+- `#/QualityIssueDto`: Thêm kiểu
+- `#/QualityIssueStepLog`: Thêm kiểu
+- `#/QualityIssueActionDto`: Thêm kiểu
+- `#/HeldStockDetailDto`: Thêm kiểu
+- `#/UsageDecisionDto`: Thêm kiểu
+- `#/PlanningGroupDto`: Thêm kiểu
+- `#/PlanningGroupItem`: Thêm kiểu
+- `#/SubcontractorDto`: Thêm kiểu
+- `#/DocNodeShareDto`: Thêm kiểu
+- `#/DocNodeShareGrantDto`: Thêm kiểu
+- `#/FolderDto`: Thêm kiểu
+- `#/TaskGoalNameDto`: Thêm kiểu
+- `#/ObjectiveDto`: Thêm kiểu
+- `#/KeyResultDto`: Thêm kiểu
+- `#/KeyResultCheckInDto`: Thêm kiểu
+- `#/ObjectiveLinkDto`: Thêm kiểu
+- `#/ProcessMonthReportDto`: Thêm kiểu
+- `#/GateOverrideReportDto`: Thêm kiểu
+- `#/IncidentReportDto`: Thêm kiểu
+- `#/ReviewCycleDto`: Thêm kiểu
+- `#/ReviewCriterionDto`: Thêm kiểu
+- `#/WikiPageSummaryDto`: Thêm kiểu
+- `#/WikiPageDto`: Thêm kiểu
+- `#/SportClassDtoPagedResult`: Thêm kiểu
+- `#/SportClassDto`: Thêm kiểu
+- `#/SportClassSessionDto`: Thêm kiểu
+- `#/ClassAttendanceDto`: Thêm kiểu
+- `#/SportClassEnrollmentDto`: Thêm kiểu
+- `#/ProfileEnrollmentDto`: Thêm kiểu
+- `#/CoachScheduleItemDto`: Thêm kiểu
+- `#/SportCustomerCatalogDto`: Thêm kiểu
+- `#/LoyaltyMemberDtoPagedResult`: Thêm kiểu
+- `#/LoyaltyMemberDto`: Thêm kiểu
+- `#/LoyaltyMemberDetailDto`: Thêm kiểu
+- `#/LoyaltyTransactionDto`: Thêm kiểu
+- `#/LoyaltyTransactionDtoPagedResult`: Thêm kiểu
+- `#/MembershipTierDto`: Thêm kiểu
+- `#/SportProfileSummaryDtoPagedResult`: Thêm kiểu
+- `#/SportProfileSummaryDto`: Thêm kiểu
+- `#/PromotionDto`: Thêm kiểu
+- `#/PromotionBenefitDto`: Thêm kiểu
+- `#/PromotionConditionsDto`: Thêm kiểu
+- `#/PromotionLimitsDto`: Thêm kiểu
+- `#/PromotionRedemptionDtoPagedResult`: Thêm kiểu
+- `#/PromotionRedemptionDto`: Thêm kiểu
+- `#/SpecialDateDto`: Thêm kiểu
+- `#/CareListDto`: Thêm kiểu
+- `#/CareRowDto`: Thêm kiểu
+- `#/CareReasonDto`: Thêm kiểu
+- `#/LastContact`: Thêm kiểu
+- `#/ClientSessionDto`: Thêm kiểu
+- `#/VisitTypeDto`: Thêm kiểu
+- `#/VisitReportDto`: Thêm kiểu
+- `#/VisitReportRowDto`: Thêm kiểu
+- `#/StationDto`: Thêm kiểu
+- `#/MenuGroupDto`: Thêm kiểu
+- `#/OptionGroupDto`: Thêm kiểu
+- `#/OptionChoice`: Thêm kiểu
+- `#/IngredientUsageDto`: Thêm kiểu
+- `#/TimedMenuDto`: Thêm kiểu
+- `#/TrackingPageDto`: Thêm kiểu
+- `#/TrackedEntitlementDto`: Thêm kiểu
+- `#/TrackedServiceDto`: Thêm kiểu
+- `#/EntitlementSharingDto`: Thêm kiểu
+- `#/EntitlementMemberDto`: Thêm kiểu
+- `#/ServiceProcessDto`: Thêm kiểu
+- `#/ProcessStepDto`: Thêm kiểu
+- `#/MachineDto`: Thêm kiểu
+- `#/MaintenanceDto`: Thêm kiểu
+- `#/OrderScheduleDto`: Thêm kiểu
+- `#/ScheduleLineDto`: Thêm kiểu
+- `#/RoomTypeDto`: Thêm kiểu
+- `#/StayInvoiceDto`: Thêm kiểu
+- `#/StayGroupDto`: Thêm kiểu
+- `#/GroupBlockDto`: Thêm kiểu
+- `#/StayReportDto`: Thêm kiểu
+- `#/SourceStatDto`: Thêm kiểu
+- `#/OccupancyReportDto`: Thêm kiểu
+- `#/OccupancyRowDto`: Thêm kiểu
+- `#/CleanerRowDto`: Thêm kiểu
+- `#/RatePlanDto`: Thêm kiểu
+- `#/RatePlanPrice`: Thêm kiểu
+- `#/VehiclePageDto`: Thêm kiểu
+- `#/VehicleDto`: Thêm kiểu
+- `#/ServiceDueDto`: Thêm kiểu
+- `#/RecognitionReportDto`: Thêm kiểu
+- `#/RecognitionRowDto`: Thêm kiểu
+- `#/RecognitionSessionsDto`: Thêm kiểu
+- `#/FleetDto`: Thêm kiểu
+- `#/FleetTerms`: Thêm kiểu
+- `#/WorkReviewDto`: Thêm kiểu
+- `#/WorkOrderRowDto`: Thêm kiểu
+- `#/VehicleCard`: Thêm kiểu
+
 ## 0.5.4 (2026-12-30)
 
 ### Thêm mới
