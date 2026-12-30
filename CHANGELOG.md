@@ -2,6 +2,369 @@
 
 Theo [Semantic Versioning](https://semver.org/lang/vi/). Chính sách phiên bản: [VERSIONING.md](VERSIONING.md).
 
+## 0.5.4 (2026-12-30)
+
+### Thêm mới
+
+- `GET /api/v1/call/call-scripts`: Danh sách kịch bản gọi điện.
+- `GET /api/v1/call/call-scripts/{id}`: Nội dung một kịch bản gọi: các phần, hàng chờ và chiến dịch đang dùng.
+- `GET /api/v1/call/time-groups`: Danh sách khung giờ làm việc của tổng đài.
+- `GET /api/v1/call/time-groups/{id}`: Chi tiết một khung giờ làm việc và các quy tắc giờ, ngày.
+- `GET /api/v1/comm/ads/accounts`: Danh sách tài khoản quảng cáo của các trang đã kết nối.
+- `GET /api/v1/comm/conversations/{conversationId}/appointments`: Các lịch hẹn đặt trong một hội thoại, kèm giờ nhắc.
+- `GET /api/v1/comm/conversations/{id}/comment-clusters`: Bình luận dưới một bài viết, gom theo từng khách và từng đợt.
+- `GET /api/v1/comm/conversations/queue-summary-by-team`: Số hội thoại đang chờ và đang mở của từng đội.
+- `GET /api/v1/comm/conversations/{conversationId}/tag-history`: Lịch sử gắn và gỡ nhãn của khách trong hội thoại.
+- `GET /api/v1/comm/macros`: Danh sách mẫu thao tác nhanh của nhân viên chat.
+- `GET /api/v1/comm/page-groups`: Danh sách nhóm trang, kèm số trang và số thành viên.
+- `GET /api/v1/comm/reports/reviews-summary`: Điểm đánh giá trung bình, số đánh giá theo từng mức sao và số khiếu nại chưa trả lời.
+- `GET /api/v1/comm/tags`: Danh sách nhãn hội thoại của công ty.
+- `GET /api/v1/comm/tags/activity`: Nhật ký gắn và gỡ nhãn của toàn công ty.
+- `GET /api/v1/comm/tags/quick-bar`: Các nhãn được ghim trên thanh gắn nhanh.
+- `GET /api/v1/crm/appointments/stats`: Số lịch hẹn: tổng, hôm nay, đã xác nhận và đang chờ.
+- `GET /api/v1/crm/campaigns/{id}`: Chi tiết một chiến dịch: nhóm khách, kênh gửi, các tin và kết quả.
+- `GET /api/v1/crm/campaigns/{id}/recipients`: Danh sách người sẽ nhận tin của chiến dịch.
+- `GET /api/v1/crm/contacts/{id}/lead-profile`: Hồ sơ khách tiềm năng của một khách.
+- `GET /api/v1/crm/contracts/stats`: Số hợp đồng theo trạng thái, giá trị đang hiệu lực và số sắp hết hạn, so với tháng trước.
+- `GET /api/v1/crm/contracts/{id}/receivables`: Công nợ của một hợp đồng: giá trị, đã xuất, đã thu và từng đợt thanh toán.
+- `GET /api/v1/crm/customer-profiles`: Danh sách hồ sơ khách hàng, lọc theo hạng và trạng thái.
+- `GET /api/v1/crm/customer-profiles/{id}`: Chi tiết một hồ sơ khách hàng.
+- `GET /api/v1/crm/contacts/{contactId}/customer-profile`: Hồ sơ khách hàng của một khách, tra theo id khách.
+- `GET /api/v1/crm/customers/segments/counts`: Số khách trong các nhóm dựng sẵn: VIP, mới, nên bán thêm, đồng ý nhận tin, bị chặn.
+- `GET /api/v1/crm/customers/stats`: Số khách theo trạng thái, theo hạng và chi tiêu tích luỹ.
+- `GET /api/v1/crm/opportunities/forecast`: Tổng giá trị và giá trị dự kiến của các cơ hội khớp bộ lọc.
+- `GET /api/v1/crm/reports/pipeline-campaign`: Phễu bán hàng và kết quả chiến dịch, chia theo người phụ trách, chiến dịch hoặc quy trình.
+- `GET /api/v1/crm/reports/v2/pipeline`: Cơ hội đang mở, cơ hội chậm và tỷ lệ chuyển giai đoạn, theo giai đoạn và nhân viên.
+- `GET /api/v1/crm/reports/v2/contracts`: Hợp đồng mới, sắp hết hạn, đã hết hạn và tỷ lệ gia hạn theo tháng.
+- `GET /api/v1/crm/reports/v2/satisfaction`: Mức hài lòng của khách qua khảo sát, theo điểm và theo tuần.
+- `GET /api/v1/crm/segments/{id}`: Chi tiết một nhóm khách và điều kiện lọc.
+- `GET /api/v1/crm/segments/{id}/members`: Danh sách khách trong một nhóm.
+- `GET /api/v1/crm/surveys/stats`: Số khảo sát theo trạng thái và tổng số câu trả lời.
+- `GET /api/v1/crm/surveys`: Danh sách khảo sát, lọc theo loại, trạng thái và ngày tạo.
+- `GET /api/v1/crm/surveys/{id}`: Chi tiết một khảo sát và các câu hỏi.
+- `GET /api/v1/crm/surveys/{id}/responses`: Các câu trả lời của một khảo sát, lọc theo điểm và ngày.
+- `GET /api/v1/crm/surveys/{id}/responses/{responseId}`: Chi tiết một câu trả lời khảo sát.
+- `GET /api/v1/crm/surveys/{id}/analytics`: Điểm trung bình và mức sẵn lòng giới thiệu của một khảo sát.
+- `GET /api/v1/crm/surveys/{id}/group-report`: Kết quả khảo sát gửi vào nhóm chat, theo chi nhánh và người phụ trách.
+- `GET /api/v1/crm/ticket-support/knowledge`: Tra bài hướng dẫn dùng khi hỗ trợ khách.
+- `GET /api/v1/dms/routes/summary`: Số tuyến bán hàng đang chạy và tạm dừng.
+- `GET /api/v1/dms/shift-schedule/range`: Lịch xếp ca của nhân viên trong một khoảng ngày.
+- `GET /api/v1/dms/suppliers`: Danh sách nhà cung cấp của kênh phân phối.
+- `GET /api/v1/dms/suppliers/stats`: Số nhà cung cấp: tổng, đang hoạt động và mới thêm.
+- `GET /api/v1/dms/suppliers/categories`: Danh sách nhóm nhà cung cấp của kênh phân phối.
+- `GET /api/v1/golf/bag-storages`: Danh sách phiếu gửi túi gậy theo gói tháng.
+- `GET /api/v1/golf/bag-storages/{id}`: Chi tiết một phiếu gửi túi gậy: thời hạn, tiền và các phiếu thu.
+- `GET /api/v1/golf/bag-storage-prices`: Bảng giá các gói gửi túi gậy.
+- `GET /api/v1/golf/pos/reconciliation`: Đối chiếu sản phẩm bán kèm vé sân với đơn trong Bán hàng.
+- `GET /api/v1/golf/pro-shop/services`: Danh sách dịch vụ bán tại quầy.
+- `GET /api/v1/golf/pro-shop/orders`: Danh sách hoá đơn bán tại quầy.
+- `GET /api/v1/golf/pro-shop/orders/summary`: Tổng số hoá đơn, doanh thu, giảm giá và còn nợ của quầy.
+- `GET /api/v1/golf/pro-shop/orders/{id}`: Chi tiết một hoá đơn tại quầy: hàng, thanh toán và trả hàng.
+- `GET /api/v1/golf/teetime/bookings/{id}/pos`: Chi tiết tiền của một lượt đặt sân: phí sân, dịch vụ kèm, giảm giá và thuế.
+- `GET /api/v1/gym/attendance/paged`: Chấm công nhân viên từng ngày, theo ca.
+- `GET /api/v1/gym/attendance/timesheet`: Bảng công của nhân viên trong một khoảng ngày.
+- `GET /api/v1/gym/rental-item-stock-movements`: Biến động kho đồ cho thuê: nhập, xuất, cho mượn, trả, mất, bảo trì.
+- `GET /api/v1/gym/community/posts`: Danh sách bài đăng của hội viên trong cộng đồng.
+- `GET /api/v1/gym/community/level-thresholds`: Các cấp độ và điểm kinh nghiệm cần đạt.
+- `GET /api/v1/gym/contracts/activity-stats`: Số hợp đồng gia hạn, bảo lưu, nâng gói, chuyển nhượng và huỷ trong kỳ, kèm doanh thu.
+- `GET /api/v1/gym/departments`: Danh sách bộ phận của phòng tập.
+- `GET /api/v1/gym/workout/exercise-categories`: Danh sách nhóm bài tập.
+- `GET /api/v1/gym/feedback`: Danh sách góp ý của hội viên và người đang xử lý.
+- `GET /api/v1/gym/nutrition/meal-plans/{planId}/adherence`: Mức làm theo thực đơn của hội viên trong kỳ.
+- `GET /api/v1/gym/nutrition/meal-plans`: Danh sách thực đơn đã giao cho hội viên.
+- `GET /api/v1/gym/nutrition/meal-plans/{id}`: Chi tiết một thực đơn theo từng ngày, từng bữa.
+- `GET /api/v1/gym/settings/custom-fields`: Danh sách trường tuỳ chỉnh của phòng tập.
+- `GET /api/v1/gym/members/{id}/wallet`: Số dư ví của một hội viên.
+- `GET /api/v1/gym/packages/{id}/rental-benefits`: Đồ cho mượn miễn phí kèm theo một gói tập.
+- `GET /api/v1/gym/coaching/members/{gymProfileId}/personal-records`: Kỷ lục của hội viên theo từng bài tập.
+- `GET /api/v1/gym/coaching/members/{gymProfileId}/training-summary`: Số buổi, chuỗi ngày tập và khối lượng tập của một hội viên.
+- `GET /api/v1/gym/program-enrollments/stats`: Số lượt tham gia chương trình tập theo tình trạng.
+- `GET /api/v1/gym/reports/loyalty-analytics`: Điểm đã tích, đã đổi theo tháng và hội viên nhiều điểm nhất.
+- `GET /api/v1/gym/settings/holidays`: Danh sách ngày nghỉ của phòng tập.
+- `GET /api/v1/gym/training-services`: Danh sách dịch vụ huấn luyện.
+- `GET /api/v1/gym/workout/plans/{planId}/adherence`: Mức tập theo giáo án của hội viên trong kỳ.
+- `GET /api/v1/gym/workout/plans`: Danh sách giáo án đã giao cho hội viên.
+- `GET /api/v1/gym/workout/plans/members/{gymProfileId}`: Các giáo án của một hội viên.
+- `GET /api/v1/gym/workout/plans/{id}`: Chi tiết một giáo án: từng ngày, bài tập, số hiệp và số lần.
+- `GET /api/v1/gym/workout-video/feedback`: Đánh giá của hội viên về các buổi tập có video.
+- `GET /api/v1/hrm/employees/{id}/training`: Lịch sử đào tạo của một nhân viên.
+- `GET /api/v1/hrm/employees/{employeeId}/leave-adjustments`: Các lần cộng, trừ phép bằng tay của một nhân viên.
+- `GET /api/v1/hrm/inbox/stats`: Số yêu cầu chờ duyệt, đã duyệt và bị từ chối trong tuần.
+- `GET /api/v1/hrm/leave-carry`: Các đợt chuyển phép sang năm sau.
+- `GET /api/v1/hrm/org-units`: Cây đơn vị tổ chức, kèm số nhân viên.
+- `GET /api/v1/hrm/org-units/{id}`: Chi tiết một đơn vị tổ chức.
+- `GET /api/v1/hrm/performance/cycles/active`: Các kỳ đánh giá đang mở.
+- `GET /api/v1/hrm/performance/goals`: Danh sách mục tiêu, lọc theo kỳ đánh giá và nhân viên.
+- `GET /api/v1/hrm/performance/reviews/criteria`: Các tiêu chí đánh giá và trọng số.
+- `GET /api/v1/hrm/training/courses`: Danh sách khoá đào tạo.
+- `GET /api/v1/hrm/training/enrollments/by-course/{courseId}`: Nhân viên ghi danh một khoá đào tạo.
+- `GET /api/v1/hrm/training/enrollments/by-employee/{employeeId}`: Các khoá đào tạo của một nhân viên.
+- `GET /api/v1/hrm/attendance/overtime-requests`: Danh sách đơn xin tăng ca.
+- `GET /api/v1/sales/brands`: Danh sách thương hiệu.
+- `GET /api/v1/sales/customers/{id}/loyalty/adjust-requests`: Các yêu cầu điều chỉnh điểm của một khách.
+- `GET /api/v1/sales/customers/{id}/ledger/documents`: Công nợ của một khách, gom theo từng chứng từ.
+- `GET /api/v1/sales/customers/{customerId}/addresses`: Các địa chỉ giao hàng của một khách.
+- `GET /api/v1/sales/debt-offsets`: Danh sách phiếu cấn trừ công nợ giữa phải thu và phải trả.
+- `GET /api/v1/sales/debt-offsets/{id}`: Chi tiết một phiếu cấn trừ công nợ.
+- `GET /api/v1/sales/goods-receipts/stats`: Số phiếu nhập hàng theo trạng thái và tổng giá trị.
+- `GET /api/v1/sales/inventory/movements/summary`: Tổng nhập, tổng xuất và chênh lệch tồn kho trong kỳ.
+- `GET /api/v1/sales/locations`: Danh sách vị trí để hàng trong kho.
+- `GET /api/v1/sales/products/{productId}/variant-axes`: Các thuộc tính tạo nên biến thể của một sản phẩm, ví dụ màu và cỡ.
+- `GET /api/v1/sales/products/{id}/attribute-values`: Giá trị các thuộc tính của một sản phẩm.
+- `GET /api/v1/sales/promotions`: Danh sách chương trình khuyến mãi.
+- `GET /api/v1/sales/promotions/{id}`: Chi tiết một chương trình khuyến mãi và điều kiện áp dụng.
+- `GET /api/v1/sales/promotions/{id}/orders`: Các đơn hàng đã dùng một khuyến mãi.
+- `GET /api/v1/sales/promotions/usage`: Lịch sử dùng khuyến mãi của mọi chương trình.
+- `GET /api/v1/sales/purchase-orders/stats`: Số đơn mua hàng theo trạng thái và tổng giá trị.
+- `GET /api/v1/sales/purchase-orders/{id}/receipts`: Các phiếu nhập hàng của một đơn mua.
+- `GET /api/v1/sales/reports/aging`: Công nợ theo số ngày quá hạn của khách hàng hoặc nhà cung cấp.
+- `GET /api/v1/sales/settings/categories/{id}/attributes`: Các thuộc tính áp dụng cho một nhóm hàng.
+- `GET /api/v1/sales/settings/attribute-definitions`: Danh sách thuộc tính sản phẩm và các lựa chọn.
+- `GET /api/v1/sales/settings/price-lists`: Danh sách bảng giá.
+- `GET /api/v1/sales/settings/price-lists/{id}`: Chi tiết một bảng giá và phạm vi áp dụng.
+- `GET /api/v1/sales/settings/supplier-categories`: Danh sách nhóm nhà cung cấp.
+- `GET /api/v1/sales/settings/pinned-products`: Các sản phẩm được ghim ở màn hình bán hàng.
+- `GET /api/v1/sales/shipments/{id}/tickets`: Các yêu cầu hỗ trợ đã gửi hãng giao hàng cho một vận đơn.
+- `GET /api/v1/sales/shipments`: Danh sách vận đơn, kèm phí giao và tiền thu hộ.
+- `GET /api/v1/sales/shipments/{id}`: Chi tiết một vận đơn: người nhận, hành trình, tài xế và phí.
+- `GET /api/v1/sales/shipping/pickup-addresses`: Danh sách địa chỉ lấy hàng.
+- `GET /api/v1/sales/suppliers/stats`: Số nhà cung cấp và giá trị mua trong tháng.
+- `GET /api/v1/sales/suppliers/{id}/ledger`: Công nợ với một nhà cung cấp, từng lần tăng giảm.
+- `GET /api/v1/sales/suppliers/{id}/ledger/documents`: Công nợ với một nhà cung cấp, gom theo từng chứng từ.
+- `GET /api/v1/sales/suppliers/{id}/orders`: Các đơn mua và phiếu nhập của một nhà cung cấp.
+- `GET /api/v1/sales/voucher-batches`: Danh sách đợt phát hành phiếu quà tặng, mã giảm giá.
+- `GET /api/v1/sales/voucher-batches/{id}`: Chi tiết một đợt phát hành phiếu và số mã đã dùng.
+- `GET /api/v1/sales/warehouses/stock`: Số lượng tồn của từng biến thể ở từng kho.
+- `GET /api/v1/sales/warehouses/ledger`: Tồn đầu, nhập, xuất và tồn cuối của hàng trong một chi nhánh hoặc kho.
+- `GET /api/v1/sales/warranties`: Danh sách phiếu bảo hành.
+- `GET /api/v1/sales/warranties/{id}`: Chi tiết một phiếu bảo hành và các lần đổi hàng.
+- `#/CallScriptListResult`: Thêm kiểu
+- `#/CallScriptSummaryDto`: Thêm kiểu
+- `#/CallScriptDetailDto`: Thêm kiểu
+- `#/TimeGroupListResult`: Thêm kiểu
+- `#/TimeGroupSummaryDto`: Thêm kiểu
+- `#/TimeGroupDetailDto`: Thêm kiểu
+- `#/TimeGroupRuleDto`: Thêm kiểu
+- `#/AdAccountDto`: Thêm kiểu
+- `#/ConversationAppointmentDto`: Thêm kiểu
+- `#/ConversationAppointmentReminderDto`: Thêm kiểu
+- `#/CommentClusterDto`: Thêm kiểu
+- `#/TeamQueueSummaryDto`: Thêm kiểu
+- `#/TeamQueueRowDto`: Thêm kiểu
+- `#/TagHistoryPageDto`: Thêm kiểu
+- `#/TagHistoryEntryDto`: Thêm kiểu
+- `#/MacroDto`: Thêm kiểu
+- `#/MacroActionDto`: Thêm kiểu
+- `#/PageGroupDto`: Thêm kiểu
+- `#/ReviewsSummaryDto`: Thêm kiểu
+- `#/TagQuickBarDto`: Thêm kiểu
+- `#/AppointmentStatsDto`: Thêm kiểu
+- `#/CampaignsCampaignDetailDto`: Thêm kiểu
+- `#/CampaignMessageDto`: Thêm kiểu
+- `#/CampaignRecipientsDto`: Thêm kiểu
+- `#/CampaignRecipientBreakdownDto`: Thêm kiểu
+- `#/PagedResultOfCampaignRecipientDto`: Thêm kiểu
+- `#/CampaignRecipientDto`: Thêm kiểu
+- `#/LeadProfileDto`: Thêm kiểu
+- `#/CrmContractStatsDto`: Thêm kiểu
+- `#/ContractStatsPreviousMonthDto`: Thêm kiểu
+- `#/ContractReceivablesDto`: Thêm kiểu
+- `#/ContractReceivableScheduleDto`: Thêm kiểu
+- `#/PagedResultOfCustomerProfileSummaryDto`: Thêm kiểu
+- `#/CustomerProfileSummaryDto`: Thêm kiểu
+- `#/CustomerProfileDetailDto`: Thêm kiểu
+- `#/CustomerSegmentCountsDto`: Thêm kiểu
+- `#/CustomerSegmentBucket`: Thêm kiểu
+- `#/CustomersCustomerStatsDto`: Thêm kiểu
+- `#/OpportunityForecastStripDto`: Thêm kiểu
+- `#/PipelineCampaignReportDto`: Thêm kiểu
+- `#/CrmReportKpiDto`: Thêm kiểu
+- `#/ReportFunnelStageDto`: Thêm kiểu
+- `#/ReportPivotRowDto`: Thêm kiểu
+- `#/ReportCampaignRowDto`: Thêm kiểu
+- `#/ReportsV2PipelineDto`: Thêm kiểu
+- `#/PipelineSummaryDto`: Thêm kiểu
+- `#/PipelineStageRowDto`: Thêm kiểu
+- `#/PipelineStaffRowDto`: Thêm kiểu
+- `#/ContractReportDto`: Thêm kiểu
+- `#/ReportsV2ContractSummaryDto`: Thêm kiểu
+- `#/ContractMonthDto`: Thêm kiểu
+- `#/CrmExpiringContractDto`: Thêm kiểu
+- `#/SatisfactionDto`: Thêm kiểu
+- `#/SatisfactionSummaryDto`: Thêm kiểu
+- `#/ScoreBucketDto`: Thêm kiểu
+- `#/SatisfactionWeekDto`: Thêm kiểu
+- `#/SatisfactionResponseDto`: Thêm kiểu
+- `#/SegmentDetailDto`: Thêm kiểu
+- `#/PagedResultOfContactRefDto`: Thêm kiểu
+- `#/ContactRefDto`: Thêm kiểu
+- `#/SurveyStatsDto`: Thêm kiểu
+- `#/PagedResultOfSurveyDto`: Thêm kiểu
+- `#/SurveyDto`: Thêm kiểu
+- `#/PagedResultOfSurveyResponseDto`: Thêm kiểu
+- `#/SurveyResponseDto`: Thêm kiểu
+- `#/SurveyResponseDetailDto`: Thêm kiểu
+- `#/SurveyResponseAnswerDto`: Thêm kiểu
+- `#/SurveyAnalyticsDto`: Thêm kiểu
+- `#/SurveyGroupReportDto`: Thêm kiểu
+- `#/SurveyGroupReportTotalsDto`: Thêm kiểu
+- `#/SurveyGroupReportRowDto`: Thêm kiểu
+- `#/SurveyGroupReportResponseDto`: Thêm kiểu
+- `#/SurveyGroupSilentDto`: Thêm kiểu
+- `#/KnowledgeArticleDto`: Thêm kiểu
+- `#/RoutesSummaryDto`: Thêm kiểu
+- `#/ShiftScheduleAssignmentDto`: Thêm kiểu
+- `#/ShiftSegmentDto`: Thêm kiểu
+- `#/SupplierListDtoPagedResult`: Thêm kiểu
+- `#/DmsSupplierListDto`: Thêm kiểu
+- `#/SupplierStatsDto`: Thêm kiểu
+- `#/DmsSupplierCategoryDto`: Thêm kiểu
+- `#/PagedResultOfBagStorageRentalSummaryDto`: Thêm kiểu
+- `#/BagStorageRentalSummaryDto`: Thêm kiểu
+- `#/BagStorageRentalDto`: Thêm kiểu
+- `#/BagStorageReceiptDto`: Thêm kiểu
+- `#/BagStoragePriceDto`: Thêm kiểu
+- `#/SalesReconciliationDto`: Thêm kiểu
+- `#/SalesReconciliationRowDto`: Thêm kiểu
+- `#/SalesReconciliationSummaryDto`: Thêm kiểu
+- `#/ProShopServiceDto`: Thêm kiểu
+- `#/PagedResultOfProShopOrderSummaryDto`: Thêm kiểu
+- `#/ProShopOrderSummaryDto`: Thêm kiểu
+- `#/ProShopOrdersSummaryDto`: Thêm kiểu
+- `#/ProShopPaymentMethodAmountDto`: Thêm kiểu
+- `#/ProShopOrderDetailDto`: Thêm kiểu
+- `#/ProShopOrderItemDto`: Thêm kiểu
+- `#/ProShopOrderPaymentDto`: Thêm kiểu
+- `#/ProShopOrderReturnDto`: Thêm kiểu
+- `#/ProShopOrderReturnLineDto`: Thêm kiểu
+- `#/BookingPosDetailDto`: Thêm kiểu
+- `#/PagedResultOfDailyAttendanceDto`: Thêm kiểu
+- `#/DailyAttendanceDto`: Thêm kiểu
+- `#/SegmentAttendanceDto`: Thêm kiểu
+- `#/TimesheetDto`: Thêm kiểu
+- `#/TimesheetStaffRowDto`: Thêm kiểu
+- `#/TimesheetDayDto`: Thêm kiểu
+- `#/TimesheetShiftDto`: Thêm kiểu
+- `#/TimesheetTotalsDto`: Thêm kiểu
+- `#/PagedResultOfRentalStockMovementDto`: Thêm kiểu
+- `#/RentalStockMovementDto`: Thêm kiểu
+- `#/PagedResultOfCommunityModerationPostDto`: Thêm kiểu
+- `#/CommunityModerationPostDto`: Thêm kiểu
+- `#/LevelThresholdDto`: Thêm kiểu
+- `#/ContractActivityStatsDto`: Thêm kiểu
+- `#/ContractActivityMetricDto`: Thêm kiểu
+- `#/DepartmentDto`: Thêm kiểu
+- `#/ExerciseCategoryDto`: Thêm kiểu
+- `#/PagedResultOfFeedbackQueueItemDto`: Thêm kiểu
+- `#/FeedbackQueueItemDto`: Thêm kiểu
+- `#/MealAdherenceDto`: Thêm kiểu
+- `#/PagedResultOfMealPlanSummaryDto`: Thêm kiểu
+- `#/MealPlanSummaryDto`: Thêm kiểu
+- `#/MealPlanDto`: Thêm kiểu
+- `#/MealPlanDayDto`: Thêm kiểu
+- `#/MealPlanDayMealDto`: Thêm kiểu
+- `#/MealPlanDayMealItemDto`: Thêm kiểu
+- `#/MemberWalletDto`: Thêm kiểu
+- `#/PackageRentalBenefitsDto`: Thêm kiểu
+- `#/RentalItemBenefitDto`: Thêm kiểu
+- `#/PersonalRecordDto`: Thêm kiểu
+- `#/TrainingSummaryDto`: Thêm kiểu
+- `#/TrainingWeekPointDto`: Thêm kiểu
+- `#/ProgramEnrollmentStatsDto`: Thêm kiểu
+- `#/LoyaltyAnalyticsReportDto`: Thêm kiểu
+- `#/LoyaltyOverviewDto`: Thêm kiểu
+- `#/LoyaltyTrendPointDto`: Thêm kiểu
+- `#/TopLoyaltyMemberDto`: Thêm kiểu
+- `#/HolidayDto`: Thêm kiểu
+- `#/TrainingServiceDto`: Thêm kiểu
+- `#/WorkoutAdherenceDto`: Thêm kiểu
+- `#/PagedResultOfWorkoutPlanListItemDto`: Thêm kiểu
+- `#/WorkoutPlanListItemDto`: Thêm kiểu
+- `#/WorkoutPlanSummaryDto`: Thêm kiểu
+- `#/WorkoutPlanDto`: Thêm kiểu
+- `#/WorkoutExerciseItemDto`: Thêm kiểu
+- `#/WorkoutScheduleItemDto`: Thêm kiểu
+- `#/WorkoutDayKcalDto`: Thêm kiểu
+- `#/PagedResultOfWorkoutVideoFeedbackListItemDto`: Thêm kiểu
+- `#/WorkoutVideoFeedbackListItemDto`: Thêm kiểu
+- `#/PagedResultOfTrainingDto`: Thêm kiểu
+- `#/TrainingDto`: Thêm kiểu
+- `#/LeaveAdjustmentDto`: Thêm kiểu
+- `#/InboxStatsDto`: Thêm kiểu
+- `#/LeaveCarryBatchDto`: Thêm kiểu
+- `#/LeaveCarryOverDto`: Thêm kiểu
+- `#/OrgUnitDto`: Thêm kiểu
+- `#/PerformanceCycleDto`: Thêm kiểu
+- `#/PerformanceGoalDto`: Thêm kiểu
+- `#/PerformanceReviewCriteriaDto`: Thêm kiểu
+- `#/PagedResultOfTrainingCourseListItemDto`: Thêm kiểu
+- `#/TrainingCourseListItemDto`: Thêm kiểu
+- `#/PagedResultOfTrainingEnrollmentDto`: Thêm kiểu
+- `#/TrainingEnrollmentDto`: Thêm kiểu
+- `#/PagedResultOfProductBrandDto`: Thêm kiểu
+- `#/ProductBrandDto`: Thêm kiểu
+- `#/PagedResultOfLoyaltyPointAdjustRequestDto`: Thêm kiểu
+- `#/LoyaltyPointAdjustRequestDto`: Thêm kiểu
+- `#/CustomerLedgerDocumentListResult`: Thêm kiểu
+- `#/CustomerLedgerDocumentDto`: Thêm kiểu
+- `#/CustomerLedgerDocumentEntryDto`: Thêm kiểu
+- `#/CustomerAddressDto`: Thêm kiểu
+- `#/PagedResultOfDebtOffsetListItemDto`: Thêm kiểu
+- `#/DebtOffsetListItemDto`: Thêm kiểu
+- `#/DebtOffsetDto`: Thêm kiểu
+- `#/GoodsReceiptStatsDto`: Thêm kiểu
+- `#/StockMovementsSummaryDto`: Thêm kiểu
+- `#/PagedResultOfProductLocationDto`: Thêm kiểu
+- `#/ProductLocationDto`: Thêm kiểu
+- `#/ProductVariantAxisDto`: Thêm kiểu
+- `#/ProductVariantAxisValueDto`: Thêm kiểu
+- `#/ProductAttributeValueDto`: Thêm kiểu
+- `#/PagedResultOfPromotionListDto`: Thêm kiểu
+- `#/PromotionListDto`: Thêm kiểu
+- `#/PromotionListBenefitDto`: Thêm kiểu
+- `#/PromotionProductRefDto`: Thêm kiểu
+- `#/PromotionDetailDto`: Thêm kiểu
+- `#/PromotionConditionDto`: Thêm kiểu
+- `#/PagedResultOfPromotionOrderSummaryDto`: Thêm kiểu
+- `#/PromotionOrderSummaryDto`: Thêm kiểu
+- `#/PurchaseOrderStatsDto`: Thêm kiểu
+- `#/PoReceiptSummaryDto`: Thêm kiểu
+- `#/AgingReportDto`: Thêm kiểu
+- `#/PagedResultOfAgingBucketRow`: Thêm kiểu
+- `#/AgingBucketRow`: Thêm kiểu
+- `#/AttributeDefinitionDto`: Thêm kiểu
+- `#/AttributeOptionDto`: Thêm kiểu
+- `#/PriceListDto`: Thêm kiểu
+- `#/SupplierCategoryDto`: Thêm kiểu
+- `#/ShipmentTicketDto`: Thêm kiểu
+- `#/PagedResultOfShipmentListDto`: Thêm kiểu
+- `#/ShipmentListDto`: Thêm kiểu
+- `#/ShipmentDriverDto`: Thêm kiểu
+- `#/ShipmentDetailDto`: Thêm kiểu
+- `#/TrackingEventDto`: Thêm kiểu
+- `#/ShipmentCarrierDetailsDto`: Thêm kiểu
+- `#/ShipmentOrderMoneyDto`: Thêm kiểu
+- `#/ShipmentDateRangeDto`: Thêm kiểu
+- `#/PickupAddressDto`: Thêm kiểu
+- `#/SuppliersSupplierStatsDto`: Thêm kiểu
+- `#/SupplierLedgerListResult`: Thêm kiểu
+- `#/SupplierLedgerEntryDto`: Thêm kiểu
+- `#/SupplierLedgerSummaryDto`: Thêm kiểu
+- `#/SupplierLedgerDocumentListResult`: Thêm kiểu
+- `#/SupplierLedgerDocumentDto`: Thêm kiểu
+- `#/SupplierLedgerDocumentEntryDto`: Thêm kiểu
+- `#/PagedResultOfSupplierOrderDto`: Thêm kiểu
+- `#/SupplierOrderDto`: Thêm kiểu
+- `#/PagedResultOfVoucherBatchDto`: Thêm kiểu
+- `#/VoucherBatchDto`: Thêm kiểu
+- `#/WarehouseStockRow`: Thêm kiểu
+- `#/PagedResultOfWarehouseLedgerRow`: Thêm kiểu
+- `#/WarehouseLedgerRow`: Thêm kiểu
+- `#/PagedResultOfWarrantyListDto`: Thêm kiểu
+- `#/WarrantyListDto`: Thêm kiểu
+- `#/WarrantyDetailDto`: Thêm kiểu
+- `#/WarrantyExchangeDto`: Thêm kiểu
+
 ## 0.5.3 (2026-12-30)
 
 ### Thêm mới
